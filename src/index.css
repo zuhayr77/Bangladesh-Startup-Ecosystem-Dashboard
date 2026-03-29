@@ -1,87 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --background: 210 20% 98%;
+    --foreground: 213 32% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 213 32% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 213 32% 12%;
 
-    --primary: 222.2 47.4% 11.2%;
+    --primary: 213 62% 15%;
     --primary-foreground: 210 40% 98%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 210 25% 95%;
+    --secondary-foreground: 213 32% 12%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 14% 46%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 204 85% 55%;
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 214 25% 90%;
+    --input: 214 25% 90%;
+    --ring: 213 62% 15%;
 
     --radius: 0.5rem;
 
+    /* Dashboard-specific tokens */
+    --dash-navy: 213 62% 15%;
+    --dash-navy-light: 213 45% 25%;
+    --dash-blue: 204 85% 55%;
+    --dash-blue-light: 204 85% 72%;
+    --dash-gold: 43 96% 56%;
+    --dash-green: 152 55% 45%;
+    --dash-orange: 25 95% 55%;
+    --dash-red: 0 72% 55%;
+    --dash-purple: 270 55% 55%;
+    --dash-teal: 180 55% 45%;
+    --dash-pink: 330 65% 55%;
+    --dash-lime: 85 55% 50%;
+
     --sidebar-background: 0 0% 98%;
-
     --sidebar-foreground: 240 5.3% 26.1%;
-
     --sidebar-primary: 240 5.9% 10%;
-
     --sidebar-primary-foreground: 0 0% 98%;
-
     --sidebar-accent: 240 4.8% 95.9%;
-
     --sidebar-accent-foreground: 240 5.9% 10%;
-
     --sidebar-border: 220 13% 91%;
-
     --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Inter', system-ui, sans-serif;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
+    --background: 222 84% 4.9%;
     --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
+    --card: 222 84% 4.9%;
     --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
+    --popover: 222 84% 4.9%;
     --popover-foreground: 210 40% 98%;
-
     --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
+    --primary-foreground: 222 47.4% 11.2%;
+    --secondary: 217 32.6% 17.5%;
     --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
+    --muted: 217 32.6% 17.5%;
     --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
+    --accent: 217 32.6% 17.5%;
     --accent-foreground: 210 40% 98%;
-
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
+    --border: 217 32.6% 17.5%;
+    --input: 217 32.6% 17.5%;
     --ring: 212.7 26.8% 83.9%;
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
@@ -101,5 +101,50 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  .dash-card {
+    @apply bg-card rounded-lg border border-border p-5;
+  }
+
+  .dash-section-title {
+    font-family: var(--font-display);
+    font-style: italic;
+    @apply text-lg font-bold text-primary;
+  }
+
+  .dash-kpi {
+    @apply bg-primary text-primary-foreground rounded-lg p-3 flex items-center justify-between;
+  }
+
+  .dash-kpi-label {
+    @apply text-xs opacity-80 leading-tight;
+  }
+
+  .dash-kpi-value {
+    @apply text-2xl font-bold leading-none;
+  }
+
+  .dash-filter-btn {
+    @apply px-4 py-2 text-sm border border-border rounded-md bg-card text-foreground hover:bg-muted transition-colors cursor-pointer flex items-center gap-1.5 font-body;
+  }
+
+  .dash-table-header {
+    @apply text-xs font-semibold text-muted-foreground uppercase tracking-wide;
+  }
+
+  .dash-table-row {
+    @apply text-sm border-b border-border last:border-0;
   }
 }

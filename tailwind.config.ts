@@ -13,6 +13,10 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        display: ['Playfair Display', 'Georgia', 'serif'],
+        body: ['Inter', 'system-ui', 'sans-serif'],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -22,6 +26,20 @@ export default {
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
+        },
+        dash: {
+          navy: "hsl(var(--dash-navy))",
+          "navy-light": "hsl(var(--dash-navy-light))",
+          blue: "hsl(var(--dash-blue))",
+          "blue-light": "hsl(var(--dash-blue-light))",
+          gold: "hsl(var(--dash-gold))",
+          green: "hsl(var(--dash-green))",
+          orange: "hsl(var(--dash-orange))",
+          red: "hsl(var(--dash-red))",
+          purple: "hsl(var(--dash-purple))",
+          teal: "hsl(var(--dash-teal))",
+          pink: "hsl(var(--dash-pink))",
+          lime: "hsl(var(--dash-lime))",
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
