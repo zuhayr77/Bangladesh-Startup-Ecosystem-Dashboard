@@ -1,8 +1,6 @@
 import { Deal } from "@/hooks/useSheetData";
 import { useMemo } from "react";
-import {
-  ScatterChart, Scatter, XAxis, YAxis, ZAxis, Tooltip, ResponsiveContainer, Cell,
-} from "recharts";
+import { ScatterChart, Scatter, XAxis, YAxis, ZAxis, Tooltip, ResponsiveContainer, Cell } from "recharts";
 
 interface PortfolioAnalysisProps {
   deals: Deal[];
@@ -10,11 +8,9 @@ interface PortfolioAnalysisProps {
 }
 
 const COLORS = [
-  'hsl(213, 62%, 15%)', 'hsl(204, 85%, 55%)', 'hsl(43, 96%, 56%)',
-  'hsl(152, 55%, 45%)', 'hsl(25, 95%, 55%)', 'hsl(0, 72%, 55%)',
-  'hsl(270, 55%, 55%)', 'hsl(180, 55%, 45%)', 'hsl(330, 65%, 55%)',
-  'hsl(85, 55%, 50%)', 'hsl(213, 45%, 25%)', 'hsl(204, 85%, 72%)',
-  'hsl(43, 96%, 76%)', 'hsl(152, 55%, 65%)', 'hsl(25, 95%, 75%)',
+  '#002D62', '#1B4A8C', '#2E6EB5', '#4A9BE8', '#7EC8F5',
+  '#aee8fb', '#374151', '#9CA3AF', '#f4a261', '#ffb980',
+  '#0c2a4b', '#b0d9f7', '#c8e6ff', '#d1e9ff', '#bfefff',
 ];
 
 export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) {
@@ -50,31 +46,31 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
     <div>
       <h2 className="dash-section-title mb-4">Portfolio Analysis</h2>
       <div className="dash-card">
-        <h3 className="text-sm font-semibold text-foreground mb-1 font-body">
+        <h3 className="text-sm font-semibold mb-1 font-body" style={{ color: '#0c2a4b' }}>
           Sector Bubble Chart — Deal Count (x) vs. Total Funding (y) · Bubble size = Unique Companies funded
         </h3>
         <ResponsiveContainer width="100%" height={400}>
           <ScatterChart>
-            <XAxis type="number" dataKey="x" name="Deal Count" tick={{ fontSize: 10, fontFamily: 'Inter' }} tickLine={false} />
-            <YAxis type="number" dataKey="y" name="Total Funding" tickFormatter={formatFunding} tick={{ fontSize: 10, fontFamily: 'Inter' }} tickLine={false} axisLine={false} />
+            <XAxis type="number" dataKey="x" name="Deal Count" tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} />
+            <YAxis type="number" dataKey="y" name="Total Funding" tickFormatter={formatFunding} tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
             <ZAxis type="number" dataKey="z" name="Unique Companies" range={[50, 800]} />
             <Tooltip
               content={({ payload }) => {
                 if (!payload?.length) return null;
                 const d = payload[0].payload;
                 return (
-                  <div className="bg-card border border-border rounded-lg p-2 shadow-lg text-xs font-body">
-                    <p className="font-semibold text-foreground">{d.fullName}</p>
-                    <p className="text-muted-foreground">Deals: {d.x}</p>
-                    <p className="text-muted-foreground">Funding: {formatFunding(d.y)}</p>
-                    <p className="text-muted-foreground">Companies: {d.z}</p>
+                  <div style={{ background: '#fff', border: '1px solid #e0e8f0', borderRadius: 8, padding: 8, fontFamily: 'Inter', fontSize: 12 }}>
+                    <p style={{ fontWeight: 600, color: '#0c2a4b' }}>{d.fullName}</p>
+                    <p style={{ color: '#6c6c6c' }}>Deals: {d.x}</p>
+                    <p style={{ color: '#6c6c6c' }}>Funding: {formatFunding(d.y)}</p>
+                    <p style={{ color: '#6c6c6c' }}>Companies: {d.z}</p>
                   </div>
                 );
               }}
             />
             <Scatter data={bubbleData}>
               {bubbleData.map((_, i) => (
-                <Cell key={i} fill={COLORS[i % COLORS.length]} fillOpacity={0.7} />
+                <Cell key={i} fill={COLORS[i % COLORS.length]} fillOpacity={0.75} />
               ))}
             </Scatter>
           </ScatterChart>

@@ -61,61 +61,58 @@ export function InvestmentSourceSection({ deals, showBkash }: InvestmentSourcePr
     <div>
       <h2 className="dash-section-title mb-4">Investment Source Analysis</h2>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        {/* Funding Volume By Investment Source */}
         <div className="dash-card">
-          <h3 className="text-sm font-semibold text-foreground mb-4 font-body">Funding Volume By Investment Source (USD M)</h3>
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Funding Volume By Investment Source (USD M)</h3>
           <ResponsiveContainer width="100%" height={320}>
             <BarChart data={fundingBySource} layout="vertical" barCategoryGap="30%">
-              <XAxis type="number" tickFormatter={fmtAxis} tick={{ fontSize: 10, fontFamily: 'Inter' }} tickLine={false} axisLine={false} />
-              <YAxis dataKey="year" type="category" tick={{ fontSize: 10, fontFamily: 'Inter' }} tickLine={false} axisLine={false} width={35} />
-              <Tooltip formatter={(v: number) => `$${(v / 1_000_000).toFixed(1)}M`} contentStyle={{ fontFamily: 'Inter', fontSize: 12, borderRadius: 8 }} />
+              <XAxis type="number" tickFormatter={fmtAxis} tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <YAxis dataKey="year" type="category" tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} width={35} />
+              <Tooltip formatter={(v: number) => `$${(v / 1_000_000).toFixed(1)}M`} contentStyle={{ fontFamily: 'Inter', fontSize: 12, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Legend iconType="square" wrapperStyle={{ fontSize: 11, fontFamily: 'Inter' }} />
-              <Bar dataKey="Global" fill="hsl(var(--dash-navy))" stackId="a" />
-              <Bar dataKey="Local" fill="hsl(var(--dash-green))" stackId="a" />
+              <Bar dataKey="Global" fill="#002D62" stackId="a" />
+              <Bar dataKey="Local" fill="#aee8fb" stackId="a" />
             </BarChart>
           </ResponsiveContainer>
         </div>
 
-        {/* Deal Count By Investment Source */}
         <div className="dash-card">
-          <h3 className="text-sm font-semibold text-foreground mb-4 font-body">Deal Count By Investment Source</h3>
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Deal Count By Investment Source</h3>
           <ResponsiveContainer width="100%" height={320}>
             <LineChart data={dealCountBySource}>
-              <XAxis dataKey="year" tick={{ fontSize: 10, fontFamily: 'Inter' }} tickLine={false} axisLine={{ stroke: 'hsl(var(--border))' }} height={50} />
-              <YAxis tick={{ fontSize: 10, fontFamily: 'Inter' }} tickLine={false} axisLine={false} />
-              <Tooltip contentStyle={{ fontFamily: 'Inter', fontSize: 12, borderRadius: 8 }} />
+              <XAxis dataKey="year" tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={{ stroke: '#e0e8f0' }} height={50} />
+              <YAxis tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <Tooltip contentStyle={{ fontFamily: 'Inter', fontSize: 12, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Legend iconType="square" wrapperStyle={{ fontSize: 11, fontFamily: 'Inter' }} />
-              <Line type="monotone" dataKey="Global" stroke="hsl(var(--dash-navy))" strokeWidth={2} dot={{ r: 3 }} />
-              <Line type="monotone" dataKey="Local" stroke="hsl(var(--dash-blue))" strokeWidth={2} dot={{ r: 3, fill: 'hsl(var(--dash-blue))' }} />
+              <Line type="monotone" dataKey="Global" stroke="#021b3b" strokeWidth={2} dot={{ r: 3, fill: '#021b3b' }} />
+              <Line type="monotone" dataKey="Local" stroke="#4A9BE8" strokeWidth={2} dot={{ r: 3, fill: '#4A9BE8' }} />
             </LineChart>
           </ResponsiveContainer>
         </div>
 
-        {/* Investor Type Breakdown */}
         <div className="dash-card">
-          <h3 className="text-sm font-semibold text-foreground mb-3 font-body">Investor Type Breakdown</h3>
+          <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Investor Type Breakdown</h3>
           <table className="w-full text-sm font-body">
             <thead>
-              <tr className="border-b border-border">
-                <th className="text-left py-1.5 dash-table-header">Investor Type</th>
-                <th className="text-right py-1.5 dash-table-header">Deal Volume ▼</th>
-                <th className="text-right py-1.5 dash-table-header">Count</th>
+              <tr style={{ borderBottom: '1px solid #e0e8f0' }}>
+                <th className="text-left py-1.5 text-xs font-semibold uppercase tracking-wide" style={{ color: '#6c6c6c' }}>Investor Type</th>
+                <th className="text-right py-1.5 text-xs font-semibold uppercase tracking-wide" style={{ color: '#6c6c6c' }}>Deal Volume ▼</th>
+                <th className="text-right py-1.5 text-xs font-semibold uppercase tracking-wide" style={{ color: '#6c6c6c' }}>Count</th>
               </tr>
             </thead>
             <tbody>
-              {investorTypeBreakdown.map((row) => (
-                <tr key={row.type} className="dash-table-row">
-                  <td className="py-1.5 text-foreground">{row.type}</td>
-                  <td className="py-1.5 text-right font-medium text-foreground">{formatUSD(row.volume)}</td>
+              {investorTypeBreakdown.map((row, i) => (
+                <tr key={row.type} style={{ borderBottom: '1px solid #e0e8f0', background: i % 2 === 0 ? '#f0f6fb' : '#fff' }}>
+                  <td className="py-1.5" style={{ color: '#333' }}>{row.type}</td>
+                  <td className="py-1.5 text-right font-medium" style={{ color: '#0c2a4b' }}>{formatUSD(row.volume)}</td>
                   <td className="py-1.5 text-right">
                     <div className="flex items-center justify-end gap-2">
-                      <span className="text-foreground">{row.count}</span>
-                      <div className="w-16 h-2 bg-muted rounded-full overflow-hidden">
+                      <span style={{ color: '#333' }}>{row.count}</span>
+                      <div className="w-16 h-2 rounded-full overflow-hidden" style={{ background: '#e6f8ff' }}>
                         <div
                           className="h-full rounded-full"
                           style={{
                             width: `${(row.count / maxCount) * 100}%`,
-                            backgroundColor: 'hsl(var(--dash-orange))',
+                            background: 'linear-gradient(90deg, #f4a261, #ffb980)',
                           }}
                         />
                       </div>

@@ -1,7 +1,7 @@
 import { Deal } from "@/hooks/useSheetData";
 import { useMemo } from "react";
 import {
-  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell, Legend,
+  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer,
 } from "recharts";
 
 interface FundingBarChartProps {
@@ -15,9 +15,7 @@ const formatAxis = (val: number) => {
   return val.toString();
 };
 
-const formatTooltip = (val: number) => {
-  return `$${val.toLocaleString()}`;
-};
+const formatTooltip = (val: number) => `$${val.toLocaleString()}`;
 
 export function FundingBarChart({ deals, showBkash }: FundingBarChartProps) {
   const data = useMemo(() => {
@@ -40,24 +38,24 @@ export function FundingBarChart({ deals, showBkash }: FundingBarChartProps) {
 
   return (
     <div className="dash-card">
-      <h3 className="text-sm font-semibold text-foreground mb-4 font-body">Startup Funding Raised (USD)</h3>
+      <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: 'hsl(var(--dash-navy))' }}>Startup Funding Raised (USD)</h3>
       <ResponsiveContainer width="100%" height={300}>
         <BarChart data={data} barCategoryGap="20%">
-          <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Inter' }} tickLine={false} axisLine={{ stroke: 'hsl(var(--border))' }} />
-          <YAxis tickFormatter={formatAxis} tick={{ fontSize: 11, fontFamily: 'Inter' }} tickLine={false} axisLine={false} />
+          <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={{ stroke: '#e0e8f0' }} />
+          <YAxis tickFormatter={formatAxis} tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
           <Tooltip
             formatter={formatTooltip}
             contentStyle={{
-              backgroundColor: 'hsl(var(--card))',
-              border: '1px solid hsl(var(--border))',
+              backgroundColor: '#fff',
+              border: '1px solid #e0e8f0',
               borderRadius: 8,
               fontFamily: 'Inter',
               fontSize: 12,
             }}
           />
-          <Bar dataKey="base" stackId="a" fill="hsl(var(--dash-navy))" name="Funding" radius={[0, 0, 0, 0]} />
+          <Bar dataKey="base" stackId="a" fill="#021b3b" name="Funding" radius={[0, 0, 0, 0]} />
           {showBkash && (
-            <Bar dataKey="bkash" stackId="a" fill="hsl(var(--dash-blue-light))" name="bKash-SoftBank" radius={[2, 2, 0, 0]} />
+            <Bar dataKey="bkash" stackId="a" fill="#aee8fb" name="bKash-SoftBank" radius={[2, 2, 0, 0]} />
           )}
         </BarChart>
       </ResponsiveContainer>
