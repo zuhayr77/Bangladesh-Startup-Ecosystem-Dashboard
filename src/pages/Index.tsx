@@ -101,10 +101,6 @@ const Index = () => {
           <FilterDropdown label="Round" options={filterOptions.rounds} selected={roundFilter} onChange={setRoundFilter} />
           <FilterDropdown label="Source" options={filterOptions.sources} selected={sourceFilter} onChange={setSourceFilter} />
           <FilterDropdown label="Investor Type" options={filterOptions.investorTypes} selected={investorTypeFilter} onChange={setInvestorTypeFilter} />
-          <button onClick={handleExportCSV} className="dash-filter-btn bg-primary text-primary-foreground hover:bg-primary/90">
-            <Download className="w-3.5 h-3.5" />
-            Power BI CSV
-          </button>
         </div>
 
         {/* Main Chart + KPIs */}
