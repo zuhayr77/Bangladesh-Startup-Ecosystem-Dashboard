@@ -69,13 +69,13 @@ export function RoundSectorDeepDive({ deals, showBkash }: RoundSectorDeepDivePro
       <h2 className="dash-section-title mb-4">Round & Sector Deep Dive</h2>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Funding by Round Type Over Time (Stacked, USD)</h3>
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Funding by Round Type Over Time</h3>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={roundByYear}>
-              <XAxis dataKey="year" tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} />
-              <YAxis tickFormatter={fmtAxis} tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-              <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Inter', fontSize: 11, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-              <Legend wrapperStyle={{ fontSize: 9, fontFamily: 'Inter' }} />
+              <XAxis dataKey="year" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
+              <YAxis tickFormatter={fmtAxis} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Lato', fontSize: 11, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <Legend wrapperStyle={{ fontSize: 9, fontFamily: 'Lato' }} />
               {allRounds.map((r) => (
                 <Bar key={r} dataKey={r} stackId="a" fill={ROUND_COLORS[r] || '#1B4A8C'} />
               ))}
@@ -84,13 +84,13 @@ export function RoundSectorDeepDive({ deals, showBkash }: RoundSectorDeepDivePro
         </div>
 
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Sum of Amount USD by Year and Sector (Top 6, $M)</h3>
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Top 6 Sectors — Annual Funding ($M)</h3>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={sectorByYear}>
-              <XAxis dataKey="year" tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} />
-              <YAxis tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-              <Tooltip formatter={(v: number) => `$${v.toFixed(1)}M`} contentStyle={{ fontFamily: 'Inter', fontSize: 11, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-              <Legend wrapperStyle={{ fontSize: 9, fontFamily: 'Inter' }} />
+              <XAxis dataKey="year" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
+              <YAxis tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <Tooltip formatter={(v: number) => `$${v.toFixed(1)}M`} contentStyle={{ fontFamily: 'Lato', fontSize: 11, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <Legend wrapperStyle={{ fontSize: 9, fontFamily: 'Lato' }} />
               {top6Sectors.map((s, i) => (
                 <Bar key={s} dataKey={s} stackId="a" fill={SECTOR_COLORS[s] || `hsl(${210 + i * 25}, 55%, ${40 + i * 8}%)`} name={s.length > 20 ? s.slice(0, 18) + '...' : s} />
               ))}

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400;1,700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -71,8 +71,8 @@
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
 
-    --font-display: 'Playfair Display', Georgia, serif;
-    --font-body: 'Inter', system-ui, sans-serif;
+    --font-display: 'Lato', system-ui, sans-serif;
+    --font-body: 'Lato', system-ui, sans-serif;
   }
 
   .dark {
@@ -171,8 +171,13 @@
   }
 
   .dash-table-row {
-    @apply text-sm last:border-0;
+    @apply text-sm last:border-0 transition-colors;
     border-bottom: 1px solid hsl(var(--dash-panel-border));
+  }
+
+  .dash-table-row:hover,
+  tr.dash-hoverable:hover {
+    background: hsl(var(--dash-blue-ice)) !important;
   }
 
   .dash-bkash-btn {

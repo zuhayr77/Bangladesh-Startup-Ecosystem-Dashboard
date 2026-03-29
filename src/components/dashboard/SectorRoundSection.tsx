@@ -1,7 +1,7 @@
 import { Deal, formatUSD } from "@/hooks/useSheetData";
 import { useMemo } from "react";
 import {
-  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell,
+  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend,
 } from "recharts";
 
 interface SectorRoundProps {
@@ -29,7 +29,7 @@ export function SectorRoundSection({ deals, showBkash }: SectorRoundProps) {
     const sectors: Record<string, number> = {};
     filtered.forEach((d) => { if (d.sector) sectors[d.sector] = (sectors[d.sector] || 0) + 1; });
     return Object.entries(sectors).sort((a, b) => b[1] - a[1])
-      .map(([sector, count]) => ({ name: sector.length > 20 ? sector.slice(0, 18) + '...' : sector, value: count }));
+      .map(([sector, count]) => ({ name: sector.length > 20 ? sector.slice(0, 18) + '...' : sector, fullName: sector, value: count }));
   }, [filtered]);
 
   const roundBreakdown = useMemo(() => {
@@ -57,44 +57,45 @@ export function SectorRoundSection({ deals, showBkash }: SectorRoundProps) {
       <h2 className="dash-section-title mb-4">Sector & Round Breakdown</h2>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Funding Volume By Sector</h3>
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Total Funding by Sector</h3>
           <ResponsiveContainer width="100%" height={350}>
             <BarChart data={sectorFunding} layout="vertical" barCategoryGap="15%">
-              <XAxis type="number" tickFormatter={fmtAxis} tick={{ fontSize: 9, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-              <YAxis dataKey="sector" type="category" tick={{ fontSize: 9, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} width={100} />
-              <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Inter', fontSize: 12, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <XAxis type="number" tickFormatter={fmtAxis} tick={{ fontSize: 9, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <YAxis dataKey="sector" type="category" tick={{ fontSize: 9, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} width={100} />
+              <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Lato', fontSize: 12, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Bar dataKey="amount" fill="#021b3b" radius={[0, 3, 3, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
 
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Deal Count By Sector</h3>
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Deal Distribution by Sector</h3>
           <ResponsiveContainer width="100%" height={350}>
             <PieChart>
-              <Pie data={sectorDealCount} cx="50%" cy="50%" innerRadius={60} outerRadius={120} paddingAngle={1} dataKey="value">
+              <Pie data={sectorDealCount} cx="50%" cy="45%" innerRadius={60} outerRadius={120} paddingAngle={1} dataKey="value">
                 {sectorDealCount.map((_, i) => (
                   <Cell key={i} fill={COLORS[i % COLORS.length]} />
                 ))}
               </Pie>
-              <Tooltip contentStyle={{ fontFamily: 'Inter', fontSize: 12, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 12, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} formatter={(value) => value.length > 18 ? value.slice(0, 16) + '...' : value} />
             </PieChart>
           </ResponsiveContainer>
         </div>
 
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Investment Round Breakdown</h3>
+          <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Investment Round Summary</h3>
           <table className="w-full text-sm font-body">
             <thead>
               <tr style={{ borderBottom: '1px solid #e0e8f0' }}>
                 <th className="text-left py-1.5 text-xs font-semibold uppercase tracking-wide" style={{ color: '#6c6c6c' }}>Round</th>
-                <th className="text-right py-1.5 text-xs font-semibold uppercase tracking-wide" style={{ color: '#6c6c6c' }}>Deal Volume ▼</th>
+                <th className="text-right py-1.5 text-xs font-semibold uppercase tracking-wide" style={{ color: '#6c6c6c' }}>Volume ▼</th>
                 <th className="text-right py-1.5 text-xs font-semibold uppercase tracking-wide" style={{ color: '#6c6c6c' }}>Count</th>
               </tr>
             </thead>
             <tbody>
               {roundBreakdown.map((row, i) => (
-                <tr key={row.round} style={{ borderBottom: '1px solid #e0e8f0', background: i % 2 === 0 ? '#f0f6fb' : '#fff' }}>
+                <tr key={row.round} className="dash-hoverable transition-colors cursor-default" style={{ borderBottom: '1px solid #e0e8f0', background: i % 2 === 0 ? '#f0f6fb' : '#fff' }}>
                   <td className="py-1.5" style={{ color: '#333' }}>{row.round}</td>
                   <td className="py-1.5 text-right font-medium" style={{ color: '#0c2a4b' }}>{formatUSD(row.volume)}</td>
                   <td className="py-1.5 text-right">
