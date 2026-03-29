@@ -171,8 +171,13 @@
   }
 
   .dash-table-row {
-    @apply text-sm last:border-0;
+    @apply text-sm last:border-0 transition-colors;
     border-bottom: 1px solid hsl(var(--dash-panel-border));
+  }
+
+  .dash-table-row:hover,
+  tr.dash-hoverable:hover {
+    background: hsl(var(--dash-blue-ice)) !important;
   }
 
   .dash-bkash-btn {

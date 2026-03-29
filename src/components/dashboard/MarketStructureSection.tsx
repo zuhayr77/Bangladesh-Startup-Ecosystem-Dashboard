@@ -54,22 +54,22 @@ export function MarketStructureSection({ deals, showBkash }: MarketStructureProp
           <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Funding by Investment Stage</h3>
           <ResponsiveContainer width="100%" height={250}>
             <BarChart data={stageData} barCategoryGap="30%">
-              <XAxis dataKey="stage" tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} />
-              <YAxis tickFormatter={fmtAxis} tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-              <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Inter', fontSize: 12, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <XAxis dataKey="stage" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
+              <YAxis tickFormatter={fmtAxis} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Lato', fontSize: 12, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Bar dataKey="amount" fill="#021b3b" radius={[3, 3, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
 
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Quarterly Funding Distribution (USD)</h3>
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Quarterly Funding Breakdown by Year</h3>
           <ResponsiveContainer width="100%" height={250}>
             <BarChart data={quarterlyData}>
-              <XAxis dataKey="year" tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} />
-              <YAxis tickFormatter={fmtAxis} tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-              <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Inter', fontSize: 12, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-              <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Inter' }} />
+              <XAxis dataKey="year" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
+              <YAxis tickFormatter={fmtAxis} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Lato', fontSize: 12, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
               <Bar dataKey="Q1" stackId="a" fill="#002D62" />
               <Bar dataKey="Q2" stackId="a" fill="#2E6EB5" />
               <Bar dataKey="Q3" stackId="a" fill="#7EC8F5" />
@@ -79,14 +79,14 @@ export function MarketStructureSection({ deals, showBkash }: MarketStructureProp
         </div>
 
         <div className="dash-card lg:col-span-2">
-          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Deals Per Year vs. Funding Volume</h3>
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Annual Deal Count vs Funding Volume</h3>
           <ResponsiveContainer width="100%" height={250}>
             <BarChart data={dealsVsFunding}>
-              <XAxis dataKey="year" tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} />
-              <YAxis yAxisId="left" tickFormatter={fmtAxis} tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-              <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-              <Tooltip formatter={(v: number, name: string) => name === 'Funding (USD)' ? formatUSD(v) : v} contentStyle={{ fontFamily: 'Inter', fontSize: 12, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-              <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Inter' }} />
+              <XAxis dataKey="year" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
+              <YAxis yAxisId="left" tickFormatter={fmtAxis} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <Tooltip formatter={(v: number, name: string) => name === 'Funding (USD)' ? formatUSD(v) : v} contentStyle={{ fontFamily: 'Lato', fontSize: 12, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
               <Bar yAxisId="left" dataKey="funding" fill="#021b3b" name="Funding (USD)" radius={[3, 3, 0, 0]} />
               <Bar yAxisId="right" dataKey="deals" fill="#aee8fb" name="Deal Count" radius={[3, 3, 0, 0]} />
             </BarChart>
