@@ -128,6 +128,19 @@ const Index = () => {
           <InvestmentSourceSection deals={filteredDeals} showBkash={showBkash} />
           <SectorRoundSection deals={filteredDeals} showBkash={showBkash} />
           <TrendGrowthSection deals={filteredDeals} showBkash={showBkash} />
+          
+          {/* New analytical charts */}
+          <div>
+            <h2 className="dash-section-title mb-4">Funding Composition & Deal Metrics</h2>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <SegmentedStackedChart deals={filteredDeals} showBkash={showBkash} />
+              <CumulativeFundingChart deals={filteredDeals} showBkash={showBkash} />
+            </div>
+            <div className="mt-4">
+              <AverageDealSizeChart deals={filteredDeals} showBkash={showBkash} />
+            </div>
+          </div>
+
           <MarketStructureSection deals={filteredDeals} showBkash={showBkash} />
           <CompanyInvestorSection deals={filteredDeals} showBkash={showBkash} />
           <RoundSectorDeepDive deals={filteredDeals} showBkash={showBkash} />
