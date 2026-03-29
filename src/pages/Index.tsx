@@ -10,6 +10,9 @@ import { MarketStructureSection } from "@/components/dashboard/MarketStructureSe
 import { CompanyInvestorSection } from "@/components/dashboard/CompanyInvestorSection";
 import { RoundSectorDeepDive } from "@/components/dashboard/RoundSectorDeepDive";
 import { PortfolioAnalysis } from "@/components/dashboard/PortfolioAnalysis";
+import { CumulativeFundingChart } from "@/components/dashboard/CumulativeFundingChart";
+import { SegmentedStackedChart } from "@/components/dashboard/SegmentedStackedChart";
+import { AverageDealSizeChart } from "@/components/dashboard/AverageDealSizeChart";
 import { Download } from "lucide-react";
 
 const Index = () => {
