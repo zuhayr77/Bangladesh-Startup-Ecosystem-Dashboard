@@ -109,14 +109,13 @@ const Index = () => {
           <div>
             <KPICards deals={filteredDeals} showBkash={showBkash} />
             {/* bKash toggle */}
-            <label className="flex items-center gap-3 mt-3 dash-card cursor-pointer">
+            <label className="dash-bkash-btn mt-3">
               <input
                 type="checkbox"
                 checked={showBkash}
                 onChange={(e) => setShowBkash(e.target.checked)}
-                className="w-4 h-4 accent-primary"
               />
-              <span className="text-sm font-medium text-foreground font-body">bKash-SoftBank Deal</span>
+              <span>bKash-SoftBank Deal</span>
             </label>
           </div>
         </div>

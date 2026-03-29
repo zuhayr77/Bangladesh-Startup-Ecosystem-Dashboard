@@ -11,22 +11,19 @@ interface TrendGrowthProps {
 }
 
 const SECTOR_COLORS: Record<string, string> = {
-  'Financial Services': 'hsl(213, 62%, 15%)',
-  'Logistics & Mobility': 'hsl(204, 85%, 55%)',
-  'Ecommerce & Retail': 'hsl(43, 96%, 56%)',
-  'Healthcare': 'hsl(152, 55%, 45%)',
-  'Software, Technology & Enterprise Solutions': 'hsl(25, 95%, 55%)',
+  'Financial Services': '#002D62',
+  'Logistics & Mobility': '#2E6EB5',
+  'Ecommerce & Retail': '#f4a261',
+  'Healthcare': '#4A9BE8',
+  'Software, Technology & Enterprise Solutions': '#7EC8F5',
 };
 
 export function TrendGrowthSection({ deals, showBkash }: TrendGrowthProps) {
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
 
-  // Top 5 sectors
   const top5Sectors = useMemo(() => {
     const sectors: Record<string, number> = {};
-    filtered.forEach((d) => {
-      if (d.sector) sectors[d.sector] = (sectors[d.sector] || 0) + d.amountUSD;
-    });
+    filtered.forEach((d) => { if (d.sector) sectors[d.sector] = (sectors[d.sector] || 0) + d.amountUSD; });
     return Object.entries(sectors).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([s]) => s);
   }, [filtered]);
 
@@ -35,19 +32,14 @@ export function TrendGrowthSection({ deals, showBkash }: TrendGrowthProps) {
     return years.map((year) => {
       const yd = filtered.filter((d) => d.year === year);
       const row: Record<string, any> = { year };
-      top5Sectors.forEach((s) => {
-        row[s] = yd.filter((d) => d.sector === s).reduce((sum, d) => sum + d.amountUSD, 0);
-      });
+      top5Sectors.forEach((s) => { row[s] = yd.filter((d) => d.sector === s).reduce((sum, d) => sum + d.amountUSD, 0); });
       return row;
     });
   }, [filtered, top5Sectors]);
 
   const yoyGrowth = useMemo(() => {
     const years = [...new Set(filtered.map((d) => d.year))].filter(Boolean).sort();
-    const yearTotals = years.map((y) => ({
-      year: y,
-      total: filtered.filter((d) => d.year === y).reduce((s, d) => s + d.amountUSD, 0),
-    }));
+    const yearTotals = years.map((y) => ({ year: y, total: filtered.filter((d) => d.year === y).reduce((s, d) => s + d.amountUSD, 0) }));
     return yearTotals.map((yt, i) => ({
       year: yt.year,
       growth: i === 0 ? 0 : yearTotals[i - 1].total > 0 ? ((yt.total - yearTotals[i - 1].total) / yearTotals[i - 1].total) * 100 : 0,
@@ -59,30 +51,30 @@ export function TrendGrowthSection({ deals, showBkash }: TrendGrowthProps) {
       <h2 className="dash-section-title mb-4">Trend & Growth Analysis</h2>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="dash-card">
-          <h3 className="text-sm font-semibold text-foreground mb-4 font-body">Funding Trend By Sector (Top 5 Sectors, USD)</h3>
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Funding Trend By Sector (Top 5 Sectors, USD)</h3>
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={trendData}>
-              <XAxis dataKey="year" tick={{ fontSize: 10, fontFamily: 'Inter' }} tickLine={false} />
-              <YAxis tickFormatter={(v) => v >= 1_000_000 ? `${(v / 1_000_000).toFixed(0)}M` : `${(v / 1_000).toFixed(0)}K`} tick={{ fontSize: 10, fontFamily: 'Inter' }} tickLine={false} axisLine={false} />
-              <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Inter', fontSize: 11, borderRadius: 8 }} />
+              <XAxis dataKey="year" tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} />
+              <YAxis tickFormatter={(v) => v >= 1_000_000 ? `${(v / 1_000_000).toFixed(0)}M` : `${(v / 1_000).toFixed(0)}K`} tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Inter', fontSize: 11, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Inter' }} />
               {top5Sectors.map((s) => (
-                <Line key={s} type="monotone" dataKey={s} stroke={SECTOR_COLORS[s] || 'hsl(var(--dash-navy))'} strokeWidth={2} dot={{ r: 2 }} name={s.length > 25 ? s.slice(0, 22) + '...' : s} />
+                <Line key={s} type="monotone" dataKey={s} stroke={SECTOR_COLORS[s] || '#1B4A8C'} strokeWidth={2} dot={{ r: 2 }} name={s.length > 25 ? s.slice(0, 22) + '...' : s} />
               ))}
             </LineChart>
           </ResponsiveContainer>
         </div>
 
         <div className="dash-card">
-          <h3 className="text-sm font-semibold text-foreground mb-4 font-body">Year-on-Year Funding Growth (%)</h3>
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Year-on-Year Funding Growth (%)</h3>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={yoyGrowth}>
-              <XAxis dataKey="year" tick={{ fontSize: 10, fontFamily: 'Inter' }} tickLine={false} />
-              <YAxis tickFormatter={(v) => `${v.toFixed(0)}%`} tick={{ fontSize: 10, fontFamily: 'Inter' }} tickLine={false} axisLine={false} />
-              <Tooltip formatter={(v: number) => `${v.toFixed(1)}%`} contentStyle={{ fontFamily: 'Inter', fontSize: 12, borderRadius: 8 }} />
+              <XAxis dataKey="year" tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} />
+              <YAxis tickFormatter={(v) => `${v.toFixed(0)}%`} tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <Tooltip formatter={(v: number) => `${v.toFixed(1)}%`} contentStyle={{ fontFamily: 'Inter', fontSize: 12, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Bar dataKey="growth" radius={[3, 3, 0, 0]}>
                 {yoyGrowth.map((entry, i) => (
-                  <Cell key={i} fill={entry.growth >= 0 ? 'hsl(var(--dash-navy))' : 'hsl(var(--dash-red))'} />
+                  <Cell key={i} fill={entry.growth >= 0 ? '#021b3b' : '#f4a261'} />
                 ))}
               </Bar>
             </BarChart>

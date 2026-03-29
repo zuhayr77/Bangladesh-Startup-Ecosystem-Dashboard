@@ -1,7 +1,7 @@
 import { Deal, formatUSD } from "@/hooks/useSheetData";
 import { useMemo } from "react";
 import {
-  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend,
+  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell,
 } from "recharts";
 
 interface SectorRoundProps {
@@ -10,11 +10,9 @@ interface SectorRoundProps {
 }
 
 const COLORS = [
-  'hsl(213, 62%, 15%)', 'hsl(204, 85%, 55%)', 'hsl(43, 96%, 56%)',
-  'hsl(152, 55%, 45%)', 'hsl(25, 95%, 55%)', 'hsl(0, 72%, 55%)',
-  'hsl(270, 55%, 55%)', 'hsl(180, 55%, 45%)', 'hsl(330, 65%, 55%)',
-  'hsl(85, 55%, 50%)', 'hsl(213, 45%, 25%)', 'hsl(204, 85%, 72%)',
-  'hsl(213, 62%, 35%)', 'hsl(152, 55%, 65%)', 'hsl(43, 96%, 76%)',
+  '#002D62', '#1B4A8C', '#2E6EB5', '#4A9BE8', '#7EC8F5',
+  '#aee8fb', '#374151', '#9CA3AF', '#f4a261', '#ffb980',
+  '#0c2a4b', '#b0d9f7', '#c8e6ff', '#d1e9ff', '#bfefff',
 ];
 
 export function SectorRoundSection({ deals, showBkash }: SectorRoundProps) {
@@ -22,23 +20,15 @@ export function SectorRoundSection({ deals, showBkash }: SectorRoundProps) {
 
   const sectorFunding = useMemo(() => {
     const sectors: Record<string, number> = {};
-    filtered.forEach((d) => {
-      if (!d.sector) return;
-      sectors[d.sector] = (sectors[d.sector] || 0) + d.amountUSD;
-    });
-    return Object.entries(sectors)
-      .sort((a, b) => b[1] - a[1])
+    filtered.forEach((d) => { if (d.sector) sectors[d.sector] = (sectors[d.sector] || 0) + d.amountUSD; });
+    return Object.entries(sectors).sort((a, b) => b[1] - a[1])
       .map(([sector, amount]) => ({ sector: sector.length > 20 ? sector.slice(0, 18) + '...' : sector, fullSector: sector, amount }));
   }, [filtered]);
 
   const sectorDealCount = useMemo(() => {
     const sectors: Record<string, number> = {};
-    filtered.forEach((d) => {
-      if (!d.sector) return;
-      sectors[d.sector] = (sectors[d.sector] || 0) + 1;
-    });
-    return Object.entries(sectors)
-      .sort((a, b) => b[1] - a[1])
+    filtered.forEach((d) => { if (d.sector) sectors[d.sector] = (sectors[d.sector] || 0) + 1; });
+    return Object.entries(sectors).sort((a, b) => b[1] - a[1])
       .map(([sector, count]) => ({ name: sector.length > 20 ? sector.slice(0, 18) + '...' : sector, value: count }));
   }, [filtered]);
 
@@ -50,8 +40,7 @@ export function SectorRoundSection({ deals, showBkash }: SectorRoundProps) {
       rounds[d.round].volume += d.amountUSD;
       rounds[d.round].count++;
     });
-    return Object.entries(rounds)
-      .sort((a, b) => b[1].volume - a[1].volume)
+    return Object.entries(rounds).sort((a, b) => b[1].volume - a[1].volume)
       .map(([round, data]) => ({ round, ...data }));
   }, [filtered]);
 
@@ -68,65 +57,51 @@ export function SectorRoundSection({ deals, showBkash }: SectorRoundProps) {
       <h2 className="dash-section-title mb-4">Sector & Round Breakdown</h2>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="dash-card">
-          <h3 className="text-sm font-semibold text-foreground mb-4 font-body">Funding Volume By Sector</h3>
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Funding Volume By Sector</h3>
           <ResponsiveContainer width="100%" height={350}>
             <BarChart data={sectorFunding} layout="vertical" barCategoryGap="15%">
-              <XAxis type="number" tickFormatter={fmtAxis} tick={{ fontSize: 9, fontFamily: 'Inter' }} tickLine={false} axisLine={false} />
-              <YAxis dataKey="sector" type="category" tick={{ fontSize: 9, fontFamily: 'Inter' }} tickLine={false} axisLine={false} width={100} />
-              <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Inter', fontSize: 12, borderRadius: 8 }} />
-              <Bar dataKey="amount" fill="hsl(var(--dash-navy))" radius={[0, 3, 3, 0]} />
+              <XAxis type="number" tickFormatter={fmtAxis} tick={{ fontSize: 9, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <YAxis dataKey="sector" type="category" tick={{ fontSize: 9, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} width={100} />
+              <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Inter', fontSize: 12, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <Bar dataKey="amount" fill="#021b3b" radius={[0, 3, 3, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
 
         <div className="dash-card">
-          <h3 className="text-sm font-semibold text-foreground mb-4 font-body">Deal Count By Sector</h3>
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Deal Count By Sector</h3>
           <ResponsiveContainer width="100%" height={350}>
             <PieChart>
-              <Pie
-                data={sectorDealCount}
-                cx="50%"
-                cy="50%"
-                innerRadius={60}
-                outerRadius={120}
-                paddingAngle={1}
-                dataKey="value"
-              >
+              <Pie data={sectorDealCount} cx="50%" cy="50%" innerRadius={60} outerRadius={120} paddingAngle={1} dataKey="value">
                 {sectorDealCount.map((_, i) => (
                   <Cell key={i} fill={COLORS[i % COLORS.length]} />
                 ))}
               </Pie>
-              <Tooltip contentStyle={{ fontFamily: 'Inter', fontSize: 12, borderRadius: 8 }} />
+              <Tooltip contentStyle={{ fontFamily: 'Inter', fontSize: 12, borderRadius: 8, border: '1px solid #e0e8f0' }} />
             </PieChart>
           </ResponsiveContainer>
         </div>
 
         <div className="dash-card">
-          <h3 className="text-sm font-semibold text-foreground mb-3 font-body">Investment Round Breakdown</h3>
+          <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Investment Round Breakdown</h3>
           <table className="w-full text-sm font-body">
             <thead>
-              <tr className="border-b border-border">
-                <th className="text-left py-1.5 dash-table-header">Round</th>
-                <th className="text-right py-1.5 dash-table-header">Deal Volume ▼</th>
-                <th className="text-right py-1.5 dash-table-header">Count</th>
+              <tr style={{ borderBottom: '1px solid #e0e8f0' }}>
+                <th className="text-left py-1.5 text-xs font-semibold uppercase tracking-wide" style={{ color: '#6c6c6c' }}>Round</th>
+                <th className="text-right py-1.5 text-xs font-semibold uppercase tracking-wide" style={{ color: '#6c6c6c' }}>Deal Volume ▼</th>
+                <th className="text-right py-1.5 text-xs font-semibold uppercase tracking-wide" style={{ color: '#6c6c6c' }}>Count</th>
               </tr>
             </thead>
             <tbody>
-              {roundBreakdown.map((row) => (
-                <tr key={row.round} className="dash-table-row">
-                  <td className="py-1.5 text-foreground">{row.round}</td>
-                  <td className="py-1.5 text-right font-medium text-foreground">{formatUSD(row.volume)}</td>
+              {roundBreakdown.map((row, i) => (
+                <tr key={row.round} style={{ borderBottom: '1px solid #e0e8f0', background: i % 2 === 0 ? '#f0f6fb' : '#fff' }}>
+                  <td className="py-1.5" style={{ color: '#333' }}>{row.round}</td>
+                  <td className="py-1.5 text-right font-medium" style={{ color: '#0c2a4b' }}>{formatUSD(row.volume)}</td>
                   <td className="py-1.5 text-right">
                     <div className="flex items-center justify-end gap-2">
-                      <span className="text-foreground">{row.count}</span>
-                      <div className="w-16 h-2 bg-muted rounded-full overflow-hidden">
-                        <div
-                          className="h-full rounded-full"
-                          style={{
-                            width: `${(row.count / maxRoundCount) * 100}%`,
-                            backgroundColor: 'hsl(var(--dash-orange))',
-                          }}
-                        />
+                      <span style={{ color: '#333' }}>{row.count}</span>
+                      <div className="w-16 h-2 rounded-full overflow-hidden" style={{ background: '#e6f8ff' }}>
+                        <div className="h-full rounded-full" style={{ width: `${(row.count / maxRoundCount) * 100}%`, background: 'linear-gradient(90deg, #f4a261, #ffb980)' }} />
                       </div>
                     </div>
                   </td>

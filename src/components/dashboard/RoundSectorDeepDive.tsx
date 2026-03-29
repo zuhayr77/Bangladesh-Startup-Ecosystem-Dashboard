@@ -1,8 +1,6 @@
 import { Deal, formatUSD } from "@/hooks/useSheetData";
 import { useMemo } from "react";
-import {
-  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend,
-} from "recharts";
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend } from "recharts";
 
 interface RoundSectorDeepDiveProps {
   deals: Deal[];
@@ -10,24 +8,24 @@ interface RoundSectorDeepDiveProps {
 }
 
 const ROUND_COLORS: Record<string, string> = {
-  'Grant': 'hsl(152, 55%, 45%)',
-  'Pre-Seed': 'hsl(85, 55%, 50%)',
-  'Seed': 'hsl(43, 96%, 56%)',
-  'Pre-Series A': 'hsl(25, 95%, 55%)',
-  'Series A': 'hsl(204, 85%, 55%)',
-  'Series B+': 'hsl(213, 62%, 15%)',
-  'M&A': 'hsl(0, 72%, 55%)',
-  'Debt': 'hsl(270, 55%, 55%)',
-  'Unknown': 'hsl(0, 0%, 70%)',
+  'Grant': '#7EC8F5',
+  'Pre-Seed': '#aee8fb',
+  'Seed': '#4A9BE8',
+  'Pre-Series A': '#2E6EB5',
+  'Series A': '#1B4A8C',
+  'Series B+': '#002D62',
+  'M&A': '#f4a261',
+  'Debt': '#374151',
+  'Unknown': '#9CA3AF',
 };
 
 const SECTOR_COLORS: Record<string, string> = {
-  'Financial Services': 'hsl(213, 62%, 15%)',
-  'Logistics & Mobility': 'hsl(204, 85%, 55%)',
-  'Ecommerce & Retail': 'hsl(43, 96%, 56%)',
-  'Healthcare': 'hsl(152, 55%, 45%)',
-  'Software, Technology & Enterprise Solutions': 'hsl(25, 95%, 55%)',
-  'Consumer Services': 'hsl(0, 72%, 55%)',
+  'Financial Services': '#002D62',
+  'Logistics & Mobility': '#1B4A8C',
+  'Ecommerce & Retail': '#f4a261',
+  'Healthcare': '#4A9BE8',
+  'Software, Technology & Enterprise Solutions': '#7EC8F5',
+  'Consumer Services': '#374151',
 };
 
 export function RoundSectorDeepDive({ deals, showBkash }: RoundSectorDeepDiveProps) {
@@ -45,9 +43,7 @@ export function RoundSectorDeepDive({ deals, showBkash }: RoundSectorDeepDivePro
     return years.map((year) => {
       const yd = filtered.filter((d) => d.year === year);
       const row: Record<string, any> = { year };
-      allRounds.forEach((r) => {
-        row[r] = yd.filter((d) => d.round === r).reduce((s, d) => s + d.amountUSD, 0);
-      });
+      allRounds.forEach((r) => { row[r] = yd.filter((d) => d.round === r).reduce((s, d) => s + d.amountUSD, 0); });
       return row;
     });
   }, [filtered, allRounds]);
@@ -57,9 +53,7 @@ export function RoundSectorDeepDive({ deals, showBkash }: RoundSectorDeepDivePro
     return years.map((year) => {
       const yd = filtered.filter((d) => d.year === year);
       const row: Record<string, any> = { year };
-      top6Sectors.forEach((s) => {
-        row[s] = yd.filter((d) => d.sector === s).reduce((sum, d) => sum + d.amountUSD, 0) / 1_000_000;
-      });
+      top6Sectors.forEach((s) => { row[s] = yd.filter((d) => d.sector === s).reduce((sum, d) => sum + d.amountUSD, 0) / 1_000_000; });
       return row;
     });
   }, [filtered, top6Sectors]);
@@ -75,30 +69,30 @@ export function RoundSectorDeepDive({ deals, showBkash }: RoundSectorDeepDivePro
       <h2 className="dash-section-title mb-4">Round & Sector Deep Dive</h2>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="dash-card">
-          <h3 className="text-sm font-semibold text-foreground mb-4 font-body">Funding by Round Type Over Time (Stacked, USD)</h3>
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Funding by Round Type Over Time (Stacked, USD)</h3>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={roundByYear}>
-              <XAxis dataKey="year" tick={{ fontSize: 10, fontFamily: 'Inter' }} tickLine={false} />
-              <YAxis tickFormatter={fmtAxis} tick={{ fontSize: 10, fontFamily: 'Inter' }} tickLine={false} axisLine={false} />
-              <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Inter', fontSize: 11, borderRadius: 8 }} />
+              <XAxis dataKey="year" tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} />
+              <YAxis tickFormatter={fmtAxis} tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Inter', fontSize: 11, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Legend wrapperStyle={{ fontSize: 9, fontFamily: 'Inter' }} />
               {allRounds.map((r) => (
-                <Bar key={r} dataKey={r} stackId="a" fill={ROUND_COLORS[r] || 'hsl(var(--dash-navy))'} />
+                <Bar key={r} dataKey={r} stackId="a" fill={ROUND_COLORS[r] || '#1B4A8C'} />
               ))}
             </BarChart>
           </ResponsiveContainer>
         </div>
 
         <div className="dash-card">
-          <h3 className="text-sm font-semibold text-foreground mb-4 font-body">Sum of Amount USD by Year and Sector (Top 6, $M)</h3>
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Sum of Amount USD by Year and Sector (Top 6, $M)</h3>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={sectorByYear}>
-              <XAxis dataKey="year" tick={{ fontSize: 10, fontFamily: 'Inter' }} tickLine={false} />
-              <YAxis tick={{ fontSize: 10, fontFamily: 'Inter' }} tickLine={false} axisLine={false} />
-              <Tooltip formatter={(v: number) => `$${v.toFixed(1)}M`} contentStyle={{ fontFamily: 'Inter', fontSize: 11, borderRadius: 8 }} />
+              <XAxis dataKey="year" tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} />
+              <YAxis tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <Tooltip formatter={(v: number) => `$${v.toFixed(1)}M`} contentStyle={{ fontFamily: 'Inter', fontSize: 11, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Legend wrapperStyle={{ fontSize: 9, fontFamily: 'Inter' }} />
               {top6Sectors.map((s, i) => (
-                <Bar key={s} dataKey={s} stackId="a" fill={SECTOR_COLORS[s] || `hsl(${(i * 60) % 360}, 55%, 50%)`} name={s.length > 20 ? s.slice(0, 18) + '...' : s} />
+                <Bar key={s} dataKey={s} stackId="a" fill={SECTOR_COLORS[s] || `hsl(${210 + i * 25}, 55%, ${40 + i * 8}%)`} name={s.length > 20 ? s.slice(0, 18) + '...' : s} />
               ))}
             </BarChart>
           </ResponsiveContainer>
