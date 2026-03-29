@@ -81,7 +81,7 @@ export function InvestmentSourceSection({ deals, showBkash }: InvestmentSourcePr
           <h3 className="text-sm font-semibold text-foreground mb-4 font-body">Deal Count By Investment Source</h3>
           <ResponsiveContainer width="100%" height={320}>
             <LineChart data={dealCountBySource}>
-              <XAxis dataKey="year" tick={{ fontSize: 10, fontFamily: 'Inter', angle: -45 }} tickLine={false} axisLine={{ stroke: 'hsl(var(--border))' }} height={50} textAnchor="end" />
+              <XAxis dataKey="year" tick={{ fontSize: 10, fontFamily: 'Inter' }} tickLine={false} axisLine={{ stroke: 'hsl(var(--border))' }} height={50} />
               <YAxis tick={{ fontSize: 10, fontFamily: 'Inter' }} tickLine={false} axisLine={false} />
               <Tooltip contentStyle={{ fontFamily: 'Inter', fontSize: 12, borderRadius: 8 }} />
               <Legend iconType="square" wrapperStyle={{ fontSize: 11, fontFamily: 'Inter' }} />
