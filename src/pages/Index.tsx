@@ -1,5 +1,5 @@
-import { useState, useMemo, useCallback } from "react";
-import { useSheetData, getUniqueValues, Deal } from "@/hooks/useSheetData";
+import { useState, useMemo } from "react";
+import { useSheetData, getUniqueValues } from "@/hooks/useSheetData";
 import { FilterDropdown } from "@/components/dashboard/FilterDropdown";
 import { KPICards } from "@/components/dashboard/KPICards";
 import { FundingBarChart } from "@/components/dashboard/FundingBarChart";
@@ -7,13 +7,11 @@ import { InvestmentSourceSection } from "@/components/dashboard/InvestmentSource
 import { SectorRoundSection } from "@/components/dashboard/SectorRoundSection";
 import { TrendGrowthSection } from "@/components/dashboard/TrendGrowthSection";
 import { MarketStructureSection } from "@/components/dashboard/MarketStructureSection";
-import { CompanyInvestorSection } from "@/components/dashboard/CompanyInvestorSection";
-import { RoundSectorDeepDive } from "@/components/dashboard/RoundSectorDeepDive";
 import { PortfolioAnalysis } from "@/components/dashboard/PortfolioAnalysis";
 import { CumulativeFundingChart } from "@/components/dashboard/CumulativeFundingChart";
 import { SegmentedStackedChart } from "@/components/dashboard/SegmentedStackedChart";
 import { AverageDealSizeChart } from "@/components/dashboard/AverageDealSizeChart";
-import { Download } from "lucide-react";
+import { SectorTreemap } from "@/components/dashboard/SectorTreemap";
 
 const Index = () => {
   const { data: allDeals, isLoading, error } = useSheetData();
@@ -50,19 +48,6 @@ const Index = () => {
       return true;
     });
   }, [allDeals, yearFilter, quarterFilter, sectorFilter, roundFilter, sourceFilter, investorTypeFilter]);
-
-  const handleExportCSV = useCallback(() => {
-    if (!filteredDeals.length) return;
-    const headers = Object.keys(filteredDeals[0]).join(",");
-    const rows = filteredDeals.map((d) => Object.values(d).join(",")).join("\n");
-    const blob = new Blob([headers + "\n" + rows], { type: "text/csv" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "startup_funding_data.csv";
-    a.click();
-    URL.revokeObjectURL(url);
-  }, [filteredDeals]);
 
   if (isLoading) {
     return (
@@ -111,7 +96,6 @@ const Index = () => {
           <FundingBarChart deals={filteredDeals} showBkash={showBkash} />
           <div>
             <KPICards deals={filteredDeals} showBkash={showBkash} />
-            {/* bKash toggle */}
             <label className="dash-bkash-btn mt-3">
               <input
                 type="checkbox"
@@ -126,10 +110,14 @@ const Index = () => {
         {/* Sections */}
         <div className="space-y-8">
           <InvestmentSourceSection deals={filteredDeals} showBkash={showBkash} />
+
+          {/* Sector Treemap */}
+          <SectorTreemap deals={filteredDeals} showBkash={showBkash} />
+
           <SectorRoundSection deals={filteredDeals} showBkash={showBkash} />
           <TrendGrowthSection deals={filteredDeals} showBkash={showBkash} />
-          
-          {/* New analytical charts */}
+
+          {/* Funding Composition & Deal Metrics */}
           <div>
             <h2 className="dash-section-title mb-4">Funding Composition & Deal Metrics</h2>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -142,8 +130,6 @@ const Index = () => {
           </div>
 
           <MarketStructureSection deals={filteredDeals} showBkash={showBkash} />
-          <CompanyInvestorSection deals={filteredDeals} showBkash={showBkash} />
-          <RoundSectorDeepDive deals={filteredDeals} showBkash={showBkash} />
           <PortfolioAnalysis deals={filteredDeals} showBkash={showBkash} />
         </div>
       </div>
