@@ -42,7 +42,7 @@ export function TrendGrowthSection({ deals, showBkash }: TrendGrowthProps) {
     const yearTotals = years.map((y) => ({ year: y, total: filtered.filter((d) => d.year === y).reduce((s, d) => s + d.amountUSD, 0) }));
     return yearTotals.map((yt, i) => ({
       year: yt.year,
-      growth: i === 0 ? 0 : yearTotals[i - 1].total > 0 ? ((yt.total - yearTotals[i - 1].total) / yearTotals[i - 1].total) * 100 : 0,
+      growth: i === 0 ? 0 : yearTotals[i - 1].total > 0 ? Math.round(((yt.total - yearTotals[i - 1].total) / yearTotals[i - 1].total) * 100) : 0,
     }));
   }, [filtered]);
 
@@ -51,15 +51,15 @@ export function TrendGrowthSection({ deals, showBkash }: TrendGrowthProps) {
       <h2 className="dash-section-title mb-4">Trend & Growth Analysis</h2>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Top 5 Sectors — Annual Funding Trend (USD)</h3>
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Top 5 Sectors — Annual Funding Trend</h3>
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={trendData}>
               <XAxis dataKey="year" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
-              <YAxis tickFormatter={(v) => v >= 1_000_000 ? `${(v / 1_000_000).toFixed(0)}M` : `${(v / 1_000).toFixed(0)}K`} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <YAxis tickFormatter={(v) => v >= 1_000_000 ? `$${Math.round(v / 1_000_000)}M` : `$${Math.round(v / 1_000)}K`} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Lato', fontSize: 11, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
               {top5Sectors.map((s) => (
-                <Line key={s} type="monotone" dataKey={s} stroke={SECTOR_COLORS[s] || '#1B4A8C'} strokeWidth={2} dot={{ r: 2 }} name={s.length > 25 ? s.slice(0, 22) + '...' : s} />
+                <Line key={s} type="monotone" dataKey={s} stroke={SECTOR_COLORS[s] || '#1B4A8C'} strokeWidth={2} dot={{ r: 2 }} name={s.length > 25 ? s.slice(0, 22) + '…' : s} />
               ))}
             </LineChart>
           </ResponsiveContainer>
@@ -70,8 +70,8 @@ export function TrendGrowthSection({ deals, showBkash }: TrendGrowthProps) {
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={yoyGrowth}>
               <XAxis dataKey="year" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
-              <YAxis tickFormatter={(v) => `${v.toFixed(0)}%`} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-              <Tooltip formatter={(v: number) => `${v.toFixed(1)}%`} contentStyle={{ fontFamily: 'Lato', fontSize: 12, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <YAxis tickFormatter={(v) => `${Math.round(v)}%`} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <Tooltip formatter={(v: number) => `${Math.round(v)}%`} contentStyle={{ fontFamily: 'Lato', fontSize: 12, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Bar dataKey="growth" radius={[3, 3, 0, 0]}>
                 {yoyGrowth.map((entry, i) => (
                   <Cell key={i} fill={entry.growth >= 0 ? '#021b3b' : '#f4a261'} />
