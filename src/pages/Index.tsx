@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { useSheetData, getUniqueValues } from "@/hooks/useSheetData";
+import { useSheetData, useAFAnalysis, useSheet17, getUniqueValues } from "@/hooks/useSheetData";
 import { FilterDropdown } from "@/components/dashboard/FilterDropdown";
 import { KPICards } from "@/components/dashboard/KPICards";
 import { FundingBarChart } from "@/components/dashboard/FundingBarChart";
@@ -12,9 +12,13 @@ import { CumulativeFundingChart } from "@/components/dashboard/CumulativeFunding
 import { SegmentedStackedChart } from "@/components/dashboard/SegmentedStackedChart";
 import { AverageDealSizeChart } from "@/components/dashboard/AverageDealSizeChart";
 import { SectorTreemap } from "@/components/dashboard/SectorTreemap";
+import { AFAnalysisCharts } from "@/components/dashboard/AFAnalysisCharts";
+import { Sheet17Charts } from "@/components/dashboard/Sheet17Charts";
 
 const Index = () => {
   const { data: allDeals, isLoading, error } = useSheetData();
+  const { data: afData } = useAFAnalysis();
+  const { data: sheet17Deals } = useSheet17();
 
   const [yearFilter, setYearFilter] = useState<string[]>([]);
   const [quarterFilter, setQuarterFilter] = useState<string[]>([]);
@@ -110,14 +114,11 @@ const Index = () => {
         {/* Sections */}
         <div className="space-y-8">
           <InvestmentSourceSection deals={filteredDeals} showBkash={showBkash} />
-
-          {/* Sector Treemap */}
           <SectorTreemap deals={filteredDeals} showBkash={showBkash} />
-
           <SectorRoundSection deals={filteredDeals} showBkash={showBkash} />
           <TrendGrowthSection deals={filteredDeals} showBkash={showBkash} />
 
-          {/* Funding Composition & Deal Metrics */}
+          {/* Funding Composition */}
           <div>
             <h2 className="dash-section-title mb-4">Funding Composition & Deal Metrics</h2>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -131,6 +132,28 @@ const Index = () => {
 
           <MarketStructureSection deals={filteredDeals} showBkash={showBkash} />
           <PortfolioAnalysis deals={filteredDeals} showBkash={showBkash} />
+
+          {/* AF-Analysis Charts */}
+          {afData && <AFAnalysisCharts data={afData} />}
+
+          {/* Sheet 17 Charts */}
+          {sheet17Deals && sheet17Deals.length > 0 && <Sheet17Charts deals={sheet17Deals} />}
+        </div>
+
+        {/* Data Source Note */}
+        <div className="mt-8 pt-4" style={{ borderTop: '1px solid #e0e8f0' }}>
+          <p className="text-xs text-center" style={{ color: '#6c6c6c', fontFamily: 'Lato' }}>
+            Data sourced from{' '}
+            <a
+              href="https://docs.google.com/spreadsheets/d/1GlU3H3Mj5cwzwsIAlN7pTfgcAEFw-_2gxb_s1gty9JM/edit"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: '#2E6EB5', textDecoration: 'underline' }}
+            >
+              Google Sheets
+            </a>
+            {' '}· Tabs: Deal Flow 2013–2026, Copy of AF-Analysis, Copy of Sheet 17 · Auto-refreshes every 5 minutes
+          </p>
         </div>
       </div>
     </div>
