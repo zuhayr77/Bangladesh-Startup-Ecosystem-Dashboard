@@ -1,7 +1,7 @@
 import { Deal, formatUSD } from "@/hooks/useSheetData";
 import { useMemo } from "react";
 import {
-  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend,
+  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend, Cell,
 } from "recharts";
 
 interface MarketStructureProps {
@@ -9,13 +9,33 @@ interface MarketStructureProps {
   showBkash: boolean;
 }
 
+const STAGE_COLORS: Record<string, string> = {
+  'Grant': '#7EC8F5',
+  'Pre-Seed': '#aee8fb',
+  'Seed': '#4A9BE8',
+  'Pre-Series A': '#2E6EB5',
+  'Series A': '#1B4A8C',
+  'Series B+': '#002D62',
+  'M&A': '#f4a261',
+  'Debt': '#374151',
+  'Unknown': '#9CA3AF',
+};
+
+const QUARTER_COLORS = ['#002D62', '#2E6EB5', '#7EC8F5', '#aee8fb'];
+
 export function MarketStructureSection({ deals, showBkash }: MarketStructureProps) {
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
 
+  // Funding by round (investment stage) — derived from round field
   const stageData = useMemo(() => {
-    const stages: Record<string, number> = {};
-    filtered.forEach((d) => { if (d.stage) stages[d.stage] = (stages[d.stage] || 0) + d.amountUSD; });
-    return Object.entries(stages).sort((a, b) => b[1] - a[1]).map(([stage, amount]) => ({ stage, amount }));
+    const rounds: Record<string, number> = {};
+    filtered.forEach((d) => {
+      const r = d.round || 'Unknown';
+      rounds[r] = (rounds[r] || 0) + d.amountUSD;
+    });
+    return Object.entries(rounds)
+      .sort((a, b) => b[1] - a[1])
+      .map(([round, amount]) => ({ round, amount }));
   }, [filtered]);
 
   const quarterlyData = useMemo(() => {
@@ -41,35 +61,39 @@ export function MarketStructureSection({ deals, showBkash }: MarketStructureProp
   }, [filtered]);
 
   const fmtAxis = (v: number) => {
-    if (v >= 1_000_000) return `${(v / 1_000_000).toFixed(0)}M`;
-    if (v >= 1_000) return `${(v / 1_000).toFixed(0)}K`;
-    return v.toString();
+    if (v >= 1_000_000) return `$${(v / 1_000_000).toFixed(0)}M`;
+    if (v >= 1_000) return `$${(v / 1_000).toFixed(0)}K`;
+    return `$${v}`;
   };
 
   return (
     <div>
-      <h2 className="dash-section-title mb-4">Market Structure & Distribution</h2>
+      <h2 className="dash-section-title mb-4">Market Structure</h2>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Funding by Investment Stage</h3>
-          <ResponsiveContainer width="100%" height={250}>
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Funding by Investment Round</h3>
+          <ResponsiveContainer width="100%" height={280}>
             <BarChart data={stageData} barCategoryGap="30%">
-              <XAxis dataKey="stage" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
-              <YAxis tickFormatter={fmtAxis} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-              <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Lato', fontSize: 12, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-              <Bar dataKey="amount" fill="#021b3b" radius={[3, 3, 0, 0]} />
+              <XAxis dataKey="round" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} interval={0} angle={-20} textAnchor="end" height={50} />
+              <YAxis tickFormatter={fmtAxis} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <Bar dataKey="amount" radius={[3, 3, 0, 0]}>
+                {stageData.map((entry, i) => (
+                  <Cell key={i} fill={STAGE_COLORS[entry.round] || '#1B4A8C'} />
+                ))}
+              </Bar>
             </BarChart>
           </ResponsiveContainer>
         </div>
 
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Quarterly Funding Breakdown by Year</h3>
-          <ResponsiveContainer width="100%" height={250}>
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Quarterly Funding Distribution</h3>
+          <ResponsiveContainer width="100%" height={280}>
             <BarChart data={quarterlyData}>
-              <XAxis dataKey="year" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
-              <YAxis tickFormatter={fmtAxis} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-              <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Lato', fontSize: 12, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-              <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
+              <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
+              <YAxis tickFormatter={fmtAxis} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <Legend wrapperStyle={{ fontSize: 11, fontFamily: 'Lato' }} />
               <Bar dataKey="Q1" stackId="a" fill="#002D62" />
               <Bar dataKey="Q2" stackId="a" fill="#2E6EB5" />
               <Bar dataKey="Q3" stackId="a" fill="#7EC8F5" />
@@ -79,16 +103,16 @@ export function MarketStructureSection({ deals, showBkash }: MarketStructureProp
         </div>
 
         <div className="dash-card lg:col-span-2">
-          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Annual Deal Count vs Funding Volume</h3>
-          <ResponsiveContainer width="100%" height={250}>
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Annual Deals & Funding Volume</h3>
+          <ResponsiveContainer width="100%" height={280}>
             <BarChart data={dealsVsFunding}>
-              <XAxis dataKey="year" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
-              <YAxis yAxisId="left" tickFormatter={fmtAxis} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-              <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-              <Tooltip formatter={(v: number, name: string) => name === 'Funding (USD)' ? formatUSD(v) : v} contentStyle={{ fontFamily: 'Lato', fontSize: 12, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-              <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
-              <Bar yAxisId="left" dataKey="funding" fill="#021b3b" name="Funding (USD)" radius={[3, 3, 0, 0]} />
-              <Bar yAxisId="right" dataKey="deals" fill="#aee8fb" name="Deal Count" radius={[3, 3, 0, 0]} />
+              <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
+              <YAxis yAxisId="left" tickFormatter={fmtAxis} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <Tooltip formatter={(v: number, name: string) => name === 'Funding' ? formatUSD(v) : v} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <Legend wrapperStyle={{ fontSize: 11, fontFamily: 'Lato' }} />
+              <Bar yAxisId="left" dataKey="funding" fill="#021b3b" name="Funding" radius={[3, 3, 0, 0]} />
+              <Bar yAxisId="right" dataKey="deals" fill="#aee8fb" name="Deals" radius={[3, 3, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>

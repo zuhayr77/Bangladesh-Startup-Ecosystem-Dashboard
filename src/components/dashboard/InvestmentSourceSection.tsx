@@ -52,9 +52,9 @@ export function InvestmentSourceSection({ deals, showBkash }: InvestmentSourcePr
   const maxCount = useMemo(() => Math.max(...investorTypeBreakdown.map((d) => d.count)), [investorTypeBreakdown]);
 
   const fmtAxis = (v: number) => {
-    if (v >= 1_000_000) return `${(v / 1_000_000).toFixed(0)}M`;
-    if (v >= 1_000) return `${(v / 1_000).toFixed(0)}K`;
-    return v.toString();
+    if (v >= 1_000_000) return `$${(v / 1_000_000).toFixed(0)}M`;
+    if (v >= 1_000) return `$${(v / 1_000).toFixed(0)}K`;
+    return `$${v}`;
   };
 
   return (
@@ -62,12 +62,12 @@ export function InvestmentSourceSection({ deals, showBkash }: InvestmentSourcePr
       <h2 className="dash-section-title mb-4">Investment Source Analysis</h2>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Global vs Local Funding Volume (USD)</h3>
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Global vs Local Funding</h3>
           <ResponsiveContainer width="100%" height={320}>
             <BarChart data={fundingBySource} layout="vertical" barCategoryGap="30%">
-              <XAxis type="number" tickFormatter={fmtAxis} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-              <YAxis dataKey="year" type="category" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} width={35} />
-              <Tooltip formatter={(v: number) => `$${(v / 1_000_000).toFixed(1)}M`} contentStyle={{ fontFamily: 'Lato', fontSize: 12, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <XAxis type="number" tickFormatter={fmtAxis} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <YAxis dataKey="year" type="category" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} width={35} />
+              <Tooltip formatter={(v: number) => `$${(v / 1_000_000).toFixed(1)}M`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Legend iconType="square" wrapperStyle={{ fontSize: 11, fontFamily: 'Lato' }} />
               <Bar dataKey="Global" fill="#002D62" stackId="a" />
               <Bar dataKey="Local" fill="#aee8fb" stackId="a" />
@@ -76,12 +76,12 @@ export function InvestmentSourceSection({ deals, showBkash }: InvestmentSourcePr
         </div>
 
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Deal Count Trend by Investment Source</h3>
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Deal Count by Source</h3>
           <ResponsiveContainer width="100%" height={320}>
             <LineChart data={dealCountBySource}>
-              <XAxis dataKey="year" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={{ stroke: '#e0e8f0' }} height={50} />
-              <YAxis tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-              <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 12, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={{ stroke: '#e0e8f0' }} height={50} />
+              <YAxis tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Legend iconType="square" wrapperStyle={{ fontSize: 11, fontFamily: 'Lato' }} />
               <Line type="monotone" dataKey="Global" stroke="#021b3b" strokeWidth={2} dot={{ r: 3, fill: '#021b3b' }} />
               <Line type="monotone" dataKey="Local" stroke="#4A9BE8" strokeWidth={2} dot={{ r: 3, fill: '#4A9BE8' }} />
@@ -94,19 +94,19 @@ export function InvestmentSourceSection({ deals, showBkash }: InvestmentSourcePr
           <table className="w-full text-sm font-body">
             <thead>
               <tr style={{ borderBottom: '1px solid #e0e8f0' }}>
-                <th className="text-left py-1.5 text-xs font-semibold uppercase tracking-wide" style={{ color: '#6c6c6c' }}>Investor Type</th>
-                <th className="text-right py-1.5 text-xs font-semibold uppercase tracking-wide" style={{ color: '#6c6c6c' }}>Volume ▼</th>
+                <th className="text-left py-1.5 text-xs font-semibold uppercase tracking-wide" style={{ color: '#6c6c6c' }}>Type</th>
+                <th className="text-right py-1.5 text-xs font-semibold uppercase tracking-wide" style={{ color: '#6c6c6c' }}>Volume</th>
                 <th className="text-right py-1.5 text-xs font-semibold uppercase tracking-wide" style={{ color: '#6c6c6c' }}>Count</th>
               </tr>
             </thead>
             <tbody>
               {investorTypeBreakdown.map((row, i) => (
                 <tr key={row.type} className="dash-hoverable transition-colors cursor-default" style={{ borderBottom: '1px solid #e0e8f0', background: i % 2 === 0 ? '#f0f6fb' : '#fff' }}>
-                  <td className="py-1.5" style={{ color: '#333' }}>{row.type}</td>
-                  <td className="py-1.5 text-right font-medium" style={{ color: '#0c2a4b' }}>{formatUSD(row.volume)}</td>
+                  <td className="py-1.5" style={{ color: '#333', fontSize: 12 }}>{row.type}</td>
+                  <td className="py-1.5 text-right font-medium" style={{ color: '#0c2a4b', fontSize: 12 }}>{formatUSD(row.volume)}</td>
                   <td className="py-1.5 text-right">
                     <div className="flex items-center justify-end gap-2">
-                      <span style={{ color: '#333' }}>{row.count}</span>
+                      <span style={{ color: '#333', fontSize: 12 }}>{row.count}</span>
                       <div className="w-16 h-2 rounded-full overflow-hidden" style={{ background: '#e6f8ff' }}>
                         <div className="h-full rounded-full" style={{ width: `${(row.count / maxCount) * 100}%`, background: 'linear-gradient(90deg, #f4a261, #ffb980)' }} />
                       </div>
