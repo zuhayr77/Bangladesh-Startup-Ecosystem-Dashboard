@@ -14,6 +14,8 @@ import { AverageDealSizeChart } from "@/components/dashboard/AverageDealSizeChar
 import { SectorTreemap } from "@/components/dashboard/SectorTreemap";
 import { AFAnalysisCharts } from "@/components/dashboard/AFAnalysisCharts";
 import { Sheet17Charts } from "@/components/dashboard/Sheet17Charts";
+import { CompanyInvestorSection } from "@/components/dashboard/CompanyInvestorSection";
+import { RoundSectorDeepDive } from "@/components/dashboard/RoundSectorDeepDive";
 
 const Index = () => {
   const { data: allDeals, isLoading, error } = useSheetData();
@@ -120,7 +122,7 @@ const Index = () => {
 
           {/* Funding Composition */}
           <div>
-            <h2 className="dash-section-title mb-4">Funding Composition & Deal Metrics</h2>
+            <h2 className="dash-section-title mb-4">Funding Composition</h2>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               <SegmentedStackedChart deals={filteredDeals} showBkash={showBkash} />
               <CumulativeFundingChart deals={filteredDeals} showBkash={showBkash} />
@@ -131,6 +133,8 @@ const Index = () => {
           </div>
 
           <MarketStructureSection deals={filteredDeals} showBkash={showBkash} />
+          <CompanyInvestorSection deals={filteredDeals} showBkash={showBkash} />
+          <RoundSectorDeepDive deals={filteredDeals} showBkash={showBkash} />
           <PortfolioAnalysis deals={filteredDeals} showBkash={showBkash} />
 
           {/* AF-Analysis Charts */}
@@ -152,7 +156,7 @@ const Index = () => {
             >
               Google Sheets
             </a>
-            {' '}· Tabs: Deal Flow 2013–2026, Copy of AF-Analysis, Copy of Sheet 17 · Auto-refreshes every 5 minutes
+            {' '}· Auto-refreshes every 5 minutes
           </p>
         </div>
       </div>

@@ -17,9 +17,19 @@ const CustomTreemapContent = (props: any) => {
   const { x, y, width, height, name, funding, count, index } = props;
   if (!width || !height || width < 2 || height < 2) return null;
   const color = COLORS[index % COLORS.length];
-  const showText = width > 50 && height > 35;
-  const showCount = width > 60 && height > 50;
-  const fontSize = width > 120 ? 12 : width > 80 ? 10 : 8;
+  const showText = width > 40 && height > 28;
+  const showCount = width > 55 && height > 45;
+
+  // Dynamic font size based on box area
+  const area = width * height;
+  let fontSize = 8;
+  if (area > 25000) fontSize = 13;
+  else if (area > 15000) fontSize = 12;
+  else if (area > 8000) fontSize = 11;
+  else if (area > 4000) fontSize = 10;
+  else if (area > 2000) fontSize = 9;
+
+  const maxChars = Math.floor(width / (fontSize * 0.55));
 
   return (
     <g>
@@ -34,9 +44,9 @@ const CustomTreemapContent = (props: any) => {
             fill="#fff"
             fontSize={fontSize}
             fontFamily="Lato"
-            fontWeight={700}
+            fontWeight={400}
           >
-            {name && name.length > Math.floor(width / (fontSize * 0.6)) ? name.slice(0, Math.floor(width / (fontSize * 0.6)) - 2) + '…' : name}
+            {name && name.length > maxChars ? name.slice(0, maxChars - 1) + '…' : name}
           </text>
           {showCount && (
             <>
@@ -48,6 +58,7 @@ const CustomTreemapContent = (props: any) => {
                 fill="rgba(255,255,255,0.85)"
                 fontSize={fontSize - 1}
                 fontFamily="Lato"
+                fontWeight={400}
               >
                 {formatUSD(funding)}
               </text>
@@ -59,6 +70,7 @@ const CustomTreemapContent = (props: any) => {
                 fill="rgba(255,255,255,0.7)"
                 fontSize={fontSize - 2}
                 fontFamily="Lato"
+                fontWeight={400}
               >
                 {count} deals
               </text>
@@ -92,15 +104,13 @@ export function SectorTreemap({ deals, showBkash }: SectorTreemapProps) {
   }, [filtered]);
 
   const totalDeals = useMemo(() => treemapData.reduce((s, d) => s + d.count, 0), [treemapData]);
+  const totalFunding = useMemo(() => filtered.reduce((s, d) => s + d.amountUSD, 0), [filtered]);
 
   return (
     <div className="dash-card">
-      <h3 className="text-sm font-semibold mb-1 font-body" style={{ color: '#0c2a4b' }}>
-        Sector Landscape — Funding Volume & Deal Count
+      <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>
+        Sector Funding Landscape
       </h3>
-      <p className="text-xs mb-4" style={{ color: '#6c6c6c' }}>
-        Area = funding volume · Labels show USD value and deal count · {treemapData.length} sectors, {totalDeals} total deals
-      </p>
       <ResponsiveContainer width="100%" height={420}>
         <Treemap
           data={treemapData}
@@ -114,11 +124,11 @@ export function SectorTreemap({ deals, showBkash }: SectorTreemapProps) {
               if (!payload?.length) return null;
               const d = payload[0].payload;
               return (
-                <div style={{ background: '#fff', border: '1px solid #e0e8f0', borderRadius: 8, padding: 10, fontFamily: 'Lato', fontSize: 12 }}>
+                <div style={{ background: '#fff', border: '1px solid #e0e8f0', borderRadius: 8, padding: 10, fontFamily: 'Lato', fontSize: 13 }}>
                   <p style={{ fontWeight: 700, color: '#0c2a4b', marginBottom: 4 }}>{d.name}</p>
                   <p style={{ color: '#6c6c6c' }}>Funding: {formatUSD(d.funding)}</p>
                   <p style={{ color: '#6c6c6c' }}>Deals: {d.count}</p>
-                  <p style={{ color: '#6c6c6c' }}>Share: {d.funding && filtered.length ? ((d.funding / filtered.reduce((s: number, dd: Deal) => s + dd.amountUSD, 0)) * 100).toFixed(1) : '0'}%</p>
+                  <p style={{ color: '#6c6c6c' }}>Share: {totalFunding > 0 ? ((d.funding / totalFunding) * 100).toFixed(1) : '0'}%</p>
                 </div>
               );
             }}

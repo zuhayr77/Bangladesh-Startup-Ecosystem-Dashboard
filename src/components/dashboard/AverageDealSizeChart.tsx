@@ -29,26 +29,25 @@ export function AverageDealSizeChart({ deals, showBkash }: AverageDealSizeChartP
 
   return (
     <div className="dash-card">
-      <h3 className="text-sm font-semibold mb-1 font-body" style={{ color: '#0c2a4b' }}>Average Deal Size ($K) & Deal Count</h3>
-      <p className="text-xs mb-4" style={{ color: '#6c6c6c' }}>Bars show average deal size; line shows deal count per year</p>
+      <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Average Deal Size & Deal Count</h3>
       <ResponsiveContainer width="100%" height={300}>
         <ComposedChart data={data}>
-          <XAxis dataKey="year" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
+          <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
           <YAxis
             yAxisId="left"
             tickFormatter={(v: number) => `$${v}K`}
-            tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }}
+            tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }}
             tickLine={false}
             axisLine={false}
           />
           <YAxis
             yAxisId="right"
             orientation="right"
-            tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#f4a261' }}
+            tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#f4a261' }}
             tickLine={false}
             axisLine={false}
           />
-          <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 12, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+          <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
           <Legend wrapperStyle={{ fontSize: 11, fontFamily: 'Lato' }} />
           <Bar yAxisId="left" dataKey="Avg Deal Size" fill="#002D62" name="Avg Deal Size ($K)" radius={[3, 3, 0, 0]} barSize={24} />
           <Line yAxisId="right" type="monotone" dataKey="Deal Count" stroke="#f4a261" strokeWidth={2.5} dot={{ r: 4, fill: '#f4a261' }} name="Deal Count" />
