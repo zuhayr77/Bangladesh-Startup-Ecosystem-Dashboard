@@ -15,7 +15,7 @@ const COLORS = [
 
 const CustomTreemapContent = (props: any) => {
   const { x, y, width, height, name, funding, count, index } = props;
-  if (width < 2 || height < 2) return null;
+  if (!width || !height || width < 2 || height < 2) return null;
   const color = COLORS[index % COLORS.length];
   const showText = width > 50 && height > 35;
   const showCount = width > 60 && height > 50;
@@ -118,7 +118,7 @@ export function SectorTreemap({ deals, showBkash }: SectorTreemapProps) {
                   <p style={{ fontWeight: 700, color: '#0c2a4b', marginBottom: 4 }}>{d.name}</p>
                   <p style={{ color: '#6c6c6c' }}>Funding: {formatUSD(d.funding)}</p>
                   <p style={{ color: '#6c6c6c' }}>Deals: {d.count}</p>
-                  <p style={{ color: '#6c6c6c' }}>Share: {((d.funding / filtered.reduce((s: number, dd: Deal) => s + dd.amountUSD, 0)) * 100).toFixed(1)}%</p>
+                  <p style={{ color: '#6c6c6c' }}>Share: {d.funding && filtered.length ? ((d.funding / filtered.reduce((s: number, dd: Deal) => s + dd.amountUSD, 0)) * 100).toFixed(1) : '0'}%</p>
                 </div>
               );
             }}

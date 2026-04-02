@@ -46,7 +46,7 @@ export function CumulativeFundingChart({ deals, showBkash }: CumulativeFundingCh
             tickLine={false}
             axisLine={false}
           />
-          <Tooltip formatter={(v: number) => `$${v.toFixed(0)}M`} contentStyle={{ fontFamily: 'Lato', fontSize: 12, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+          <Tooltip formatter={(v: number) => `$${(v ?? 0).toFixed(0)}M`} contentStyle={{ fontFamily: 'Lato', fontSize: 12, borderRadius: 8, border: '1px solid #e0e8f0' }} />
           <Legend wrapperStyle={{ fontSize: 11, fontFamily: 'Lato' }} />
           <Area type="monotone" dataKey="Global" stackId="1" stroke="#002D62" fill="#002D62" fillOpacity={0.85} strokeWidth={2} />
           <Area type="monotone" dataKey="Local" stackId="1" stroke="#f4a261" fill="#f4a261" fillOpacity={0.75} strokeWidth={2} />
