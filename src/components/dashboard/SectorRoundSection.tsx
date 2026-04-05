@@ -24,9 +24,7 @@ export function SectorRoundSection({ deals, showBkash }: SectorRoundProps) {
   const maxRoundCount = useMemo(() => Math.max(...roundBreakdown.map((d) => d.count)), [roundBreakdown]);
 
   return (
-    <div>
-      <h2 className="dash-section-title mb-4">Round Breakdown</h2>
-      <div className="dash-card">
+    <div className="dash-card h-full">
         <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Investment Round Summary</h3>
         <table className="w-full text-sm font-body">
           <thead>
@@ -53,7 +51,6 @@ export function SectorRoundSection({ deals, showBkash }: SectorRoundProps) {
             ))}
           </tbody>
         </table>
-      </div>
     </div>
   );
 }

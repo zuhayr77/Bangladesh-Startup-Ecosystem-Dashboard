@@ -117,8 +117,15 @@ const Index = () => {
         <div className="space-y-8">
           <InvestmentSourceSection deals={filteredDeals} showBkash={showBkash} />
           <SectorTreemap deals={filteredDeals} showBkash={showBkash} />
-          <SectorRoundSection deals={filteredDeals} showBkash={showBkash} />
-          <TrendGrowthSection deals={filteredDeals} showBkash={showBkash} />
+          
+          {/* Round Breakdown + Top 5 Sectors side by side */}
+          <div>
+            <h2 className="dash-section-title mb-4">Trends & Growth</h2>
+            <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-4">
+              <SectorRoundSection deals={filteredDeals} showBkash={showBkash} />
+              <TrendGrowthSection deals={filteredDeals} showBkash={showBkash} />
+            </div>
+          </div>
 
           {/* Funding Composition */}
           <div>
@@ -154,7 +161,7 @@ const Index = () => {
               rel="noopener noreferrer"
               style={{ color: '#2E6EB5', textDecoration: 'underline' }}
             >
-              Google Sheets
+              LightCastle Partners Data
             </a>
             {' '}· Auto-refreshes every 5 minutes
           </p>

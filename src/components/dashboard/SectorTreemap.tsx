@@ -20,7 +20,6 @@ const CustomTreemapContent = (props: any) => {
   const showText = width > 40 && height > 28;
   const showCount = width > 55 && height > 45;
 
-  // Dynamic font size based on box area
   const area = width * height;
   let fontSize = 8;
   if (area > 25000) fontSize = 13;
@@ -44,7 +43,7 @@ const CustomTreemapContent = (props: any) => {
             fill="#fff"
             fontSize={fontSize}
             fontFamily="Lato"
-            fontWeight={400}
+            fontWeight={300}
           >
             {name && name.length > maxChars ? name.slice(0, maxChars - 1) + '…' : name}
           </text>
@@ -58,9 +57,9 @@ const CustomTreemapContent = (props: any) => {
                 fill="rgba(255,255,255,0.85)"
                 fontSize={fontSize - 1}
                 fontFamily="Lato"
-                fontWeight={400}
+                fontWeight={300}
               >
-                {formatUSD(funding)}
+                {formatUSD(funding || 0)}
               </text>
               <text
                 x={x + width / 2}
@@ -70,9 +69,9 @@ const CustomTreemapContent = (props: any) => {
                 fill="rgba(255,255,255,0.7)"
                 fontSize={fontSize - 2}
                 fontFamily="Lato"
-                fontWeight={400}
+                fontWeight={300}
               >
-                {count} deals
+                {count || 0} deals
               </text>
             </>
           )}
@@ -103,7 +102,6 @@ export function SectorTreemap({ deals, showBkash }: SectorTreemapProps) {
       }));
   }, [filtered]);
 
-  const totalDeals = useMemo(() => treemapData.reduce((s, d) => s + d.count, 0), [treemapData]);
   const totalFunding = useMemo(() => filtered.reduce((s, d) => s + d.amountUSD, 0), [filtered]);
 
   return (
@@ -126,7 +124,7 @@ export function SectorTreemap({ deals, showBkash }: SectorTreemapProps) {
               return (
                 <div style={{ background: '#fff', border: '1px solid #e0e8f0', borderRadius: 8, padding: 10, fontFamily: 'Lato', fontSize: 13 }}>
                   <p style={{ fontWeight: 700, color: '#0c2a4b', marginBottom: 4 }}>{d.name}</p>
-                  <p style={{ color: '#6c6c6c' }}>Funding: {formatUSD(d.funding)}</p>
+                  <p style={{ color: '#6c6c6c' }}>Funding: {formatUSD(d.funding || 0)}</p>
                   <p style={{ color: '#6c6c6c' }}>Deals: {d.count}</p>
                   <p style={{ color: '#6c6c6c' }}>Share: {totalFunding > 0 ? ((d.funding / totalFunding) * 100).toFixed(1) : '0'}%</p>
                 </div>

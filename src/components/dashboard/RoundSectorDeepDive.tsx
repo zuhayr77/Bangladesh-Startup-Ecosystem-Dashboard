@@ -21,14 +21,29 @@ const ROUND_COLORS: Record<string, string> = {
 
 export function RoundSectorDeepDive({ deals, showBkash }: RoundSectorDeepDiveProps) {
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
-
   const allRounds = useMemo(() => [...new Set(filtered.map((d) => d.round).filter(Boolean))], [filtered]);
 
   const roundByYear = useMemo(() => {
     const years = [...new Set(filtered.map((d) => d.year))].filter(Boolean).sort();
-    return years.map((year) => {
-      const yd = filtered.filter((d) => d.year === year);
-      const row: Record<string, any> = { year };
+    // Compress 2010-2017
+    const grouped: { label: string; years: string[] }[] = [];
+    let earlyYears: string[] = [];
+    for (const y of years) {
+      if (parseInt(y) <= 2017) {
+        earlyYears.push(y);
+      } else {
+        if (earlyYears.length > 0) {
+          grouped.push({ label: '2010–17', years: earlyYears });
+          earlyYears = [];
+        }
+        grouped.push({ label: y, years: [y] });
+      }
+    }
+    if (earlyYears.length > 0) grouped.push({ label: '2010–17', years: earlyYears });
+
+    return grouped.map(({ label, years: yrs }) => {
+      const yd = filtered.filter((d) => yrs.includes(d.year));
+      const row: Record<string, any> = { year: label };
       allRounds.forEach((r) => { row[r] = yd.filter((d) => d.round === r).reduce((s, d) => s + d.amountUSD, 0); });
       return row;
     });
