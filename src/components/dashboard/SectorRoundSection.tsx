@@ -51,7 +51,6 @@ export function SectorRoundSection({ deals, showBkash }: SectorRoundProps) {
             ))}
           </tbody>
         </table>
-      </div>
     </div>
   );
 }
