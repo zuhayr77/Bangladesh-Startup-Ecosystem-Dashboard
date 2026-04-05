@@ -21,12 +21,9 @@ const STAGE_COLORS: Record<string, string> = {
   'Unknown': '#9CA3AF',
 };
 
-const QUARTER_COLORS = ['#002D62', '#2E6EB5', '#7EC8F5', '#aee8fb'];
-
 export function MarketStructureSection({ deals, showBkash }: MarketStructureProps) {
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
 
-  // Funding by round (investment stage) — derived from round field
   const stageData = useMemo(() => {
     const rounds: Record<string, number> = {};
     filtered.forEach((d) => {
@@ -38,12 +35,28 @@ export function MarketStructureSection({ deals, showBkash }: MarketStructureProp
       .map(([round, amount]) => ({ round, amount }));
   }, [filtered]);
 
+  // Compress 2010-2017 into one bucket for quarterly
   const quarterlyData = useMemo(() => {
     const years = [...new Set(filtered.map((d) => d.year))].filter(Boolean).sort();
-    return years.map((year) => {
-      const yd = filtered.filter((d) => d.year === year);
+    const grouped: { label: string; years: string[] }[] = [];
+    let earlyYears: string[] = [];
+    for (const y of years) {
+      if (parseInt(y) <= 2017) {
+        earlyYears.push(y);
+      } else {
+        if (earlyYears.length > 0) {
+          grouped.push({ label: '2010–17', years: earlyYears });
+          earlyYears = [];
+        }
+        grouped.push({ label: y, years: [y] });
+      }
+    }
+    if (earlyYears.length > 0) grouped.push({ label: '2010–17', years: earlyYears });
+
+    return grouped.map(({ label, years: yrs }) => {
+      const yd = filtered.filter((d) => yrs.includes(d.year));
       return {
-        year,
+        year: label,
         Q1: yd.filter((d) => d.quarter === "Q1").reduce((s, d) => s + d.amountUSD, 0),
         Q2: yd.filter((d) => d.quarter === "Q2").reduce((s, d) => s + d.amountUSD, 0),
         Q3: yd.filter((d) => d.quarter === "Q3").reduce((s, d) => s + d.amountUSD, 0),
@@ -52,11 +65,27 @@ export function MarketStructureSection({ deals, showBkash }: MarketStructureProp
     });
   }, [filtered]);
 
+  // Compress 2010-2017 for deals vs funding
   const dealsVsFunding = useMemo(() => {
     const years = [...new Set(filtered.map((d) => d.year))].filter(Boolean).sort();
-    return years.map((year) => {
-      const yd = filtered.filter((d) => d.year === year);
-      return { year, deals: yd.length, funding: yd.reduce((s, d) => s + d.amountUSD, 0) };
+    const grouped: { label: string; years: string[] }[] = [];
+    let earlyYears: string[] = [];
+    for (const y of years) {
+      if (parseInt(y) <= 2017) {
+        earlyYears.push(y);
+      } else {
+        if (earlyYears.length > 0) {
+          grouped.push({ label: '2010–17', years: earlyYears });
+          earlyYears = [];
+        }
+        grouped.push({ label: y, years: [y] });
+      }
+    }
+    if (earlyYears.length > 0) grouped.push({ label: '2010–17', years: earlyYears });
+
+    return grouped.map(({ label, years: yrs }) => {
+      const yd = filtered.filter((d) => yrs.includes(d.year));
+      return { year: label, deals: yd.length, funding: yd.reduce((s, d) => s + d.amountUSD, 0) };
     });
   }, [filtered]);
 
@@ -71,7 +100,7 @@ export function MarketStructureSection({ deals, showBkash }: MarketStructureProp
       <h2 className="dash-section-title mb-4">Market Structure</h2>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Funding by Investment Round</h3>
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Funding by Round</h3>
           <ResponsiveContainer width="100%" height={280}>
             <BarChart data={stageData} barCategoryGap="30%">
               <XAxis dataKey="round" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} interval={0} angle={-20} textAnchor="end" height={50} />
@@ -87,7 +116,7 @@ export function MarketStructureSection({ deals, showBkash }: MarketStructureProp
         </div>
 
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Quarterly Funding Distribution</h3>
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Quarterly Funding</h3>
           <ResponsiveContainer width="100%" height={280}>
             <BarChart data={quarterlyData}>
               <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
@@ -103,7 +132,7 @@ export function MarketStructureSection({ deals, showBkash }: MarketStructureProp
         </div>
 
         <div className="dash-card lg:col-span-2">
-          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Annual Deals & Funding Volume</h3>
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Annual Deals & Funding</h3>
           <ResponsiveContainer width="100%" height={280}>
             <BarChart data={dealsVsFunding}>
               <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />

@@ -1,6 +1,7 @@
-import { Deal } from "@/hooks/useSheetData";
+import { Deal, formatUSD } from "@/hooks/useSheetData";
 import { useMemo } from "react";
-import { ScatterChart, Scatter, XAxis, YAxis, ZAxis, Tooltip, ResponsiveContainer, Legend } from "recharts";
+import { ScatterChart, Scatter, XAxis, YAxis, ZAxis, Tooltip, ResponsiveContainer } from "recharts";
+import { BarChart, Bar, Cell, LabelList } from "recharts";
 
 interface PortfolioAnalysisProps {
   deals: Deal[];
@@ -25,6 +26,11 @@ const SECTOR_COLORS: Record<string, string> = {
   'Legal Technology': '#bfefff',
 };
 
+const BLUE_SHADES = [
+  '#002D62', '#0c2a4b', '#1B4A8C', '#2E6EB5', '#4A9BE8',
+  '#7EC8F5', '#aee8fb', '#b0d9f7', '#c8e6ff', '#d1e9ff',
+];
+
 export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) {
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
 
@@ -47,7 +53,6 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
       .sort((a, b) => b.y - a.y);
   }, [filtered]);
 
-  // Build legend items
   const legendItems = useMemo(() => {
     return bubbleData.map(b => ({
       name: b.name,
@@ -55,10 +60,34 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
     }));
   }, [bubbleData]);
 
+  // Sector funding share — horizontal bar
+  const sectorShare = useMemo(() => {
+    const total = filtered.reduce((s, d) => s + d.amountUSD, 0);
+    const sectors: Record<string, number> = {};
+    filtered.forEach((d) => { if (d.sector) sectors[d.sector] = (sectors[d.sector] || 0) + d.amountUSD; });
+    return Object.entries(sectors)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 10)
+      .map(([name, amount]) => ({
+        name: name.length > 20 ? name.slice(0, 18) + '…' : name,
+        share: total > 0 ? Math.round((amount / total) * 100) : 0,
+        amount,
+      }));
+  }, [filtered]);
+
+  // Investor type deal count
+  const investorTypeDealCount = useMemo(() => {
+    const types: Record<string, number> = {};
+    filtered.forEach((d) => { if (d.investorType) types[d.investorType] = (types[d.investorType] || 0) + 1; });
+    return Object.entries(types)
+      .sort((a, b) => b[1] - a[1])
+      .map(([name, count]) => ({ name, count }));
+  }, [filtered]);
+
   return (
     <div>
       <h2 className="dash-section-title mb-4">Portfolio Analysis</h2>
-      <div className="dash-card">
+      <div className="dash-card mb-4">
         <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>
           Sector Performance Overview
         </h3>
@@ -105,6 +134,41 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
             }} />
           </ScatterChart>
         </ResponsiveContainer>
+      </div>
+
+      {/* New charts below bubble */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="dash-card">
+          <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Sector Funding Share (%)</h3>
+          <ResponsiveContainer width="100%" height={350}>
+            <BarChart data={sectorShare} layout="vertical" barCategoryGap="20%">
+              <XAxis type="number" tickFormatter={(v) => `${v}%`} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <YAxis dataKey="name" type="category" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} width={120} />
+              <Tooltip formatter={(v: number) => `${v}%`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <Bar dataKey="share" radius={[0, 3, 3, 0]}>
+                {sectorShare.map((_, i) => (
+                  <Cell key={i} fill={BLUE_SHADES[i % BLUE_SHADES.length]} />
+                ))}
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+
+        <div className="dash-card">
+          <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Deals by Investor Type</h3>
+          <ResponsiveContainer width="100%" height={350}>
+            <BarChart data={investorTypeDealCount} layout="vertical" barCategoryGap="25%">
+              <XAxis type="number" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <YAxis dataKey="name" type="category" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} width={130} />
+              <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <Bar dataKey="count" radius={[0, 3, 3, 0]}>
+                {investorTypeDealCount.map((_, i) => (
+                  <Cell key={i} fill={BLUE_SHADES[i % BLUE_SHADES.length]} />
+                ))}
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
       </div>
     </div>
   );
