@@ -18,6 +18,14 @@ const SECTIONS = [
   { id: 'deals', label: 'Deal History' },
 ];
 
+// Fields to exclude from details table
+const EXCLUDE_FIELDS = new Set([
+  'Logo', 'logo', 'Company', 'company', 'Name', 'name',
+  'Description', 'description', 'Bio', 'bio',
+  'Facebook', 'facebook', 'LinkedIn', 'linkedin', 'Linkedin',
+  'Website', 'website', 'URL', 'url', 'Twitter', 'twitter',
+]);
+
 const CompanyProfile = () => {
   const { name } = useParams<{ name: string }>();
   const navigate = useNavigate();
@@ -42,8 +50,21 @@ const CompanyProfile = () => {
 
   const logoUrl = useMemo(() => {
     if (!companyDBRecord) return null;
-    const logo = companyDBRecord['Logo'] || companyDBRecord['logo'] || '';
-    return logo || null;
+    return companyDBRecord['Logo'] || companyDBRecord['logo'] || null;
+  }, [companyDBRecord]);
+
+  const description = useMemo(() => {
+    if (!companyDBRecord) return '';
+    return companyDBRecord['Description'] || companyDBRecord['description'] || companyDBRecord['Bio'] || companyDBRecord['bio'] || '';
+  }, [companyDBRecord]);
+
+  const socialLinks = useMemo(() => {
+    if (!companyDBRecord) return { website: '', linkedin: '', facebook: '' };
+    return {
+      website: (companyDBRecord['Website'] || companyDBRecord['website'] || companyDBRecord['URL'] || companyDBRecord['url'] || '').toString(),
+      linkedin: (companyDBRecord['LinkedIn'] || companyDBRecord['linkedin'] || companyDBRecord['Linkedin'] || '').toString(),
+      facebook: (companyDBRecord['Facebook'] || companyDBRecord['facebook'] || '').toString(),
+    };
   }, [companyDBRecord]);
 
   const profile = useMemo(() => {
@@ -126,7 +147,10 @@ const CompanyProfile = () => {
     );
   }
 
-  const dbFields = companyDBRecord ? Object.entries(companyDBRecord).filter(([k, v]) => v && k !== 'Logo' && k !== 'logo' && k !== 'Company' && k !== 'company' && k !== 'Name' && k !== 'name') : [];
+  // Filter DB fields for the details table — exclude social/logo/name/bio
+  const dbFields = companyDBRecord
+    ? Object.entries(companyDBRecord).filter(([k, v]) => v && !EXCLUDE_FIELDS.has(k))
+    : [];
 
   return (
     <div className="min-h-screen bg-background">
@@ -136,44 +160,75 @@ const CompanyProfile = () => {
           ← Back to Dashboard
         </button>
 
-        {/* Header — larger font */}
+        {/* Bio header — Crunchbase-style */}
         <div className="dash-card mb-6">
-          <div className="flex flex-col lg:flex-row lg:items-center gap-6">
+          <div className="flex items-start gap-5">
             {/* Logo */}
-            {logoUrl && (
-              <div className="flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border" style={{ borderColor: '#e0e8f0' }}>
-                <img src={logoUrl} alt={profile.name} className="w-full h-full object-contain" />
-              </div>
-            )}
-            <div className="flex-1">
-              <h1 className="text-3xl font-bold font-body" style={{ color: '#0c2a4b' }}>{profile.name}</h1>
-              <div className="flex flex-wrap gap-2 mt-2">
-                {profile.sectors.map(s => (
-                  <span key={s} className="px-3 py-1 rounded-full text-sm" style={{ background: '#e6f8ff', color: '#0c2a4b', fontFamily: 'Lato', border: '1px solid #b0d9f7' }}>{s}</span>
-                ))}
-                {profile.focus && (
-                  <span className="px-3 py-1 rounded-full text-sm" style={{ background: '#f4a261', color: '#fff', fontFamily: 'Lato' }}>{profile.focus}</span>
-                )}
-              </div>
-              {/* Bio info from DB */}
-              {companyDBRecord && (
-                <p className="mt-2 text-base" style={{ color: '#333', fontFamily: 'Lato' }}>
-                  {companyDBRecord['Description'] || companyDBRecord['description'] || companyDBRecord['Bio'] || companyDBRecord['bio'] || ''}
-                </p>
+            <div className="flex-shrink-0 w-[80px] h-[80px] rounded-lg overflow-hidden border flex items-center justify-center bg-white" style={{ borderColor: '#e0e8f0' }}>
+              {logoUrl ? (
+                <img src={logoUrl} alt={profile.name} className="w-full h-full object-contain p-1" />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center" style={{ background: '#f0f6fb', color: '#002D62', fontFamily: 'Lato', fontSize: 28, fontWeight: 700 }}>
+                  {profile.name.charAt(0)}
+                </div>
               )}
             </div>
-            <div className="flex gap-6 flex-shrink-0">
+
+            {/* Name, description, meta, social */}
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-3 flex-wrap">
+                <h1 className="text-2xl font-bold font-body" style={{ color: '#0c2a4b' }}>{profile.name}</h1>
+                {/* Social links */}
+                <div className="flex items-center gap-2">
+                  {socialLinks.website && (
+                    <a href={socialLinks.website.startsWith('http') ? socialLinks.website : `https://${socialLinks.website}`} target="_blank" rel="noopener noreferrer" title="Website">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6c6c6c" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    </a>
+                  )}
+                  {socialLinks.linkedin && (
+                    <a href={socialLinks.linkedin.startsWith('http') ? socialLinks.linkedin : `https://${socialLinks.linkedin}`} target="_blank" rel="noopener noreferrer" title="LinkedIn">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="#0077B5"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    </a>
+                  )}
+                  {socialLinks.facebook && (
+                    <a href={socialLinks.facebook.startsWith('http') ? socialLinks.facebook : `https://${socialLinks.facebook}`} target="_blank" rel="noopener noreferrer" title="Facebook">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              {description && (
+                <p className="mt-2 text-sm" style={{ color: '#333', fontFamily: 'Lato', lineHeight: 1.5 }}>{description}</p>
+              )}
+
+              {/* Meta info row */}
+              <div className="flex flex-wrap items-center gap-4 mt-3" style={{ fontSize: 13, fontFamily: 'Lato', color: '#6c6c6c' }}>
+                <span>📍 {profile.sources.join(', ') || 'Bangladesh'}</span>
+                <span>🏷️ {profile.rounds.join(', ')}</span>
+                <span>📅 {profile.firstYear}–{profile.lastYear}</span>
+              </div>
+
+              {/* Sector tags */}
+              <div className="flex flex-wrap gap-2 mt-3">
+                {profile.sectors.map(s => (
+                  <span key={s} className="px-3 py-1 rounded-full text-xs" style={{ background: '#e6f8ff', color: '#0c2a4b', fontFamily: 'Lato', border: '1px solid #b0d9f7' }}>{s}</span>
+                ))}
+                {profile.focus && (
+                  <span className="px-3 py-1 rounded-full text-xs" style={{ background: '#002D62', color: '#fff', fontFamily: 'Lato' }}>{profile.focus}</span>
+                )}
+              </div>
+            </div>
+
+            {/* Key stats on right */}
+            <div className="hidden lg:flex gap-6 flex-shrink-0 pt-2">
               <div className="text-center">
-                <div className="text-3xl font-bold" style={{ color: '#002D62', fontFamily: 'Lato' }}>{formatUSD(profile.totalFunding)}</div>
-                <div className="text-sm" style={{ color: '#6c6c6c', fontFamily: 'Lato' }}>Total Funding</div>
+                <div className="text-2xl font-bold" style={{ color: '#002D62', fontFamily: 'Lato' }}>{formatUSD(profile.totalFunding)}</div>
+                <div className="text-xs" style={{ color: '#6c6c6c', fontFamily: 'Lato' }}>Total Funding</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold" style={{ color: '#002D62', fontFamily: 'Lato' }}>{profile.dealCount}</div>
-                <div className="text-sm" style={{ color: '#6c6c6c', fontFamily: 'Lato' }}>Deals</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold" style={{ color: '#002D62', fontFamily: 'Lato' }}>{profile.firstYear}–{profile.lastYear}</div>
-                <div className="text-sm" style={{ color: '#6c6c6c', fontFamily: 'Lato' }}>Active Period</div>
+                <div className="text-2xl font-bold" style={{ color: '#002D62', fontFamily: 'Lato' }}>{profile.dealCount}</div>
+                <div className="text-xs" style={{ color: '#6c6c6c', fontFamily: 'Lato' }}>Deals</div>
               </div>
             </div>
           </div>
@@ -207,20 +262,22 @@ const CompanyProfile = () => {
           <div className="flex-1 space-y-6">
             {/* Overview */}
             <div id="overview">
-              <h2 className="text-xl font-bold mb-4 font-body" style={{ color: '#0c2a4b' }}>Overview</h2>
+              <h2 className="text-lg font-bold mb-4 font-body" style={{ color: '#0c2a4b' }}>Overview</h2>
               
-              {/* Details from Company Database */}
+              {/* Details from Company Database — compact table */}
               {dbFields.length > 0 && (
                 <div className="dash-card mb-4">
                   <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Details</h3>
-                  <div className="grid grid-cols-2 gap-x-8 gap-y-2">
-                    {dbFields.map(([key, value]) => (
-                      <div key={key} className="flex justify-between py-1.5" style={{ borderBottom: '1px solid #f0f6fb' }}>
-                        <span className="text-xs font-semibold uppercase" style={{ color: '#6c6c6c', fontFamily: 'Lato' }}>{key}</span>
-                        <span className="text-sm text-right" style={{ color: '#333', fontFamily: 'Lato', maxWidth: '60%' }}>{String(value)}</span>
-                      </div>
-                    ))}
-                  </div>
+                  <table className="w-full text-sm font-body">
+                    <tbody>
+                      {dbFields.map(([key, value], i) => (
+                        <tr key={key} className="dash-hoverable" style={{ borderBottom: '1px solid #f0f6fb', background: i % 2 === 0 ? '#fafcfe' : '#fff' }}>
+                          <td className="py-1.5 pr-4 text-xs font-semibold uppercase w-[35%]" style={{ color: '#6c6c6c', fontFamily: 'Lato' }}>{key}</td>
+                          <td className="py-1.5 text-sm" style={{ color: '#333', fontFamily: 'Lato' }}>{String(value)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
               )}
 
@@ -247,7 +304,7 @@ const CompanyProfile = () => {
 
             {/* Funding Charts */}
             <div id="funding">
-              <h2 className="text-xl font-bold mb-4 font-body" style={{ color: '#0c2a4b' }}>Funding</h2>
+              <h2 className="text-lg font-bold mb-4 font-body" style={{ color: '#0c2a4b' }}>Funding</h2>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <div className="dash-card">
                   <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Funding by Round</h3>
@@ -321,7 +378,7 @@ const CompanyProfile = () => {
 
             {/* Investors */}
             <div id="investors">
-              <h2 className="text-xl font-bold mb-4 font-body" style={{ color: '#0c2a4b' }}>Investors</h2>
+              <h2 className="text-lg font-bold mb-4 font-body" style={{ color: '#0c2a4b' }}>Investors</h2>
               <div className="dash-card">
                 <div className="mb-4">
                   <p className="text-xs font-semibold uppercase mb-2" style={{ color: '#6c6c6c', fontFamily: 'Lato' }}>Lead Investors</p>
@@ -347,7 +404,7 @@ const CompanyProfile = () => {
 
             {/* Deal history table */}
             <div id="deals">
-              <h2 className="text-xl font-bold mb-4 font-body" style={{ color: '#0c2a4b' }}>Deal History</h2>
+              <h2 className="text-lg font-bold mb-4 font-body" style={{ color: '#0c2a4b' }}>Deal History</h2>
               <div className="dash-card">
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm font-body">

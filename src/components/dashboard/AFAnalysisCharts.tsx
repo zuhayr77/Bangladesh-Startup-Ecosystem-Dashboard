@@ -9,9 +9,9 @@ interface AFAnalysisChartsProps {
   data: AFAnalysisData;
 }
 
-const COLORS = [
+const BLUE_SHADES = [
   '#002D62', '#1B4A8C', '#2E6EB5', '#4A9BE8', '#7EC8F5',
-  '#374151', '#f4a261', '#9CA3AF', '#0c2a4b', '#ffb980',
+  '#374151', '#0c2a4b', '#9CA3AF', '#aee8fb', '#b0d9f7',
 ];
 
 export function AFAnalysisCharts({ data }: AFAnalysisChartsProps) {
@@ -28,7 +28,7 @@ export function AFAnalysisCharts({ data }: AFAnalysisChartsProps) {
 
   const totalPie = useMemo(() => investorPie.reduce((s, d) => s + d.value, 0), [investorPie]);
 
-  // Sector diversification as horizontal bar
+  // Sector diversification as horizontal bar — blue shades only
   const sectorBar = useMemo(() => {
     return data.sectors.slice(0, 8).map(s => ({
       sector: s.sector.length > 20 ? s.sector.slice(0, 18) + '…' : s.sector,
@@ -59,7 +59,7 @@ export function AFAnalysisCharts({ data }: AFAnalysisChartsProps) {
                   labelLine={{ stroke: '#6c6c6c', strokeWidth: 1 }}
                 >
                   {investorPie.map((_, i) => (
-                    <Cell key={i} fill={COLORS[i % COLORS.length]} />
+                    <Cell key={i} fill={BLUE_SHADES[i % BLUE_SHADES.length]} />
                   ))}
                 </Pie>
                 <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
@@ -70,7 +70,7 @@ export function AFAnalysisCharts({ data }: AFAnalysisChartsProps) {
                 const pct = totalPie > 0 ? Math.round((item.value / totalPie) * 100) : 0;
                 return (
                   <div key={item.name} className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-sm flex-shrink-0" style={{ background: COLORS[i % COLORS.length] }} />
+                    <div className="w-3 h-3 rounded-sm flex-shrink-0" style={{ background: BLUE_SHADES[i % BLUE_SHADES.length] }} />
                     <span style={{ fontSize: 11, fontFamily: 'Lato', color: '#333', lineHeight: 1.3 }}>
                       {item.name} <span style={{ color: '#6c6c6c' }}>({pct}%)</span>
                     </span>
@@ -81,7 +81,7 @@ export function AFAnalysisCharts({ data }: AFAnalysisChartsProps) {
           </div>
         </div>
 
-        {/* Sector Diversification — horizontal bar */}
+        {/* Sector Diversification — horizontal bar, blue shades */}
         <div className="dash-card">
           <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Sector Diversification</h3>
           <ResponsiveContainer width="100%" height={300}>
@@ -92,8 +92,16 @@ export function AFAnalysisCharts({ data }: AFAnalysisChartsProps) {
                 formatter={(v: number, name: string) => name === 'funding' ? `$${v} Mn` : v}
                 contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }}
               />
-              <Bar dataKey="funding" fill="#002D62" name="Funding (Mn)" radius={[0, 3, 3, 0]} barSize={16} />
-              <Bar dataKey="deals" fill="#f4a261" name="Deal Count" radius={[0, 3, 3, 0]} barSize={16} />
+              <Bar dataKey="funding" name="Funding (Mn)" radius={[0, 3, 3, 0]} barSize={16}>
+                {sectorBar.map((_, i) => (
+                  <Cell key={i} fill={BLUE_SHADES[i % BLUE_SHADES.length]} />
+                ))}
+              </Bar>
+              <Bar dataKey="deals" name="Deal Count" radius={[0, 3, 3, 0]} barSize={16}>
+                {sectorBar.map((_, i) => (
+                  <Cell key={i} fill={BLUE_SHADES[(i + 3) % BLUE_SHADES.length]} />
+                ))}
+              </Bar>
             </BarChart>
           </ResponsiveContainer>
         </div>
