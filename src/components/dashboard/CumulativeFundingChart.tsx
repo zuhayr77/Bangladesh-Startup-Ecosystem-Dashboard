@@ -35,7 +35,7 @@ export function CumulativeFundingChart({ deals, showBkash }: CumulativeFundingCh
     <div className="dash-card">
       <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Cumulative Funding Over Time</h3>
       <ResponsiveContainer width="100%" height={300}>
-        <AreaChart data={data}>
+        <AreaChart data={data} margin={{ top: 10, right: 10, bottom: 0, left: 0 }}>
           <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
           <YAxis
             ticks={ticks}
