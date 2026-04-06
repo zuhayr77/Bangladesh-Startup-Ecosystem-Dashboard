@@ -135,7 +135,7 @@
   .dash-section-title {
     font-family: var(--font-display);
     font-style: italic;
-    @apply text-lg font-bold;
+    @apply text-xl font-bold;
     color: hsl(var(--dash-blue-dark));
   }
 

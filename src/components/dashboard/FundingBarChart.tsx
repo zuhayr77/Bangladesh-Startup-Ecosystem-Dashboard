@@ -10,16 +10,16 @@ interface FundingBarChartProps {
 }
 
 const formatAxis = (val: number) => {
-  if (val >= 1_000_000) return `${(val / 1_000_000).toFixed(0)}m`;
-  if (val >= 1_000) return `${(val / 1_000).toFixed(0)}k`;
+  if (val >= 1_000_000) return `${Math.round(val / 1_000_000)} Mn`;
+  if (val >= 1_000) return `${Math.round(val / 1_000)}k`;
   return val.toString();
 };
 
 const formatTooltip = (val: number) => `$${val.toLocaleString()}`;
 
 const formatLabel = (val: number) => {
-  if (val >= 1_000_000) return `$${(val / 1_000_000).toFixed(1)}m`;
-  if (val >= 1_000) return `$${(val / 1_000).toFixed(0)}k`;
+  if (val >= 1_000_000) return `$${Math.round(val / 1_000_000)} Mn`;
+  if (val >= 1_000) return `$${Math.round(val / 1_000)}k`;
   return `$${val}`;
 };
 
@@ -44,7 +44,7 @@ export function FundingBarChart({ deals, showBkash }: FundingBarChartProps) {
 
   return (
     <div className="dash-card">
-      <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: 'hsl(var(--dash-navy))' }}>Annual Startup Funding Raised (USD)</h3>
+      <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: 'hsl(var(--dash-navy))' }}>Annual Startup Funding Raised</h3>
       <ResponsiveContainer width="100%" height={300}>
         <BarChart data={data} barCategoryGap="20%">
           <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={{ stroke: '#e0e8f0' }} />
