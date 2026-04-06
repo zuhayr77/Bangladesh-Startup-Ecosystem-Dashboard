@@ -55,8 +55,6 @@ export function AFAnalysisCharts({ data }: AFAnalysisChartsProps) {
                   outerRadius={110}
                   paddingAngle={1}
                   dataKey="value"
-                  label={({ name, percent }: any) => `${name} ${(percent * 100).toFixed(0)}%`}
-                  labelLine={{ stroke: '#6c6c6c', strokeWidth: 1 }}
                 >
                   {investorPie.map((_, i) => (
                     <Cell key={i} fill={BLUE_SHADES[i % BLUE_SHADES.length]} />
