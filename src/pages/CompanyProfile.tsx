@@ -167,7 +167,9 @@ const CompanyProfile = () => {
   }
 
   const dbFields = companyDBRecord
-    ? Object.entries(companyDBRecord).filter(([k, v]) => v && !EXCLUDE_FIELDS.has(k) && v.toString().trim() !== '' && v.toString().trim() !== 'Link')
+    ? Object.entries(companyDBRecord)
+        .filter(([k, v]) => v && !EXCLUDE_FIELDS.has(k) && !EXCLUDE_FIELDS.has(k.replace(/_\d+$/, '')) && v.toString().trim() !== '' && v.toString().trim() !== 'Link')
+        .map(([k, v]) => [k.replace(/_\d+$/, ''), v] as [string, any])
     : [];
 
   // Use DB round, fallback to deal flow current round
