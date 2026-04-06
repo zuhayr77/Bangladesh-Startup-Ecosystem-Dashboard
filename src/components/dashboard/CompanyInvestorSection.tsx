@@ -14,6 +14,12 @@ const BLUE_SHADES = [
   '#bfefff', '#374151', '#9CA3AF', '#f4a261', '#ffb980',
 ];
 
+function displayInvestorName(name: string): string {
+  const lower = name.toLowerCase().trim();
+  if (lower === 'mohammad maaz mamoon' || lower === 'mohammad samrat') return 'Angel Investor';
+  return name;
+}
+
 export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProps) {
   const navigate = useNavigate();
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
@@ -28,9 +34,10 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
     const investors: Record<string, { count: number; companies: Set<string> }> = {};
     filtered.forEach((d) => {
       if (!d.leadInvestor) return;
-      if (!investors[d.leadInvestor]) investors[d.leadInvestor] = { count: 0, companies: new Set() };
-      investors[d.leadInvestor].count++;
-      investors[d.leadInvestor].companies.add(d.company);
+      const name = displayInvestorName(d.leadInvestor);
+      if (!investors[name]) investors[name] = { count: 0, companies: new Set() };
+      investors[name].count++;
+      investors[name].companies.add(d.company);
     });
     return Object.entries(investors).sort((a, b) => b[1].count - a[1].count).slice(0, 12).map(([investor, data]) => ({ investor, count: data.count }));
   }, [filtered]);
@@ -39,38 +46,61 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
     <div>
       <h2 className="dash-section-title mb-4">Company & Investor Overview</h2>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        {/* Top 15 as a ranked list with clickable links */}
+        {/* Top 15 — horizontal bar with hyperlinked names */}
         <div className="dash-card">
           <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Top 15 Funded Companies</h3>
-          <div className="space-y-1">
-            {topCompanies.map((c, i) => (
-              <div
-                key={c.company}
-                className="flex items-center justify-between py-2 px-3 rounded cursor-pointer transition-colors"
-                style={{ background: i % 2 === 0 ? '#f0f6fb' : '#fff', borderBottom: '1px solid #e0e8f0' }}
-                onClick={() => navigate(`/company/${encodeURIComponent(c.company)}`)}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = '#e6f8ff'; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = i % 2 === 0 ? '#f0f6fb' : '#fff'; }}
-              >
-                <div className="flex items-center gap-3">
-                  <span className="text-xs font-bold" style={{ color: '#6c6c6c', minWidth: 20 }}>{i + 1}</span>
-                  <span className="text-sm font-medium" style={{ color: '#1B4A8C', textDecoration: 'underline', fontFamily: 'Lato' }}>{c.company}</span>
-                </div>
-                <span className="text-sm font-semibold" style={{ color: '#0c2a4b', fontFamily: 'Lato' }}>{formatUSD(c.amount)}</span>
-              </div>
-            ))}
-          </div>
+          <ResponsiveContainer width="100%" height={450}>
+            <BarChart data={topCompanies} layout="vertical" barCategoryGap="18%">
+              <XAxis type="number" tickFormatter={(v) => formatUSD(v)} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <YAxis
+                dataKey="company"
+                type="category"
+                tick={({ x, y, payload }: any) => (
+                  <text
+                    x={x}
+                    y={y}
+                    dy={4}
+                    textAnchor="end"
+                    fill="#1B4A8C"
+                    fontSize={11}
+                    fontFamily="Lato"
+                    style={{ cursor: 'pointer', textDecoration: 'underline' }}
+                    onClick={() => navigate(`/company/${encodeURIComponent(payload.value)}`)}
+                  >
+                    {payload.value.length > 18 ? payload.value.slice(0, 16) + '…' : payload.value}
+                  </text>
+                )}
+                tickLine={false}
+                axisLine={false}
+                width={130}
+              />
+              <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <Bar dataKey="amount" radius={[0, 3, 3, 0]}>
+                {topCompanies.map((_, i) => (
+                  <Cell key={i} fill={BLUE_SHADES[i % BLUE_SHADES.length]} />
+                ))}
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
         </div>
 
-        {/* Most Active Investors — horizontal bar with clickable labels */}
+        {/* Most Active Investors — vertical bar, no hyperlinks */}
         <div className="dash-card">
           <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Most Active Lead Investors</h3>
-          <ResponsiveContainer width="100%" height={400}>
-            <BarChart data={topInvestors} layout="vertical" barCategoryGap="20%">
-              <XAxis type="number" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-              <YAxis dataKey="investor" type="category" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#1B4A8C', textDecoration: 'underline', cursor: 'pointer' }} tickLine={false} axisLine={false} width={120} />
+          <ResponsiveContainer width="100%" height={450}>
+            <BarChart data={topInvestors} barCategoryGap="20%">
+              <XAxis
+                dataKey="investor"
+                tick={{ fontSize: 9, fontFamily: 'Lato', fill: '#6c6c6c' }}
+                tickLine={false}
+                interval={0}
+                angle={-35}
+                textAnchor="end"
+                height={80}
+              />
+              <YAxis tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-              <Bar dataKey="count" radius={[0, 3, 3, 0]}>
+              <Bar dataKey="count" radius={[3, 3, 0, 0]}>
                 {topInvestors.map((_, i) => (
                   <Cell key={i} fill={BLUE_SHADES[i % BLUE_SHADES.length]} />
                 ))}

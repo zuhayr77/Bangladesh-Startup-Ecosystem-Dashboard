@@ -118,12 +118,12 @@ const Index = () => {
           <InvestmentSourceSection deals={filteredDeals} showBkash={showBkash} />
           <SectorTreemap deals={filteredDeals} showBkash={showBkash} />
           
-          {/* Round Breakdown + Top 5 Sectors side by side */}
+          {/* Top 5 Sectors on LEFT + Round Summary on RIGHT */}
           <div>
             <h2 className="dash-section-title mb-4">Trends & Growth</h2>
-            <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-4">
-              <SectorRoundSection deals={filteredDeals} showBkash={showBkash} />
+            <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-4">
               <TrendGrowthSection deals={filteredDeals} showBkash={showBkash} />
+              <SectorRoundSection deals={filteredDeals} showBkash={showBkash} />
             </div>
           </div>
 

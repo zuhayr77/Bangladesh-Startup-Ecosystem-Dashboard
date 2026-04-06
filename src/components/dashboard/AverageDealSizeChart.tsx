@@ -1,7 +1,7 @@
 import { Deal } from "@/hooks/useSheetData";
 import { useMemo } from "react";
 import {
-  ComposedChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Line,
+  AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, Line, ComposedChart, Bar,
 } from "recharts";
 
 interface AverageDealSizeChartProps {
@@ -31,7 +31,7 @@ export function AverageDealSizeChart({ deals, showBkash }: AverageDealSizeChartP
     <div className="dash-card">
       <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Average Deal Size & Deal Count</h3>
       <ResponsiveContainer width="100%" height={300}>
-        <ComposedChart data={data}>
+        <AreaChart data={data}>
           <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
           <YAxis
             yAxisId="left"
@@ -48,9 +48,9 @@ export function AverageDealSizeChart({ deals, showBkash }: AverageDealSizeChartP
             axisLine={false}
           />
           <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-          <Bar yAxisId="left" dataKey="Avg Deal Size" fill="#002D62" name="Avg Deal Size ($K)" radius={[3, 3, 0, 0]} barSize={24} />
-          <Line yAxisId="right" type="monotone" dataKey="Deal Count" stroke="#f4a261" strokeWidth={2.5} dot={{ r: 4, fill: '#f4a261' }} name="Deal Count" />
-        </ComposedChart>
+          <Area yAxisId="left" type="monotone" dataKey="Avg Deal Size" stroke="#002D62" fill="#002D62" fillOpacity={0.2} strokeWidth={2.5} name="Avg Deal Size ($K)" />
+          <Area yAxisId="right" type="monotone" dataKey="Deal Count" stroke="#f4a261" fill="#f4a261" fillOpacity={0.15} strokeWidth={2} name="Deal Count" />
+        </AreaChart>
       </ResponsiveContainer>
     </div>
   );

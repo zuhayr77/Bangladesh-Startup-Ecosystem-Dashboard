@@ -1,6 +1,6 @@
-import { Deal, formatUSD } from "@/hooks/useSheetData";
+import { Deal } from "@/hooks/useSheetData";
 import { useMemo } from "react";
-import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
+import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend } from "recharts";
 
 interface RoundSectorDeepDiveProps {
   deals: Deal[];
@@ -58,6 +58,7 @@ export function RoundSectorDeepDive({ deals, showBkash }: RoundSectorDeepDivePro
             <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
             <YAxis tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
             <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+            <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
             {allRounds.map((r) => (
               <Area key={r} type="monotone" dataKey={r} stackId="1" stroke={ROUND_COLORS[r] || '#1B4A8C'} fill={ROUND_COLORS[r] || '#1B4A8C'} fillOpacity={0.7} />
             ))}

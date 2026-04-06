@@ -56,8 +56,6 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
       }));
   }, [filtered]);
 
-  const totalSectorDonut = useMemo(() => sectorDonut.reduce((s, d) => s + d.value, 0), [sectorDonut]);
-
   // Investor type deal count — horizontal bar
   const investorTypeDealCount = useMemo(() => {
     const types: Record<string, number> = {};
@@ -94,16 +92,15 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
     }));
   }, [bubbleData]);
 
-  // Funding by year by top 5 investor types — stacked area style as horizontal bars
+  // Funding by year by investor type — stacked area
   const investorYearData = useMemo(() => {
-    const types = [...new Set(filtered.map(d => d.investorType).filter(Boolean))];
-    const topTypes = types.slice(0, 5);
+    const topTypes = [...new Set(filtered.map(d => d.investorType).filter(Boolean))].slice(0, 5);
     const years = [...new Set(filtered.map(d => d.year).filter(Boolean))].sort();
     return years.map(year => {
       const yd = filtered.filter(d => d.year === year);
       const row: Record<string, any> = { year };
       topTypes.forEach(t => {
-        row[t] = yd.filter(d => d.investorType === t).reduce((s, d) => s + d.amountUSD, 0) / 1_000_000;
+        row[t] = Math.round(yd.filter(d => d.investorType === t).reduce((s, d) => s + d.amountUSD, 0) / 1_000_000);
       });
       return row;
     });
@@ -128,7 +125,8 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
                   outerRadius={110}
                   paddingAngle={1}
                   dataKey="value"
-                  label={false}
+                  label={({ name, pct }: any) => `${pct}%`}
+                  labelLine={{ stroke: '#6c6c6c', strokeWidth: 1 }}
                 >
                   {sectorDonut.map((_, i) => (
                     <Cell key={i} fill={BLUE_SHADES[i % BLUE_SHADES.length]} />
