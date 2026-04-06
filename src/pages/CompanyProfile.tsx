@@ -19,7 +19,7 @@ const SECTIONS = [
 ];
 
 const EXCLUDE_FIELDS = new Set([
-  'Logo', 'logo', 'Company', 'company', 'Name', 'name',
+  'Logo', 'logo', 'Logo (base)', 'Company', 'company', 'Name', 'name',
   'Description', 'description', 'Bio', 'bio',
   'Facebook', 'facebook', 'LinkedIn', 'linkedin', 'Linkedin',
   'Website', 'website', 'URL', 'url', 'Twitter', 'twitter',
@@ -73,11 +73,15 @@ const CompanyProfile = () => {
 
   const logoUrl = useMemo(() => {
     if (!companyDBRecord) return null;
-    const val = (companyDBRecord['Logo'] || companyDBRecord['logo'] || '').toString().trim();
-    if (!val) return null;
-    if (val.startsWith('data:image')) return val;
-    if (val.startsWith('http')) return val;
-    if (val.startsWith('/9j/') || val.startsWith('iVBOR')) return `data:image/jpeg;base64,${val}`;
+    // Try all possible logo column names (SheetJS renames duplicates with _1 suffix)
+    const candidates = ['Logo', 'logo', 'Logo_1', 'Logo (base)', 'Logo (base)_1'];
+    for (const key of candidates) {
+      const val = (companyDBRecord[key] || '').toString().trim();
+      if (!val) continue;
+      if (val.startsWith('data:image')) return val;
+      if (val.startsWith('http')) return val;
+      if (val.startsWith('/9j/') || val.startsWith('iVBOR')) return `data:image/jpeg;base64,${val}`;
+    }
     return null;
   }, [companyDBRecord]);
 
@@ -167,7 +171,9 @@ const CompanyProfile = () => {
   }
 
   const dbFields = companyDBRecord
-    ? Object.entries(companyDBRecord).filter(([k, v]) => v && !EXCLUDE_FIELDS.has(k) && v.toString().trim() !== '' && v.toString().trim() !== 'Link')
+    ? Object.entries(companyDBRecord)
+        .filter(([k, v]) => v && !EXCLUDE_FIELDS.has(k) && !EXCLUDE_FIELDS.has(k.replace(/_\d+$/, '')) && v.toString().trim() !== '' && v.toString().trim() !== 'Link')
+        .map(([k, v]) => [k.replace(/_\d+$/, ''), v] as [string, any])
     : [];
 
   // Use DB round, fallback to deal flow current round
