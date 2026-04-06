@@ -55,8 +55,6 @@ export function AFAnalysisCharts({ data }: AFAnalysisChartsProps) {
                   outerRadius={110}
                   paddingAngle={1}
                   dataKey="value"
-                  label={false}
-                >
                 >
                   {investorPie.map((_, i) => (
                     <Cell key={i} fill={BLUE_SHADES[i % BLUE_SHADES.length]} />
