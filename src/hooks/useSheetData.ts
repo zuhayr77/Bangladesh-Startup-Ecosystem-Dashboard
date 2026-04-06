@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import * as XLSX from "xlsx";
 
 export interface Deal {
   dealId: string;
@@ -280,23 +281,17 @@ export interface CompanyProfile {
   deals: Deal[];
 }
 
+const XLSX_EXPORT_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=xlsx`;
+
 async function fetchCompanyDB(): Promise<Record<string, any>[]> {
   try {
-    const res = await fetch(COMPANY_DB_URL);
+    const res = await fetch(XLSX_EXPORT_URL);
     if (!res.ok) return [];
-    const text = await res.text();
-    const lines = text.split("\n");
-    if (lines.length < 2) return [];
-    const headers = parseCSVFields(lines[0]);
-    const rows: Record<string, any>[] = [];
-    for (let i = 1; i < lines.length; i++) {
-      const line = lines[i].trim();
-      if (!line) continue;
-      const fields = parseCSVFields(line);
-      const row: Record<string, any> = {};
-      headers.forEach((h, idx) => { row[h.trim()] = fields[idx] || ''; });
-      rows.push(row);
-    }
+    const buf = await res.arrayBuffer();
+    const workbook = XLSX.read(buf, { type: "array" });
+    const sheet = workbook.Sheets["Company Database"];
+    if (!sheet) return [];
+    const rows: Record<string, any>[] = XLSX.utils.sheet_to_json(sheet, { defval: "" });
     return rows;
   } catch {
     return [];
