@@ -13,7 +13,6 @@ export function KPICards({ deals, showBkash }: KPICardsProps) {
     const totalFunding = filtered.reduce((s, d) => s + d.amountUSD, 0);
     const totalDeals = filtered.length;
     const uniqueStartups = new Set(filtered.map((d) => d.company)).size;
-    // Publicly disclosed = announcement field is "Disclosed" (case-insensitive)
     const publiclyDisclosed = filtered.filter((d) => d.announcement?.toLowerCase() === "disclosed").length;
     const globalFunding = filtered.filter((d) => d.investmentSource === "Global").reduce((s, d) => s + d.amountUSD, 0);
     const localFunding = filtered.filter((d) => d.investmentSource === "Local").reduce((s, d) => s + d.amountUSD, 0);
@@ -34,7 +33,6 @@ export function KPICards({ deals, showBkash }: KPICardsProps) {
     };
   }, [deals, showBkash]);
 
-  // Format KPI values — round to whole Mn, no decimals
   const fmtMn = (val: number) => {
     const mn = Math.round(val / 1_000_000);
     if (mn >= 1) return `$${mn.toLocaleString()} Mn`;
@@ -59,7 +57,7 @@ export function KPICards({ deals, showBkash }: KPICardsProps) {
         {kpis.map((kpi, i) => (
           <div key={i} className="dash-kpi">
             <span className="dash-kpi-label whitespace-pre-line">{kpi.label}</span>
-            <span className="dash-kpi-value">{kpi.value}</span>
+            <span className="dash-kpi-value" style={{ fontWeight: 400 }}>{kpi.value}</span>
           </div>
         ))}
       </div>

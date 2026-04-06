@@ -1,7 +1,7 @@
 import { Deal } from "@/hooks/useSheetData";
 import { useMemo } from "react";
 import {
-  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, LabelList,
+  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend,
 } from "recharts";
 
 interface SegmentedStackedChartProps {
@@ -46,34 +46,27 @@ export function SegmentedStackedChart({ deals, showBkash }: SegmentedStackedChar
       const early = yd.filter((d) => earlyRounds.includes(d.round)).reduce((s, d) => s + d.amountUSD, 0);
       const growth = yd.filter((d) => growthRounds.includes(d.round)).reduce((s, d) => s + d.amountUSD, 0);
       const late = yd.filter((d) => !earlyRounds.includes(d.round) && !growthRounds.includes(d.round)).reduce((s, d) => s + d.amountUSD, 0);
-      const total = early + growth + late;
       return {
         year: label,
         'Early Stage': Math.round(early / 1_000_000),
         'Growth Stage': Math.round(growth / 1_000_000),
         'Late Stage': Math.round(late / 1_000_000),
-        total: Math.round(total / 1_000_000),
       };
     });
   }, [filtered]);
 
   return (
     <div className="dash-card">
-      <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Funding by Stage (Mn)</h3>
+      <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Funding by Stage</h3>
       <ResponsiveContainer width="100%" height={350}>
         <BarChart data={data} barCategoryGap="25%">
           <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
-          <YAxis tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+          <YAxis tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} tickFormatter={(v) => `$${v} Mn`} />
           <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-          <Bar dataKey="Late Stage" stackId="a" fill={STAGE_COLORS['Late Stage']}>
-            <LabelList dataKey="Late Stage" position="inside" formatter={(v: number) => v >= 5 ? `$${v} Mn` : ''} style={{ fontSize: 10, fontFamily: 'Lato', fill: '#fff' }} />
-          </Bar>
-          <Bar dataKey="Growth Stage" stackId="a" fill={STAGE_COLORS['Growth Stage']}>
-            <LabelList dataKey="Growth Stage" position="inside" formatter={(v: number) => v >= 3 ? `$${v} Mn` : ''} style={{ fontSize: 10, fontFamily: 'Lato', fill: '#fff' }} />
-          </Bar>
-          <Bar dataKey="Early Stage" stackId="a" fill={STAGE_COLORS['Early Stage']} radius={[3, 3, 0, 0]}>
-            <LabelList dataKey="total" position="top" formatter={(v: number) => `$${v} Mn`} style={{ fontSize: 10, fontFamily: 'Lato', fill: '#0c2a4b', fontWeight: 600 }} />
-          </Bar>
+          <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
+          <Bar dataKey="Late Stage" stackId="a" fill={STAGE_COLORS['Late Stage']} />
+          <Bar dataKey="Growth Stage" stackId="a" fill={STAGE_COLORS['Growth Stage']} />
+          <Bar dataKey="Early Stage" stackId="a" fill={STAGE_COLORS['Early Stage']} radius={[3, 3, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </div>

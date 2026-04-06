@@ -1,7 +1,7 @@
 import { Deal, formatUSD } from "@/hooks/useSheetData";
 import { useMemo } from "react";
 import {
-  LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer,
+  LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend,
 } from "recharts";
 
 interface TrendGrowthProps {
@@ -44,6 +44,7 @@ export function TrendGrowthSection({ deals, showBkash }: TrendGrowthProps) {
           <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
           <YAxis tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
           <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+          <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
           {top5Sectors.map((s) => (
             <Line key={s} type="monotone" dataKey={s} stroke={SECTOR_COLORS[s] || '#1B4A8C'} strokeWidth={2} dot={{ r: 2 }} name={s.length > 25 ? s.slice(0, 22) + '…' : s} />
           ))}

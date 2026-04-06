@@ -1,7 +1,7 @@
 import { Deal } from "@/hooks/useSheetData";
 import { useMemo } from "react";
 import {
-  AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer,
+  AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend,
 } from "recharts";
 
 interface CumulativeFundingChartProps {
@@ -46,6 +46,7 @@ export function CumulativeFundingChart({ deals, showBkash }: CumulativeFundingCh
             axisLine={false}
           />
           <Tooltip formatter={(v: number) => `$${v ?? 0} Mn`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+          <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
           <Area type="monotone" dataKey="Global" stackId="1" stroke="#002D62" fill="#002D62" fillOpacity={0.85} strokeWidth={2} />
           <Area type="monotone" dataKey="Local" stackId="1" stroke="#f4a261" fill="#f4a261" fillOpacity={0.75} strokeWidth={2} />
         </AreaChart>

@@ -22,7 +22,8 @@ const CustomTreemapContent = (props: any) => {
 
   const area = width * height;
   let fontSize = 8;
-  if (area > 25000) fontSize = 13;
+  if (area > 40000) fontSize = 16;
+  else if (area > 25000) fontSize = 14;
   else if (area > 15000) fontSize = 12;
   else if (area > 8000) fontSize = 11;
   else if (area > 4000) fontSize = 10;
@@ -30,7 +31,6 @@ const CustomTreemapContent = (props: any) => {
 
   const maxChars = Math.floor(width / (fontSize * 0.55));
 
-  // Check if this is a light color that needs dark text border
   const lightColors = ['#7EC8F5', '#aee8fb', '#b0d9f7', '#c8e6ff', '#d1e9ff', '#bfefff', '#ffb980', '#9CA3AF'];
   const isLight = lightColors.includes(color);
 
@@ -58,11 +58,11 @@ const CustomTreemapContent = (props: any) => {
             <>
               <text
                 x={x + width / 2}
-                y={y + height / 2 + 8}
+                y={y + height / 2 + Math.max(8, fontSize * 0.7)}
                 textAnchor="middle"
                 dominantBaseline="central"
                 fill="rgba(255,255,255,0.85)"
-                fontSize={fontSize - 1}
+                fontSize={Math.max(fontSize - 2, 8)}
                 fontFamily="Lato"
                 fontWeight={300}
                 stroke={isLight ? '#002D62' : 'none'}
@@ -73,11 +73,11 @@ const CustomTreemapContent = (props: any) => {
               </text>
               <text
                 x={x + width / 2}
-                y={y + height / 2 + 22}
+                y={y + height / 2 + Math.max(8, fontSize * 0.7) + 14}
                 textAnchor="middle"
                 dominantBaseline="central"
                 fill="rgba(255,255,255,0.7)"
-                fontSize={fontSize - 2}
+                fontSize={Math.max(fontSize - 3, 7)}
                 fontFamily="Lato"
                 fontWeight={300}
                 stroke={isLight ? '#002D62' : 'none'}
