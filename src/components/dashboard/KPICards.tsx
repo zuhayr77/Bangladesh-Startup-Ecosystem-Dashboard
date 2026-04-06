@@ -13,7 +13,8 @@ export function KPICards({ deals, showBkash }: KPICardsProps) {
     const totalFunding = filtered.reduce((s, d) => s + d.amountUSD, 0);
     const totalDeals = filtered.length;
     const uniqueStartups = new Set(filtered.map((d) => d.company)).size;
-    const publiclyDisclosed = filtered.filter((d) => d.fundingStatus === "Disclosed").length;
+    // Publicly disclosed = announcement field is "Disclosed" (case-insensitive)
+    const publiclyDisclosed = filtered.filter((d) => d.announcement?.toLowerCase() === "disclosed").length;
     const globalFunding = filtered.filter((d) => d.investmentSource === "Global").reduce((s, d) => s + d.amountUSD, 0);
     const localFunding = filtered.filter((d) => d.investmentSource === "Local").reduce((s, d) => s + d.amountUSD, 0);
     const earlyStageRounds = ["Grant", "Pre-Seed", "Seed"];
@@ -33,14 +34,22 @@ export function KPICards({ deals, showBkash }: KPICardsProps) {
     };
   }, [deals, showBkash]);
 
+  // Format KPI values — round to whole Mn, no decimals
+  const fmtMn = (val: number) => {
+    const mn = Math.round(val / 1_000_000);
+    if (mn >= 1) return `$${mn.toLocaleString()} Mn`;
+    if (val >= 1_000) return `$${Math.round(val / 1_000)}K`;
+    return `$${Math.round(val)}`;
+  };
+
   const kpis = [
-    { label: "Total Funding\n(USD)", value: formatUSD(stats.totalFunding) },
+    { label: "Total Funding\n(USD)", value: fmtMn(stats.totalFunding) },
     { label: "Total Deal\nCount", value: stats.totalDeals.toLocaleString() },
     { label: "Unique\nStartups\nFunded", value: stats.uniqueStartups.toLocaleString() },
     { label: "Publicly\nDisclosed\nDeals", value: stats.publiclyDisclosed.toLocaleString() },
-    { label: "Global Funding\n(USD)", value: formatUSD(stats.globalFunding) },
-    { label: "Local Funding\n(USD)", value: formatUSD(stats.localFunding) },
-    { label: "Early-Stage*\nFunding (USD)", value: formatUSD(stats.earlyStageFunding) },
+    { label: "Global Funding\n(USD)", value: fmtMn(stats.globalFunding) },
+    { label: "Local Funding\n(USD)", value: fmtMn(stats.localFunding) },
+    { label: "Early-Stage*\nFunding (USD)", value: fmtMn(stats.earlyStageFunding) },
     { label: "Early-Stage*\nDeals", value: stats.earlyStageDeals.toLocaleString() },
   ];
 

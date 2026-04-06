@@ -1,7 +1,8 @@
 import { Deal, formatUSD } from "@/hooks/useSheetData";
 import { useMemo } from "react";
 import {
-  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend, Cell,
+  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell,
+  ComposedChart, Line, Area, AreaChart,
 } from "recharts";
 
 interface MarketStructureProps {
@@ -21,6 +22,24 @@ const STAGE_COLORS: Record<string, string> = {
   'Unknown': '#9CA3AF',
 };
 
+function compressYears(years: string[]) {
+  const grouped: { label: string; years: string[] }[] = [];
+  let earlyYears: string[] = [];
+  for (const y of years) {
+    if (parseInt(y) <= 2017) {
+      earlyYears.push(y);
+    } else {
+      if (earlyYears.length > 0) {
+        grouped.push({ label: '2010–17', years: earlyYears });
+        earlyYears = [];
+      }
+      grouped.push({ label: y, years: [y] });
+    }
+  }
+  if (earlyYears.length > 0) grouped.push({ label: '2010–17', years: earlyYears });
+  return grouped;
+}
+
 export function MarketStructureSection({ deals, showBkash }: MarketStructureProps) {
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
 
@@ -35,65 +54,33 @@ export function MarketStructureSection({ deals, showBkash }: MarketStructureProp
       .map(([round, amount]) => ({ round, amount }));
   }, [filtered]);
 
-  // Compress 2010-2017 into one bucket for quarterly
+  // Quarterly — stacked area instead of bar
   const quarterlyData = useMemo(() => {
     const years = [...new Set(filtered.map((d) => d.year))].filter(Boolean).sort();
-    const grouped: { label: string; years: string[] }[] = [];
-    let earlyYears: string[] = [];
-    for (const y of years) {
-      if (parseInt(y) <= 2017) {
-        earlyYears.push(y);
-      } else {
-        if (earlyYears.length > 0) {
-          grouped.push({ label: '2010–17', years: earlyYears });
-          earlyYears = [];
-        }
-        grouped.push({ label: y, years: [y] });
-      }
-    }
-    if (earlyYears.length > 0) grouped.push({ label: '2010–17', years: earlyYears });
-
+    const grouped = compressYears(years);
     return grouped.map(({ label, years: yrs }) => {
       const yd = filtered.filter((d) => yrs.includes(d.year));
       return {
         year: label,
-        Q1: yd.filter((d) => d.quarter === "Q1").reduce((s, d) => s + d.amountUSD, 0),
-        Q2: yd.filter((d) => d.quarter === "Q2").reduce((s, d) => s + d.amountUSD, 0),
-        Q3: yd.filter((d) => d.quarter === "Q3").reduce((s, d) => s + d.amountUSD, 0),
-        Q4: yd.filter((d) => d.quarter === "Q4").reduce((s, d) => s + d.amountUSD, 0),
+        Q1: Math.round(yd.filter((d) => d.quarter === "Q1").reduce((s, d) => s + d.amountUSD, 0) / 1_000_000),
+        Q2: Math.round(yd.filter((d) => d.quarter === "Q2").reduce((s, d) => s + d.amountUSD, 0) / 1_000_000),
+        Q3: Math.round(yd.filter((d) => d.quarter === "Q3").reduce((s, d) => s + d.amountUSD, 0) / 1_000_000),
+        Q4: Math.round(yd.filter((d) => d.quarter === "Q4").reduce((s, d) => s + d.amountUSD, 0) / 1_000_000),
       };
     });
   }, [filtered]);
 
-  // Compress 2010-2017 for deals vs funding
+  // Deals vs funding — composed chart (bar + line)
   const dealsVsFunding = useMemo(() => {
     const years = [...new Set(filtered.map((d) => d.year))].filter(Boolean).sort();
-    const grouped: { label: string; years: string[] }[] = [];
-    let earlyYears: string[] = [];
-    for (const y of years) {
-      if (parseInt(y) <= 2017) {
-        earlyYears.push(y);
-      } else {
-        if (earlyYears.length > 0) {
-          grouped.push({ label: '2010–17', years: earlyYears });
-          earlyYears = [];
-        }
-        grouped.push({ label: y, years: [y] });
-      }
-    }
-    if (earlyYears.length > 0) grouped.push({ label: '2010–17', years: earlyYears });
-
+    const grouped = compressYears(years);
     return grouped.map(({ label, years: yrs }) => {
       const yd = filtered.filter((d) => yrs.includes(d.year));
-      return { year: label, deals: yd.length, funding: yd.reduce((s, d) => s + d.amountUSD, 0) };
+      return { year: label, deals: yd.length, funding: Math.round(yd.reduce((s, d) => s + d.amountUSD, 0) / 1_000_000) };
     });
   }, [filtered]);
 
-  const fmtAxis = (v: number) => {
-    if (v >= 1_000_000) return `$${(v / 1_000_000).toFixed(0)}M`;
-    if (v >= 1_000) return `$${(v / 1_000).toFixed(0)}K`;
-    return `$${v}`;
-  };
+  const fmtAxis = (v: number) => `$${v} Mn`;
 
   return (
     <div>
@@ -104,7 +91,7 @@ export function MarketStructureSection({ deals, showBkash }: MarketStructureProp
           <ResponsiveContainer width="100%" height={280}>
             <BarChart data={stageData} barCategoryGap="30%">
               <XAxis dataKey="round" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} interval={0} angle={-20} textAnchor="end" height={50} />
-              <YAxis tickFormatter={fmtAxis} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <YAxis tickFormatter={(v) => `$${Math.round(v / 1_000_000)} Mn`} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Bar dataKey="amount" radius={[3, 3, 0, 0]}>
                 {stageData.map((entry, i) => (
@@ -115,34 +102,34 @@ export function MarketStructureSection({ deals, showBkash }: MarketStructureProp
           </ResponsiveContainer>
         </div>
 
+        {/* Quarterly — stacked area */}
         <div className="dash-card">
           <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Quarterly Funding</h3>
           <ResponsiveContainer width="100%" height={280}>
-            <BarChart data={quarterlyData}>
+            <AreaChart data={quarterlyData}>
               <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
-              <YAxis tickFormatter={fmtAxis} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-              <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-              <Legend wrapperStyle={{ fontSize: 11, fontFamily: 'Lato' }} />
-              <Bar dataKey="Q1" stackId="a" fill="#002D62" />
-              <Bar dataKey="Q2" stackId="a" fill="#2E6EB5" />
-              <Bar dataKey="Q3" stackId="a" fill="#7EC8F5" />
-              <Bar dataKey="Q4" stackId="a" fill="#aee8fb" />
-            </BarChart>
+              <YAxis tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <Area type="monotone" dataKey="Q1" stackId="1" stroke="#002D62" fill="#002D62" fillOpacity={0.85} />
+              <Area type="monotone" dataKey="Q2" stackId="1" stroke="#2E6EB5" fill="#2E6EB5" fillOpacity={0.75} />
+              <Area type="monotone" dataKey="Q3" stackId="1" stroke="#7EC8F5" fill="#7EC8F5" fillOpacity={0.65} />
+              <Area type="monotone" dataKey="Q4" stackId="1" stroke="#aee8fb" fill="#aee8fb" fillOpacity={0.55} />
+            </AreaChart>
           </ResponsiveContainer>
         </div>
 
+        {/* Annual Deals & Funding — composed: bar + line */}
         <div className="dash-card lg:col-span-2">
           <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Annual Deals & Funding</h3>
           <ResponsiveContainer width="100%" height={280}>
-            <BarChart data={dealsVsFunding}>
+            <ComposedChart data={dealsVsFunding}>
               <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
-              <YAxis yAxisId="left" tickFormatter={fmtAxis} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-              <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-              <Tooltip formatter={(v: number, name: string) => name === 'Funding' ? formatUSD(v) : v} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-              <Legend wrapperStyle={{ fontSize: 11, fontFamily: 'Lato' }} />
-              <Bar yAxisId="left" dataKey="funding" fill="#021b3b" name="Funding" radius={[3, 3, 0, 0]} />
-              <Bar yAxisId="right" dataKey="deals" fill="#aee8fb" name="Deals" radius={[3, 3, 0, 0]} />
-            </BarChart>
+              <YAxis yAxisId="left" tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#f4a261' }} tickLine={false} axisLine={false} />
+              <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <Bar yAxisId="left" dataKey="funding" fill="#021b3b" name="Funding (Mn)" radius={[3, 3, 0, 0]} />
+              <Line yAxisId="right" type="monotone" dataKey="deals" stroke="#f4a261" strokeWidth={2.5} dot={{ r: 4, fill: '#f4a261' }} name="Deals" />
+            </ComposedChart>
           </ResponsiveContainer>
         </div>
       </div>
