@@ -73,11 +73,15 @@ const CompanyProfile = () => {
 
   const logoUrl = useMemo(() => {
     if (!companyDBRecord) return null;
-    const val = (companyDBRecord['Logo'] || companyDBRecord['logo'] || '').toString().trim();
-    if (!val) return null;
-    if (val.startsWith('data:image')) return val;
-    if (val.startsWith('http')) return val;
-    if (val.startsWith('/9j/') || val.startsWith('iVBOR')) return `data:image/jpeg;base64,${val}`;
+    // Try all possible logo column names (SheetJS renames duplicates with _1 suffix)
+    const candidates = ['Logo', 'logo', 'Logo_1', 'Logo (base)', 'Logo (base)_1'];
+    for (const key of candidates) {
+      const val = (companyDBRecord[key] || '').toString().trim();
+      if (!val) continue;
+      if (val.startsWith('data:image')) return val;
+      if (val.startsWith('http')) return val;
+      if (val.startsWith('/9j/') || val.startsWith('iVBOR')) return `data:image/jpeg;base64,${val}`;
+    }
     return null;
   }, [companyDBRecord]);
 
