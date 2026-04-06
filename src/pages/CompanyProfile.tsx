@@ -24,7 +24,7 @@ const EXCLUDE_FIELDS = new Set([
   'Facebook', 'facebook', 'LinkedIn', 'linkedin', 'Linkedin',
   'Website', 'website', 'URL', 'url', 'Twitter', 'twitter',
   'Founded Year', 'Sector', 'Secondary Sector', 'Stage', 'Round',
-  'Focus', 'Company Type', 'Founder', 'Co-Founder(s)',
+  'Company Type', 'Founder', 'Co-Founder(s)',
 ]);
 
 const IconCalendar = () => (
@@ -73,14 +73,16 @@ const CompanyProfile = () => {
 
   const logoUrl = useMemo(() => {
     if (!companyDBRecord) return null;
-    // Try all possible logo column names (SheetJS renames duplicates with _1 suffix)
     const candidates = ['Logo', 'logo', 'Logo_1', 'Logo (base)', 'Logo (base)_1'];
     for (const key of candidates) {
       const val = (companyDBRecord[key] || '').toString().trim();
       if (!val) continue;
       if (val.startsWith('data:image')) return val;
-      if (val.startsWith('http')) return val;
       if (val.startsWith('/9j/') || val.startsWith('iVBOR')) return `data:image/jpeg;base64,${val}`;
+      // Convert Google Drive share links to direct image URLs
+      const driveMatch = val.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if (driveMatch) return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
+      if (val.startsWith('http')) return val;
     }
     return null;
   }, [companyDBRecord]);
