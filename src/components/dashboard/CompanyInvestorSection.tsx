@@ -89,37 +89,37 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
         <div className="dash-card">
           <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Most Active Lead Investors</h3>
           <ResponsiveContainer width="100%" height={450}>
-            <BarChart data={topInvestors} barCategoryGap="20%" margin={{ left: 5, right: 5, top: 5, bottom: 10 }}>
+            <BarChart data={topInvestors} barCategoryGap="20%" margin={{ left: 5, right: 5, top: 5, bottom: 60 }}>
               <XAxis
                 dataKey="investor"
                 tick={({ x, y, payload }: any) => {
                   const name = payload.value || '';
-                  // Split long names into 2 lines
-                  const maxChars = 14;
-                  let lines: string[];
-                  if (name.length > maxChars) {
-                    const mid = name.lastIndexOf(' ', maxChars);
-                    if (mid > 4) {
-                      lines = [name.slice(0, mid), name.slice(mid + 1)];
+                  // Split into up to 3 lines at word boundaries
+                  const words = name.split(' ');
+                  const lines: string[] = [];
+                  let current = '';
+                  words.forEach((w: string) => {
+                    if (current && (current + ' ' + w).length > 10) {
+                      lines.push(current);
+                      current = w;
                     } else {
-                      lines = [name.slice(0, maxChars), name.slice(maxChars)];
+                      current = current ? current + ' ' + w : w;
                     }
-                  } else {
-                    lines = [name];
-                  }
+                  });
+                  if (current) lines.push(current);
                   return (
                     <g transform={`translate(${x},${y})`}>
-                      {lines.map((line, i) => (
+                      {lines.slice(0, 3).map((line, i) => (
                         <text
                           key={i}
                           x={0}
-                          y={8 + i * 12}
+                          y={10 + i * 13}
                           textAnchor="middle"
                           fill="#6c6c6c"
-                          fontSize={9}
+                          fontSize={10}
                           fontFamily="Lato"
                         >
-                          {line.length > 16 ? line.slice(0, 14) + '…' : line}
+                          {line.length > 12 ? line.slice(0, 11) + '…' : line}
                         </text>
                       ))}
                     </g>
@@ -127,7 +127,7 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
                 }}
                 tickLine={false}
                 interval={0}
-                height={50}
+                height={65}
               />
               <YAxis tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
