@@ -2,7 +2,7 @@ import { AFAnalysisData, formatUSD } from "@/hooks/useSheetData";
 import { useMemo } from "react";
 import {
   PieChart, Pie, Cell, Tooltip, ResponsiveContainer,
-  RadarChart, Radar, PolarGrid, PolarAngleAxis, PolarRadiusAxis,
+  BarChart, Bar, XAxis, YAxis,
 } from "recharts";
 
 interface AFAnalysisChartsProps {
@@ -28,10 +28,10 @@ export function AFAnalysisCharts({ data }: AFAnalysisChartsProps) {
 
   const totalPie = useMemo(() => investorPie.reduce((s, d) => s + d.value, 0), [investorPie]);
 
-  // Radar chart for sector diversification
-  const sectorRadar = useMemo(() => {
+  // Sector diversification as horizontal bar
+  const sectorBar = useMemo(() => {
     return data.sectors.slice(0, 8).map(s => ({
-      sector: s.sector.length > 15 ? s.sector.slice(0, 13) + '…' : s.sector,
+      sector: s.sector.length > 20 ? s.sector.slice(0, 18) + '…' : s.sector,
       funding: Math.round(s.fundingRaised / 1_000_000),
       deals: s.totalDeals,
     }));
@@ -41,6 +41,7 @@ export function AFAnalysisCharts({ data }: AFAnalysisChartsProps) {
     <div>
       <h2 className="dash-section-title mb-4">Funding Analysis</h2>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        {/* Share of Investments — donut with outer labels */}
         <div className="dash-card">
           <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Share of Investments by Type</h3>
           <div className="flex items-start gap-4">
@@ -54,7 +55,8 @@ export function AFAnalysisCharts({ data }: AFAnalysisChartsProps) {
                   outerRadius={110}
                   paddingAngle={1}
                   dataKey="value"
-                  label={false}
+                  label={({ name, percent }: any) => `${name} ${(percent * 100).toFixed(0)}%`}
+                  labelLine={{ stroke: '#6c6c6c', strokeWidth: 1 }}
                 >
                   {investorPie.map((_, i) => (
                     <Cell key={i} fill={COLORS[i % COLORS.length]} />
@@ -79,17 +81,20 @@ export function AFAnalysisCharts({ data }: AFAnalysisChartsProps) {
           </div>
         </div>
 
+        {/* Sector Diversification — horizontal bar */}
         <div className="dash-card">
           <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Sector Diversification</h3>
           <ResponsiveContainer width="100%" height={300}>
-            <RadarChart data={sectorRadar} cx="50%" cy="50%" outerRadius="70%">
-              <PolarGrid stroke="#e0e8f0" />
-              <PolarAngleAxis dataKey="sector" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#333' }} />
-              <PolarRadiusAxis tick={{ fontSize: 9, fontFamily: 'Lato', fill: '#6c6c6c' }} />
-              <Radar name="Funding (Mn)" dataKey="funding" stroke="#002D62" fill="#002D62" fillOpacity={0.3} strokeWidth={2} />
-              <Radar name="Deals" dataKey="deals" stroke="#f4a261" fill="#f4a261" fillOpacity={0.2} strokeWidth={2} />
-              <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-            </RadarChart>
+            <BarChart data={sectorBar} layout="vertical" barCategoryGap="20%">
+              <XAxis type="number" tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <YAxis dataKey="sector" type="category" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#333' }} tickLine={false} axisLine={false} width={130} />
+              <Tooltip
+                formatter={(v: number, name: string) => name === 'funding' ? `$${v} Mn` : v}
+                contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }}
+              />
+              <Bar dataKey="funding" fill="#002D62" name="Funding (Mn)" radius={[0, 3, 3, 0]} barSize={16} />
+              <Bar dataKey="deals" fill="#f4a261" name="Deal Count" radius={[0, 3, 3, 0]} barSize={16} />
+            </BarChart>
           </ResponsiveContainer>
         </div>
       </div>
