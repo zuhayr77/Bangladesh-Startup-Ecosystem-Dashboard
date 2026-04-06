@@ -1,7 +1,8 @@
 import { Deal, formatUSD } from "@/hooks/useSheetData";
 import { useMemo } from "react";
 import {
-  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend, LineChart, Line,
+  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell,
+  AreaChart, Area,
 } from "recharts";
 
 interface InvestmentSourceProps {
@@ -9,21 +10,24 @@ interface InvestmentSourceProps {
   showBkash: boolean;
 }
 
+const SOURCE_COLORS = { Global: '#002D62', Local: '#4A9BE8' };
+
 export function InvestmentSourceSection({ deals, showBkash }: InvestmentSourceProps) {
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
 
-  const fundingBySource = useMemo(() => {
-    const years = [...new Set(filtered.map((d) => d.year))].filter(Boolean).sort();
-    return years.map((year) => {
-      const yd = filtered.filter((d) => d.year === year);
-      return {
-        year,
-        Global: yd.filter((d) => d.investmentSource === "Global").reduce((s, d) => s + d.amountUSD, 0),
-        Local: yd.filter((d) => d.investmentSource === "Local").reduce((s, d) => s + d.amountUSD, 0),
-      };
-    });
+  // Donut: Global vs Local total
+  const sourcePie = useMemo(() => {
+    const global = filtered.filter(d => d.investmentSource === 'Global').reduce((s, d) => s + d.amountUSD, 0);
+    const local = filtered.filter(d => d.investmentSource === 'Local').reduce((s, d) => s + d.amountUSD, 0);
+    return [
+      { name: 'Global', value: global },
+      { name: 'Local', value: local },
+    ];
   }, [filtered]);
 
+  const totalSource = useMemo(() => sourcePie.reduce((s, d) => s + d.value, 0), [sourcePie]);
+
+  // Deal count by source — area chart
   const dealCountBySource = useMemo(() => {
     const years = [...new Set(filtered.map((d) => d.year))].filter(Boolean).sort();
     return years.map((year) => {
@@ -51,44 +55,64 @@ export function InvestmentSourceSection({ deals, showBkash }: InvestmentSourcePr
 
   const maxCount = useMemo(() => Math.max(...investorTypeBreakdown.map((d) => d.count)), [investorTypeBreakdown]);
 
-  const fmtAxis = (v: number) => {
-    if (v >= 1_000_000) return `$${(v / 1_000_000).toFixed(0)}M`;
-    if (v >= 1_000) return `$${(v / 1_000).toFixed(0)}K`;
-    return `$${v}`;
-  };
-
   return (
     <div>
       <h2 className="dash-section-title mb-4">Investment Source Analysis</h2>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        {/* Donut for Global vs Local */}
         <div className="dash-card">
           <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Global vs Local Funding</h3>
-          <ResponsiveContainer width="100%" height={320}>
-            <BarChart data={fundingBySource} layout="vertical" barCategoryGap="30%">
-              <XAxis type="number" tickFormatter={fmtAxis} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-              <YAxis dataKey="year" type="category" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} width={35} />
-              <Tooltip formatter={(v: number) => `$${(v / 1_000_000).toFixed(1)}M`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-              <Legend iconType="square" wrapperStyle={{ fontSize: 11, fontFamily: 'Lato' }} />
-              <Bar dataKey="Global" fill="#002D62" stackId="a" />
-              <Bar dataKey="Local" fill="#aee8fb" stackId="a" />
-            </BarChart>
-          </ResponsiveContainer>
+          <div className="flex items-center gap-4">
+            <ResponsiveContainer width="60%" height={250}>
+              <PieChart>
+                <Pie
+                  data={sourcePie}
+                  cx="50%"
+                  cy="50%"
+                  innerRadius={50}
+                  outerRadius={95}
+                  paddingAngle={2}
+                  dataKey="value"
+                  label={false}
+                >
+                  <Cell fill={SOURCE_COLORS.Global} />
+                  <Cell fill={SOURCE_COLORS.Local} />
+                </Pie>
+                <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              </PieChart>
+            </ResponsiveContainer>
+            <div className="flex flex-col gap-3">
+              {sourcePie.map((item) => (
+                <div key={item.name}>
+                  <div className="flex items-center gap-2 mb-1">
+                    <div className="w-3 h-3 rounded-sm" style={{ background: item.name === 'Global' ? SOURCE_COLORS.Global : SOURCE_COLORS.Local }} />
+                    <span style={{ fontSize: 12, fontFamily: 'Lato', color: '#333', fontWeight: 600 }}>{item.name}</span>
+                  </div>
+                  <span style={{ fontSize: 14, fontFamily: 'Lato', color: '#0c2a4b', fontWeight: 700 }}>{formatUSD(item.value)}</span>
+                  <span style={{ fontSize: 11, fontFamily: 'Lato', color: '#6c6c6c', marginLeft: 6 }}>
+                    ({totalSource > 0 ? Math.round((item.value / totalSource) * 100) : 0}%)
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
+        {/* Deal count by source — area chart */}
         <div className="dash-card">
           <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Deal Count by Source</h3>
-          <ResponsiveContainer width="100%" height={320}>
-            <LineChart data={dealCountBySource}>
+          <ResponsiveContainer width="100%" height={250}>
+            <AreaChart data={dealCountBySource}>
               <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={{ stroke: '#e0e8f0' }} height={50} />
               <YAxis tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-              <Legend iconType="square" wrapperStyle={{ fontSize: 11, fontFamily: 'Lato' }} />
-              <Line type="monotone" dataKey="Global" stroke="#021b3b" strokeWidth={2} dot={{ r: 3, fill: '#021b3b' }} />
-              <Line type="monotone" dataKey="Local" stroke="#4A9BE8" strokeWidth={2} dot={{ r: 3, fill: '#4A9BE8' }} />
-            </LineChart>
+              <Area type="monotone" dataKey="Global" stroke="#002D62" fill="#002D62" fillOpacity={0.7} stackId="1" />
+              <Area type="monotone" dataKey="Local" stroke="#4A9BE8" fill="#4A9BE8" fillOpacity={0.5} stackId="1" />
+            </AreaChart>
           </ResponsiveContainer>
         </div>
 
+        {/* Investor type table */}
         <div className="dash-card">
           <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Investor Type Breakdown</h3>
           <table className="w-full text-sm font-body">

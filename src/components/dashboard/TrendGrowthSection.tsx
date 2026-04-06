@@ -1,7 +1,7 @@
 import { Deal, formatUSD } from "@/hooks/useSheetData";
 import { useMemo } from "react";
 import {
-  LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend,
+  LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer,
 } from "recharts";
 
 interface TrendGrowthProps {
@@ -31,7 +31,7 @@ export function TrendGrowthSection({ deals, showBkash }: TrendGrowthProps) {
     return years.map((year) => {
       const yd = filtered.filter((d) => d.year === year);
       const row: Record<string, any> = { year };
-      top5Sectors.forEach((s) => { row[s] = yd.filter((d) => d.sector === s).reduce((sum, d) => sum + d.amountUSD, 0); });
+      top5Sectors.forEach((s) => { row[s] = Math.round(yd.filter((d) => d.sector === s).reduce((sum, d) => sum + d.amountUSD, 0) / 1_000_000); });
       return row;
     });
   }, [filtered, top5Sectors]);
@@ -42,9 +42,8 @@ export function TrendGrowthSection({ deals, showBkash }: TrendGrowthProps) {
       <ResponsiveContainer width="100%" height={300}>
         <LineChart data={trendData}>
           <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
-          <YAxis tickFormatter={(v) => v >= 1_000_000 ? `$${Math.round(v / 1_000_000)}M` : `$${Math.round(v / 1_000)}K`} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-          <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-          <Legend wrapperStyle={{ fontSize: 11, fontFamily: 'Lato' }} />
+          <YAxis tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+          <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
           {top5Sectors.map((s) => (
             <Line key={s} type="monotone" dataKey={s} stroke={SECTOR_COLORS[s] || '#1B4A8C'} strokeWidth={2} dot={{ r: 2 }} name={s.length > 25 ? s.slice(0, 22) + '…' : s} />
           ))}

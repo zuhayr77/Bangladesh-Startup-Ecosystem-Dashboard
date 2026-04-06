@@ -28,7 +28,7 @@ const Index = () => {
   const [roundFilter, setRoundFilter] = useState<string[]>([]);
   const [sourceFilter, setSourceFilter] = useState<string[]>([]);
   const [investorTypeFilter, setInvestorTypeFilter] = useState<string[]>([]);
-  const [showBkash, setShowBkash] = useState(false);
+  const [showBkash, setShowBkash] = useState(true);
 
   const filterOptions = useMemo(() => {
     if (!allDeals) return { years: [], quarters: [], sectors: [], rounds: [], sources: [], investorTypes: [] };

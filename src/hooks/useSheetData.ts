@@ -50,6 +50,12 @@ const parseNum = (s: string) => {
   return isNaN(n) ? 0 : n;
 };
 
+function normalizeInvestorType(type: string): string {
+  const lower = type.toLowerCase().trim();
+  if (lower === 'mohammad maaz mamoon' || lower === 'mohammad samrat') return 'Angels';
+  return type;
+}
+
 function parseCSV(csv: string): Deal[] {
   const lines = csv.split("\n");
   const deals: Deal[] = [];
@@ -74,7 +80,7 @@ function parseCSV(csv: string): Deal[] {
       amountUSD: parseNum(fields[9]),
       round: fields[10],
       investmentSource: fields[11],
-      investorType: fields[12],
+      investorType: normalizeInvestorType(fields[12]),
       leadInvestor: fields[13],
       investors: fields[14],
       source: fields[15],
@@ -158,7 +164,6 @@ function parseAFAnalysis(csv: string): AFAnalysisData {
     if (!line) continue;
     const f = parseCSVFields(line);
 
-    // Yearly summary (cols 0-4)
     if (f[0] && /^\d{4}$/.test(f[0])) {
       yearly.push({
         year: f[0],
@@ -169,7 +174,6 @@ function parseAFAnalysis(csv: string): AFAnalysisData {
       });
     }
 
-    // Sector summary (cols 12-18)
     if (f[12] && f[12] !== "" && f[12] !== "Grand Total") {
       const funding = parseNum(f[13]);
       if (funding > 0) {
@@ -184,7 +188,6 @@ function parseAFAnalysis(csv: string): AFAnalysisData {
       }
     }
 
-    // Round summary (cols 27-33)
     if (f[27] && f[27] !== "" && f[27] !== "Grand Total" && !f[27].includes("Stage") && !f[27].includes("Early") && !f[27].includes("Late") && !f[27].includes("Pre-Seed/Seed") && !f[27].includes("Series B ")) {
       const funding = parseNum(f[28]);
       if (funding > 0) {
@@ -199,7 +202,6 @@ function parseAFAnalysis(csv: string): AFAnalysisData {
       }
     }
 
-    // Investor type (cols 34-36)
     if (f[34] && f[34] !== "" && f[34] !== "Grand Total") {
       const funding = parseNum(f[35]);
       if (funding > 0) {
@@ -211,7 +213,6 @@ function parseAFAnalysis(csv: string): AFAnalysisData {
       }
     }
 
-    // VC Investments x Sectors (cols 38-40)
     if (f[38] && f[38] !== "" && f[38] !== "Grand Total") {
       const vc = parseNum(f[39]);
       if (vc > 0) {
@@ -223,7 +224,6 @@ function parseAFAnalysis(csv: string): AFAnalysisData {
       }
     }
 
-    // Other Investors x Sectors (cols 42-44)
     if (f[42] && f[42] !== "" && f[42] !== "Grand Total") {
       const other = parseNum(f[43]);
       if (other > 0) {
@@ -243,6 +243,7 @@ const SHEET_ID = "1GlU3H3Mj5cwzwsIAlN7pTfgcAEFw-_2gxb_s1gty9JM";
 const SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv`;
 const AF_ANALYSIS_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Copy%20of%20AF-Analysis`;
 const SHEET17_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Copy%20of%20Sheet%2017`;
+const COMPANY_DB_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Company%20Database`;
 
 async function fetchSheetData(): Promise<Deal[]> {
   const res = await fetch(SHEET_CSV_URL);
@@ -263,6 +264,43 @@ async function fetchSheet17(): Promise<Deal[]> {
   if (!res.ok) throw new Error("Failed to fetch Sheet 17 data");
   const text = await res.text();
   return parseCSV(text);
+}
+
+export interface CompanyProfile {
+  name: string;
+  sector: string;
+  totalFunding: number;
+  dealCount: number;
+  rounds: string[];
+  investors: string[];
+  leadInvestors: string[];
+  years: string[];
+  source: string;
+  focus: string;
+  deals: Deal[];
+}
+
+async function fetchCompanyDB(): Promise<Record<string, any>[]> {
+  try {
+    const res = await fetch(COMPANY_DB_URL);
+    if (!res.ok) return [];
+    const text = await res.text();
+    const lines = text.split("\n");
+    if (lines.length < 2) return [];
+    const headers = parseCSVFields(lines[0]);
+    const rows: Record<string, any>[] = [];
+    for (let i = 1; i < lines.length; i++) {
+      const line = lines[i].trim();
+      if (!line) continue;
+      const fields = parseCSVFields(line);
+      const row: Record<string, any> = {};
+      headers.forEach((h, idx) => { row[h.trim()] = fields[idx] || ''; });
+      rows.push(row);
+    }
+    return rows;
+  } catch {
+    return [];
+  }
 }
 
 export function useSheetData() {
@@ -292,21 +330,26 @@ export function useSheet17() {
   });
 }
 
-// Utility functions
+export function useCompanyDB() {
+  return useQuery({
+    queryKey: ["company-db"],
+    queryFn: fetchCompanyDB,
+    staleTime: 5 * 60 * 1000,
+    refetchInterval: 5 * 60 * 1000,
+  });
+}
+
+// Format as $ X Mn — billions become $ X,XXX Mn
 export function formatUSD(val: number): string {
   if (val == null || isNaN(val)) return "$0";
-  if (val >= 1_000_000_000) return `$${(val / 1_000_000_000).toFixed(val >= 10_000_000_000 ? 0 : 1)}B`;
-  if (val >= 1_000_000) return `$${(val / 1_000_000).toFixed(val >= 100_000_000 ? 0 : 1)}M`;
-  if (val >= 1_000) return `$${(val / 1_000).toFixed(0)}K`;
-  return `$${val.toFixed(0)}`;
+  const mn = val / 1_000_000;
+  if (mn >= 1) return `$${Math.round(mn).toLocaleString()} Mn`;
+  if (val >= 1_000) return `$${Math.round(val / 1_000)}K`;
+  return `$${Math.round(val)}`;
 }
 
 export function formatUSDFull(val: number): string {
-  if (val == null || isNaN(val)) return "$0";
-  if (val >= 1_000_000_000) return `$${(val / 1_000_000_000).toFixed(1)}B`;
-  if (val >= 1_000_000) return `$${(val / 1_000_000).toFixed(1)}M`;
-  if (val >= 1_000) return `$${(val / 1_000).toFixed(0)}K`;
-  return `$${val.toFixed(0)}`;
+  return formatUSD(val);
 }
 
 export function getUniqueValues(deals: Deal[], field: keyof Deal): string[] {

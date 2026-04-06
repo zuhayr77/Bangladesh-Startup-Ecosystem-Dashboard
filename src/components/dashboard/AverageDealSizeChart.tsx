@@ -1,7 +1,7 @@
 import { Deal } from "@/hooks/useSheetData";
 import { useMemo } from "react";
 import {
-  ComposedChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend, Line,
+  ComposedChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Line,
 } from "recharts";
 
 interface AverageDealSizeChartProps {
@@ -48,7 +48,6 @@ export function AverageDealSizeChart({ deals, showBkash }: AverageDealSizeChartP
             axisLine={false}
           />
           <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-          <Legend wrapperStyle={{ fontSize: 11, fontFamily: 'Lato' }} />
           <Bar yAxisId="left" dataKey="Avg Deal Size" fill="#002D62" name="Avg Deal Size ($K)" radius={[3, 3, 0, 0]} barSize={24} />
           <Line yAxisId="right" type="monotone" dataKey="Deal Count" stroke="#f4a261" strokeWidth={2.5} dot={{ r: 4, fill: '#f4a261' }} name="Deal Count" />
         </ComposedChart>

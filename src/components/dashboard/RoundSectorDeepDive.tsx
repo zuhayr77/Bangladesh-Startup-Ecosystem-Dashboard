@@ -1,6 +1,6 @@
 import { Deal, formatUSD } from "@/hooks/useSheetData";
 import { useMemo } from "react";
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend } from "recharts";
+import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 
 interface RoundSectorDeepDiveProps {
   deals: Deal[];
@@ -25,7 +25,6 @@ export function RoundSectorDeepDive({ deals, showBkash }: RoundSectorDeepDivePro
 
   const roundByYear = useMemo(() => {
     const years = [...new Set(filtered.map((d) => d.year))].filter(Boolean).sort();
-    // Compress 2010-2017
     const grouped: { label: string; years: string[] }[] = [];
     let earlyYears: string[] = [];
     for (const y of years) {
@@ -44,16 +43,10 @@ export function RoundSectorDeepDive({ deals, showBkash }: RoundSectorDeepDivePro
     return grouped.map(({ label, years: yrs }) => {
       const yd = filtered.filter((d) => yrs.includes(d.year));
       const row: Record<string, any> = { year: label };
-      allRounds.forEach((r) => { row[r] = yd.filter((d) => d.round === r).reduce((s, d) => s + d.amountUSD, 0); });
+      allRounds.forEach((r) => { row[r] = Math.round(yd.filter((d) => d.round === r).reduce((s, d) => s + d.amountUSD, 0) / 1_000_000); });
       return row;
     });
   }, [filtered, allRounds]);
-
-  const fmtAxis = (v: number) => {
-    if (v >= 1_000_000) return `$${(v / 1_000_000).toFixed(0)}M`;
-    if (v >= 1_000) return `$${(v / 1_000).toFixed(0)}K`;
-    return `$${v}`;
-  };
 
   return (
     <div>
@@ -61,15 +54,14 @@ export function RoundSectorDeepDive({ deals, showBkash }: RoundSectorDeepDivePro
       <div className="dash-card">
         <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Funding by Round Over Time</h3>
         <ResponsiveContainer width="100%" height={350}>
-          <BarChart data={roundByYear}>
+          <AreaChart data={roundByYear}>
             <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
-            <YAxis tickFormatter={fmtAxis} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-            <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-            <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
+            <YAxis tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+            <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
             {allRounds.map((r) => (
-              <Bar key={r} dataKey={r} stackId="a" fill={ROUND_COLORS[r] || '#1B4A8C'} />
+              <Area key={r} type="monotone" dataKey={r} stackId="1" stroke={ROUND_COLORS[r] || '#1B4A8C'} fill={ROUND_COLORS[r] || '#1B4A8C'} fillOpacity={0.7} />
             ))}
-          </BarChart>
+          </AreaChart>
         </ResponsiveContainer>
       </div>
     </div>

@@ -30,6 +30,10 @@ const CustomTreemapContent = (props: any) => {
 
   const maxChars = Math.floor(width / (fontSize * 0.55));
 
+  // Check if this is a light color that needs dark text border
+  const lightColors = ['#7EC8F5', '#aee8fb', '#b0d9f7', '#c8e6ff', '#d1e9ff', '#bfefff', '#ffb980', '#9CA3AF'];
+  const isLight = lightColors.includes(color);
+
   return (
     <g>
       <rect x={x} y={y} width={width} height={height} fill={color} stroke="#fff" strokeWidth={2} rx={3} />
@@ -44,6 +48,9 @@ const CustomTreemapContent = (props: any) => {
             fontSize={fontSize}
             fontFamily="Lato"
             fontWeight={300}
+            stroke={isLight ? '#002D62' : 'none'}
+            strokeWidth={isLight ? 0.3 : 0}
+            paintOrder="stroke"
           >
             {name && name.length > maxChars ? name.slice(0, maxChars - 1) + '…' : name}
           </text>
@@ -58,6 +65,9 @@ const CustomTreemapContent = (props: any) => {
                 fontSize={fontSize - 1}
                 fontFamily="Lato"
                 fontWeight={300}
+                stroke={isLight ? '#002D62' : 'none'}
+                strokeWidth={isLight ? 0.2 : 0}
+                paintOrder="stroke"
               >
                 {formatUSD(funding || 0)}
               </text>
@@ -70,6 +80,9 @@ const CustomTreemapContent = (props: any) => {
                 fontSize={fontSize - 2}
                 fontFamily="Lato"
                 fontWeight={300}
+                stroke={isLight ? '#002D62' : 'none'}
+                strokeWidth={isLight ? 0.2 : 0}
+                paintOrder="stroke"
               >
                 {count || 0} deals
               </text>
@@ -107,7 +120,7 @@ export function SectorTreemap({ deals, showBkash }: SectorTreemapProps) {
   return (
     <div className="dash-card">
       <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>
-        Sector Funding Landscape
+        Sector Landscape
       </h3>
       <ResponsiveContainer width="100%" height={420}>
         <Treemap

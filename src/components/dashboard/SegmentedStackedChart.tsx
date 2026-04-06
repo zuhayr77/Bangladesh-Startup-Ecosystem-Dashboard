@@ -1,7 +1,7 @@
 import { Deal } from "@/hooks/useSheetData";
 import { useMemo } from "react";
 import {
-  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend, LabelList,
+  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, LabelList,
 } from "recharts";
 
 interface SegmentedStackedChartProps {
@@ -59,21 +59,20 @@ export function SegmentedStackedChart({ deals, showBkash }: SegmentedStackedChar
 
   return (
     <div className="dash-card">
-      <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Funding by Stage ($M)</h3>
+      <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Funding by Stage (Mn)</h3>
       <ResponsiveContainer width="100%" height={350}>
         <BarChart data={data} barCategoryGap="25%">
           <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
           <YAxis tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-          <Tooltip formatter={(v: number) => `$${v}M`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-          <Legend wrapperStyle={{ fontSize: 11, fontFamily: 'Lato' }} />
+          <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
           <Bar dataKey="Late Stage" stackId="a" fill={STAGE_COLORS['Late Stage']}>
-            <LabelList dataKey="Late Stage" position="inside" formatter={(v: number) => v >= 5 ? `$${v}M` : ''} style={{ fontSize: 10, fontFamily: 'Lato', fill: '#fff' }} />
+            <LabelList dataKey="Late Stage" position="inside" formatter={(v: number) => v >= 5 ? `$${v} Mn` : ''} style={{ fontSize: 10, fontFamily: 'Lato', fill: '#fff' }} />
           </Bar>
           <Bar dataKey="Growth Stage" stackId="a" fill={STAGE_COLORS['Growth Stage']}>
-            <LabelList dataKey="Growth Stage" position="inside" formatter={(v: number) => v >= 3 ? `$${v}M` : ''} style={{ fontSize: 10, fontFamily: 'Lato', fill: '#fff' }} />
+            <LabelList dataKey="Growth Stage" position="inside" formatter={(v: number) => v >= 3 ? `$${v} Mn` : ''} style={{ fontSize: 10, fontFamily: 'Lato', fill: '#fff' }} />
           </Bar>
           <Bar dataKey="Early Stage" stackId="a" fill={STAGE_COLORS['Early Stage']} radius={[3, 3, 0, 0]}>
-            <LabelList dataKey="total" position="top" formatter={(v: number) => `$${v}M`} style={{ fontSize: 10, fontFamily: 'Lato', fill: '#0c2a4b', fontWeight: 600 }} />
+            <LabelList dataKey="total" position="top" formatter={(v: number) => `$${v} Mn`} style={{ fontSize: 10, fontFamily: 'Lato', fill: '#0c2a4b', fontWeight: 600 }} />
           </Bar>
         </BarChart>
       </ResponsiveContainer>
