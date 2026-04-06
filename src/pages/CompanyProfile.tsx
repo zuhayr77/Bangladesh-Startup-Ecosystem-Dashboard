@@ -19,7 +19,7 @@ const SECTIONS = [
 ];
 
 const EXCLUDE_FIELDS = new Set([
-  'Logo', 'logo', 'Company', 'company', 'Name', 'name',
+  'Logo', 'logo', 'Logo (base)', 'Company', 'company', 'Name', 'name',
   'Description', 'description', 'Bio', 'bio',
   'Facebook', 'facebook', 'LinkedIn', 'linkedin', 'Linkedin',
   'Website', 'website', 'URL', 'url', 'Twitter', 'twitter',
