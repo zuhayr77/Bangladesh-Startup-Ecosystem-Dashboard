@@ -92,20 +92,6 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
     }));
   }, [bubbleData]);
 
-  // Funding by year by investor type — stacked area
-  const investorYearData = useMemo(() => {
-    const topTypes = [...new Set(filtered.map(d => d.investorType).filter(Boolean))].slice(0, 5);
-    const years = [...new Set(filtered.map(d => d.year).filter(Boolean))].sort();
-    return years.map(year => {
-      const yd = filtered.filter(d => d.year === year);
-      const row: Record<string, any> = { year };
-      topTypes.forEach(t => {
-        row[t] = Math.round(yd.filter(d => d.investorType === t).reduce((s, d) => s + d.amountUSD, 0) / 1_000_000);
-      });
-      return row;
-    });
-  }, [filtered]);
-
   return (
     <div>
       <h2 className="dash-section-title mb-4">Portfolio Analysis</h2>
@@ -151,9 +137,9 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
         <div className="dash-card">
           <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Deals by Investor Type</h3>
           <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={investorTypeDealCount} layout="vertical" barCategoryGap="25%">
+            <BarChart data={investorTypeDealCount} layout="vertical" barCategoryGap="25%" margin={{ left: 0, right: 10, top: 5, bottom: 5 }}>
               <XAxis type="number" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-              <YAxis dataKey="name" type="category" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} width={130} />
+              <YAxis dataKey="name" type="category" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} width={120} />
               <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Bar dataKey="count" radius={[0, 3, 3, 0]}>
                 {investorTypeDealCount.map((entry, i) => (
@@ -170,14 +156,6 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
         <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>
           Sector Performance Overview
         </h3>
-        <div className="flex flex-wrap gap-3 mb-3">
-          {legendItems.map(item => (
-            <div key={item.name} className="flex items-center gap-1.5">
-              <div className="w-3 h-3 rounded-full" style={{ background: item.color }} />
-              <span style={{ fontSize: 11, fontFamily: 'Lato', color: '#333' }}>{item.name}</span>
-            </div>
-          ))}
-        </div>
         <ResponsiveContainer width="100%" height={450}>
           <ScatterChart margin={{ top: 20, right: 40, bottom: 20, left: 30 }}>
             <XAxis type="number" dataKey="x" name="Deal Count" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} label={{ value: "Deal Count", position: "bottom", offset: 0, style: { fontSize: 12, fontFamily: 'Lato', fill: '#0c2a4b' } }} />
@@ -213,6 +191,15 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
             }} />
           </ScatterChart>
         </ResponsiveContainer>
+        {/* Legend below, full width, spaced out */}
+        <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-4 px-4">
+          {legendItems.map(item => (
+            <div key={item.name} className="flex items-center gap-1.5">
+              <div className="w-3 h-3 rounded-full flex-shrink-0" style={{ background: item.color }} />
+              <span style={{ fontSize: 11, fontFamily: 'Lato', color: '#333' }}>{item.name}</span>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

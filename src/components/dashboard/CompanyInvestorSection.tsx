@@ -46,11 +46,11 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
     <div>
       <h2 className="dash-section-title mb-4">Company & Investor Overview</h2>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        {/* Top 15 — horizontal bar with hyperlinked names */}
+        {/* Top 15 — horizontal bar with hyperlinked names, Y axis near left edge */}
         <div className="dash-card">
           <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Top 15 Funded Companies</h3>
           <ResponsiveContainer width="100%" height={450}>
-            <BarChart data={topCompanies} layout="vertical" barCategoryGap="18%">
+            <BarChart data={topCompanies} layout="vertical" barCategoryGap="18%" margin={{ left: 0, right: 10, top: 5, bottom: 5 }}>
               <XAxis type="number" tickFormatter={(v) => formatUSD(v)} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <YAxis
                 dataKey="company"
@@ -67,12 +67,13 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
                     style={{ cursor: 'pointer', textDecoration: 'underline' }}
                     onClick={() => navigate(`/company/${encodeURIComponent(payload.value)}`)}
                   >
-                    {payload.value.length > 18 ? payload.value.slice(0, 16) + '…' : payload.value}
+                    {payload.value.length > 22 ? payload.value.slice(0, 20) + '…' : payload.value}
                   </text>
                 )}
                 tickLine={false}
                 axisLine={false}
-                width={130}
+                width={140}
+                mirror={false}
               />
               <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Bar dataKey="amount" radius={[0, 3, 3, 0]}>
@@ -84,19 +85,49 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
           </ResponsiveContainer>
         </div>
 
-        {/* Most Active Investors — vertical bar, no hyperlinks */}
+        {/* Most Active Investors — vertical bar with wrapped names */}
         <div className="dash-card">
           <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Most Active Lead Investors</h3>
           <ResponsiveContainer width="100%" height={450}>
-            <BarChart data={topInvestors} barCategoryGap="20%">
+            <BarChart data={topInvestors} barCategoryGap="20%" margin={{ left: 5, right: 5, top: 5, bottom: 10 }}>
               <XAxis
                 dataKey="investor"
-                tick={{ fontSize: 9, fontFamily: 'Lato', fill: '#6c6c6c' }}
+                tick={({ x, y, payload }: any) => {
+                  const name = payload.value || '';
+                  // Split long names into 2 lines
+                  const maxChars = 14;
+                  let lines: string[];
+                  if (name.length > maxChars) {
+                    const mid = name.lastIndexOf(' ', maxChars);
+                    if (mid > 4) {
+                      lines = [name.slice(0, mid), name.slice(mid + 1)];
+                    } else {
+                      lines = [name.slice(0, maxChars), name.slice(maxChars)];
+                    }
+                  } else {
+                    lines = [name];
+                  }
+                  return (
+                    <g transform={`translate(${x},${y})`}>
+                      {lines.map((line, i) => (
+                        <text
+                          key={i}
+                          x={0}
+                          y={8 + i * 12}
+                          textAnchor="middle"
+                          fill="#6c6c6c"
+                          fontSize={9}
+                          fontFamily="Lato"
+                        >
+                          {line.length > 16 ? line.slice(0, 14) + '…' : line}
+                        </text>
+                      ))}
+                    </g>
+                  );
+                }}
                 tickLine={false}
                 interval={0}
-                angle={-35}
-                textAnchor="end"
-                height={80}
+                height={50}
               />
               <YAxis tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />

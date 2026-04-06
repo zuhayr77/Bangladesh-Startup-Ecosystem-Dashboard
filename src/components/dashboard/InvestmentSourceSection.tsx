@@ -11,11 +11,13 @@ interface InvestmentSourceProps {
 }
 
 const SOURCE_COLORS = { Global: '#002D62', Local: '#4A9BE8' };
+// Brighter light blue and darker dark for Global vs Local over time
+const AREA_GLOBAL = '#001a34';
+const AREA_LOCAL = '#7EC8F5';
 
 export function InvestmentSourceSection({ deals, showBkash }: InvestmentSourceProps) {
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
 
-  // Donut: Global vs Local total
   const sourcePie = useMemo(() => {
     const global = filtered.filter(d => d.investmentSource === 'Global').reduce((s, d) => s + d.amountUSD, 0);
     const local = filtered.filter(d => d.investmentSource === 'Local').reduce((s, d) => s + d.amountUSD, 0);
@@ -27,7 +29,6 @@ export function InvestmentSourceSection({ deals, showBkash }: InvestmentSourcePr
 
   const totalSource = useMemo(() => sourcePie.reduce((s, d) => s + d.value, 0), [sourcePie]);
 
-  // Deal count by source — area chart
   const dealCountBySource = useMemo(() => {
     const years = [...new Set(filtered.map((d) => d.year))].filter(Boolean).sort();
     return years.map((year) => {
@@ -98,16 +99,16 @@ export function InvestmentSourceSection({ deals, showBkash }: InvestmentSourcePr
           </div>
         </div>
 
-        {/* Deal count by source — area chart */}
+        {/* Deal count by source — area chart with better contrast */}
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Deal Count by Source</h3>
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Global vs Local Share Over Time</h3>
           <ResponsiveContainer width="100%" height={250}>
             <AreaChart data={dealCountBySource}>
               <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={{ stroke: '#e0e8f0' }} height={50} />
               <YAxis tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-              <Area type="monotone" dataKey="Global" stroke="#002D62" fill="#002D62" fillOpacity={0.7} stackId="1" />
-              <Area type="monotone" dataKey="Local" stroke="#4A9BE8" fill="#4A9BE8" fillOpacity={0.5} stackId="1" />
+              <Area type="monotone" dataKey="Global" stroke={AREA_GLOBAL} fill={AREA_GLOBAL} fillOpacity={0.8} stackId="1" />
+              <Area type="monotone" dataKey="Local" stroke={AREA_LOCAL} fill={AREA_LOCAL} fillOpacity={0.6} stackId="1" />
             </AreaChart>
           </ResponsiveContainer>
         </div>
@@ -132,7 +133,7 @@ export function InvestmentSourceSection({ deals, showBkash }: InvestmentSourcePr
                     <div className="flex items-center justify-end gap-2">
                       <span style={{ color: '#333', fontSize: 12 }}>{row.count}</span>
                       <div className="w-16 h-2 rounded-full overflow-hidden" style={{ background: '#e6f8ff' }}>
-                        <div className="h-full rounded-full" style={{ width: `${(row.count / maxCount) * 100}%`, background: 'linear-gradient(90deg, #f4a261, #ffb980)' }} />
+                        <div className="h-full rounded-full" style={{ width: `${(row.count / maxCount) * 100}%`, background: 'linear-gradient(90deg, #1B4A8C, #4A9BE8)' }} />
                       </div>
                     </div>
                   </td>
