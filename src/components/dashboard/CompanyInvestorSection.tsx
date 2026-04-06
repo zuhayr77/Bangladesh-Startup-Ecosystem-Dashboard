@@ -89,16 +89,8 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
         <div className="dash-card">
           <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Most Active Lead Investors</h3>
           <ResponsiveContainer width="100%" height={450}>
-            <BarChart data={topInvestors} layout="vertical" barCategoryGap="18%" margin={{ left: 0, right: 10, top: 5, bottom: 5 }}>
-              <XAxis type="number" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-              <YAxis
-                dataKey="investor"
-                type="category"
-                tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }}
-                tickLine={false}
-                axisLine={false}
-                width={140}
-              />
+            <BarChart data={topInvestors} barCategoryGap="20%" margin={{ left: 5, right: 5, top: 5, bottom: 5 }}>
+              <XAxis dataKey="investor" tick={false} tickLine={false} axisLine={false} />
               <YAxis tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Bar dataKey="count" radius={[3, 3, 0, 0]}>
