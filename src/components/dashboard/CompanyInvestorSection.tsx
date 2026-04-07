@@ -50,7 +50,7 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
         <div className="dash-card">
           <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Top 15 Funded Companies</h3>
           <ResponsiveContainer width="100%" height={520}>
-            <BarChart data={topCompanies} layout="vertical" barCategoryGap="14%" margin={{ left: 10, right: 10, top: 5, bottom: 5 }}>
+            <BarChart data={topCompanies} layout="vertical" barCategoryGap="14%" margin={{ left: -20, right: 10, top: 5, bottom: 5 }}>
               <XAxis type="number" tickFormatter={(v) => formatUSD(v)} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <YAxis
                 dataKey="company"
@@ -58,9 +58,9 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
                 tick={({ x, y, payload }: any) => {
                   const name = payload.value || '';
                   // Split into 2 lines if > 18 chars
-                  if (name.length > 18) {
-                    const mid = name.lastIndexOf(' ', 18);
-                    const splitAt = mid > 8 ? mid : 18;
+                  if (name.length > 14) {
+                    const mid = name.lastIndexOf(' ', 14);
+                    const splitAt = mid > 6 ? mid : 14;
                     const line1 = name.slice(0, splitAt);
                     const line2 = name.slice(splitAt).trim();
                     return (

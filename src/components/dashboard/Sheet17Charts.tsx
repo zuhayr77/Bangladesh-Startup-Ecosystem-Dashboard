@@ -1,7 +1,7 @@
 import { Deal } from "@/hooks/useSheetData";
 import { useMemo } from "react";
 import {
-  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell,
+  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell, Legend,
   AreaChart, Area, ComposedChart, Line,
 } from "recharts";
 
@@ -72,6 +72,7 @@ export function Sheet17Charts({ deals }: Sheet17ChartsProps) {
               <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
               <YAxis tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <Legend wrapperStyle={{ fontSize: 11, fontFamily: 'Lato' }} />
               <Bar dataKey="Disclosed" stackId="a" fill="#002D62" />
               <Bar dataKey="Undisclosed" stackId="a" fill="#7EC8F5" radius={[3, 3, 0, 0]} />
             </BarChart>
@@ -85,6 +86,7 @@ export function Sheet17Charts({ deals }: Sheet17ChartsProps) {
               <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
               <YAxis tickFormatter={(v: number) => `${v}%`} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} domain={[0, 100]} />
               <Tooltip formatter={(v: number) => `${v}%`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <Legend wrapperStyle={{ fontSize: 11, fontFamily: 'Lato' }} />
               <Area type="monotone" dataKey="Global" stackId="1" stroke="#002D62" fill="#002D62" fillOpacity={0.85} />
               <Area type="monotone" dataKey="Local" stackId="1" stroke="#4A9BE8" fill="#4A9BE8" fillOpacity={0.7} />
             </AreaChart>
