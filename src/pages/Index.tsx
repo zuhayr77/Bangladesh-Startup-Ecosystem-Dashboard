@@ -142,6 +142,7 @@ const Index = () => {
 
           <MarketStructureSection deals={filteredDeals} showBkash={showBkash} />
           <CompanyInvestorSection deals={filteredDeals} showBkash={showBkash} />
+          <FundingFlowChart deals={filteredDeals} showBkash={showBkash} />
           <RoundSectorDeepDive deals={filteredDeals} showBkash={showBkash} />
           <PortfolioAnalysis deals={filteredDeals} showBkash={showBkash} />
 
