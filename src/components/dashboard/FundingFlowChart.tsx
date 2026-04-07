@@ -106,16 +106,16 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
   const roundCount = sankeyData.nodes.filter(n => n.category === 'round').length;
 
   return (
-    <div style={{ background: '#0B1929', borderRadius: 12, padding: '24px 16px 16px', position: 'relative' }}>
+    <div style={{ background: '#ffffff', borderRadius: 12, padding: '24px 16px 16px', position: 'relative', border: '1px solid #e0e8f0' }}>
       {/* Column headers */}
       <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0 80px 0 80px', marginBottom: 4 }}>
-        <span style={{ color: '#7EC8F5', fontSize: 13, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5 }}>
+        <span style={{ color: '#002D62', fontSize: 13, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const }}>
           investment source
         </span>
-        <span style={{ color: '#7EC8F5', fontSize: 13, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5 }}>
+        <span style={{ color: '#002D62', fontSize: 13, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const }}>
           round
         </span>
-        <span style={{ color: '#7EC8F5', fontSize: 13, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5 }}>
+        <span style={{ color: '#002D62', fontSize: 13, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const }}>
           sector
         </span>
       </div>
@@ -175,7 +175,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
                   style={{
                     fontSize: isRight ? 13 : 14,
                     fontFamily: 'Lato',
-                    fill: '#ffffff',
+                    fill: '#002D62',
                     fontWeight: 700,
                   }}
                 >
@@ -191,17 +191,17 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
               const d = payload[0].payload;
               if (d.source && d.target) {
                 return (
-                  <div style={{ background: '#1a2d44', border: '1px solid #2E6EB5', borderRadius: 8, padding: 10, fontFamily: 'Lato', fontSize: 13 }}>
-                    <p style={{ color: '#fff', fontWeight: 600 }}>
+                  <div style={{ background: '#fff', border: '1px solid #c8e6ff', borderRadius: 8, padding: 10, fontFamily: 'Lato', fontSize: 13, boxShadow: '0 2px 8px rgba(0,0,0,0.1)' }}>
+                    <p style={{ color: '#002D62', fontWeight: 600 }}>
                       {d.source.name} → {d.target.name}
                     </p>
-                    <p style={{ color: '#9DD5F7' }}>${d.value} Mn</p>
+                    <p style={{ color: '#1B4A8C' }}>${d.value} Mn</p>
                   </div>
                 );
               }
               return (
-                <div style={{ background: '#1a2d44', border: '1px solid #2E6EB5', borderRadius: 8, padding: 10, fontFamily: 'Lato', fontSize: 13 }}>
-                  <p style={{ color: '#fff', fontWeight: 600 }}>{d.name}</p>
+                <div style={{ background: '#fff', border: '1px solid #c8e6ff', borderRadius: 8, padding: 10, fontFamily: 'Lato', fontSize: 13, boxShadow: '0 2px 8px rgba(0,0,0,0.1)' }}>
+                  <p style={{ color: '#002D62', fontWeight: 600 }}>{d.name}</p>
                 </div>
               );
             }}
