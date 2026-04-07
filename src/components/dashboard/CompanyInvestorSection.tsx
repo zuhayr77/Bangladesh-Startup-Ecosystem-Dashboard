@@ -46,33 +46,58 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
     <div>
       <h2 className="dash-section-title mb-4">Company & Investor Overview</h2>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        {/* Top 15 — horizontal bar with hyperlinked names, Y axis near left edge */}
+        {/* Top 15 — horizontal bar with hyperlinked names, Y axis at left edge */}
         <div className="dash-card">
           <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Top 15 Funded Companies</h3>
           <ResponsiveContainer width="100%" height={450}>
-            <BarChart data={topCompanies} layout="vertical" barCategoryGap="18%" margin={{ left: 0, right: 10, top: 5, bottom: 5 }}>
+            <BarChart data={topCompanies} layout="vertical" barCategoryGap="18%" margin={{ left: -10, right: 10, top: 5, bottom: 5 }}>
               <XAxis type="number" tickFormatter={(v) => formatUSD(v)} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <YAxis
                 dataKey="company"
                 type="category"
-                tick={({ x, y, payload }: any) => (
-                  <text
-                    x={x}
-                    y={y}
-                    dy={4}
-                    textAnchor="end"
-                    fill="#1B4A8C"
-                    fontSize={11}
-                    fontFamily="Lato"
-                    style={{ cursor: 'pointer', textDecoration: 'underline' }}
-                    onClick={() => navigate(`/company/${encodeURIComponent(payload.value)}`)}
-                  >
-                    {payload.value.length > 22 ? payload.value.slice(0, 20) + '…' : payload.value}
-                  </text>
-                )}
+                tick={({ x, y, payload }: any) => {
+                  const name = payload.value || '';
+                  // Split into 2 lines if > 18 chars
+                  if (name.length > 18) {
+                    const mid = name.lastIndexOf(' ', 18);
+                    const splitAt = mid > 8 ? mid : 18;
+                    const line1 = name.slice(0, splitAt);
+                    const line2 = name.slice(splitAt).trim();
+                    return (
+                      <text
+                        x={x}
+                        y={y}
+                        textAnchor="end"
+                        fill="#1B4A8C"
+                        fontSize={10}
+                        fontFamily="Lato"
+                        style={{ cursor: 'pointer', textDecoration: 'underline' }}
+                        onClick={() => navigate(`/company/${encodeURIComponent(payload.value)}`)}
+                      >
+                        <tspan x={x} dy={-3}>{line1}</tspan>
+                        <tspan x={x} dy={12}>{line2.length > 20 ? line2.slice(0, 18) + '…' : line2}</tspan>
+                      </text>
+                    );
+                  }
+                  return (
+                    <text
+                      x={x}
+                      y={y}
+                      dy={4}
+                      textAnchor="end"
+                      fill="#1B4A8C"
+                      fontSize={10}
+                      fontFamily="Lato"
+                      style={{ cursor: 'pointer', textDecoration: 'underline' }}
+                      onClick={() => navigate(`/company/${encodeURIComponent(payload.value)}`)}
+                    >
+                      {name}
+                    </text>
+                  );
+                }}
                 tickLine={false}
                 axisLine={false}
-                width={140}
+                width={150}
                 mirror={false}
               />
               <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
@@ -85,12 +110,35 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
           </ResponsiveContainer>
         </div>
 
-        {/* Most Active Investors — vertical bar with wrapped names */}
+        {/* Most Active Investors — vertical bar with angled x-axis names */}
         <div className="dash-card">
           <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Most Active Lead Investors</h3>
           <ResponsiveContainer width="100%" height={450}>
-            <BarChart data={topInvestors} barCategoryGap="20%" margin={{ left: 5, right: 5, top: 5, bottom: 5 }}>
-              <XAxis dataKey="investor" tick={false} tickLine={false} axisLine={false} />
+            <BarChart data={topInvestors} barCategoryGap="20%" margin={{ left: 5, right: 5, top: 5, bottom: 80 }}>
+              <XAxis
+                dataKey="investor"
+                tick={({ x, y, payload }: any) => {
+                  const name = payload.value || '';
+                  const truncated = name.length > 16 ? name.slice(0, 14) + '…' : name;
+                  return (
+                    <text
+                      x={x}
+                      y={y + 8}
+                      textAnchor="end"
+                      fill="#333"
+                      fontSize={9}
+                      fontFamily="Lato"
+                      transform={`rotate(-45, ${x}, ${y + 8})`}
+                    >
+                      {truncated}
+                    </text>
+                  );
+                }}
+                tickLine={false}
+                axisLine={false}
+                height={80}
+                interval={0}
+              />
               <YAxis tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Bar dataKey="count" radius={[3, 3, 0, 0]}>

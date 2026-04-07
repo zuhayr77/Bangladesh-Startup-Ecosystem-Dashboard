@@ -1,6 +1,6 @@
 import { Deal, formatUSD } from "@/hooks/useSheetData";
 import { useMemo } from "react";
-import { ScatterChart, Scatter, XAxis, YAxis, ZAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, BarChart, Bar } from "recharts";
+import { ScatterChart, Scatter, XAxis, YAxis, ZAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, BarChart, Bar, RadarChart, Radar, PolarGrid, PolarAngleAxis, PolarRadiusAxis } from "recharts";
 
 interface PortfolioAnalysisProps {
   deals: Deal[];
@@ -14,15 +14,15 @@ const SECTOR_COLORS: Record<string, string> = {
   'Healthcare': '#4A9BE8',
   'Software, Technology & Enterprise Solutions': '#7EC8F5',
   'Consumer Services': '#374151',
-  'Education': '#f4a261',
+  'Education': '#0c2a4b',
   'Food & Agriculture': '#9CA3AF',
-  'Energy & Climate': '#0c2a4b',
-  'Sports, Media & Entertainment': '#aee8fb',
-  'Garments & Textile': '#ffb980',
-  'Travel & Tourism': '#b0d9f7',
-  'Real Estate & Property': '#c8e6ff',
-  'Water & Sanitation': '#d1e9ff',
-  'Legal Technology': '#bfefff',
+  'Energy & Climate': '#aee8fb',
+  'Sports, Media & Entertainment': '#b0d9f7',
+  'Garments & Textile': '#c8e6ff',
+  'Travel & Tourism': '#d1e9ff',
+  'Real Estate & Property': '#1B4A8C',
+  'Water & Sanitation': '#2E6EB5',
+  'Legal Technology': '#4A9BE8',
 };
 
 const BLUE_SHADES = [
@@ -41,7 +41,7 @@ const INVESTOR_TYPE_COLORS: Record<string, string> = {
 export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) {
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
 
-  // Sector funding share — donut chart
+  // Sector funding share — donut chart (no labels/lines)
   const sectorDonut = useMemo(() => {
     const total = filtered.reduce((s, d) => s + d.amountUSD, 0);
     const sectors: Record<string, number> = {};
@@ -56,13 +56,18 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
       }));
   }, [filtered]);
 
-  // Investor type deal count — horizontal bar
-  const investorTypeDealCount = useMemo(() => {
-    const types: Record<string, number> = {};
-    filtered.forEach((d) => { if (d.investorType) types[d.investorType] = (types[d.investorType] || 0) + 1; });
+  // Investor type deal count — radar chart instead of horizontal bar
+  const investorTypeRadar = useMemo(() => {
+    const types: Record<string, { count: number; funding: number }> = {};
+    filtered.forEach((d) => {
+      if (!d.investorType) return;
+      if (!types[d.investorType]) types[d.investorType] = { count: 0, funding: 0 };
+      types[d.investorType].count++;
+      types[d.investorType].funding += d.amountUSD;
+    });
     return Object.entries(types)
-      .sort((a, b) => b[1] - a[1])
-      .map(([name, count]) => ({ name, count }));
+      .sort((a, b) => b[1].count - a[1].count)
+      .map(([name, data]) => ({ name, count: data.count, funding: Math.round(data.funding / 1_000_000) }));
   }, [filtered]);
 
   // Bubble chart data
@@ -96,7 +101,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
     <div>
       <h2 className="dash-section-title mb-4">Portfolio Analysis</h2>
       
-      {/* Sector Funding Donut + Deals by Investor Type — above bubble */}
+      {/* Sector Funding Donut + Deals by Investor Type Radar */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
         <div className="dash-card">
           <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Sector Funding Share</h3>
@@ -111,8 +116,8 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
                   outerRadius={110}
                   paddingAngle={1}
                   dataKey="value"
-                  label={({ name, pct }: any) => `${pct}%`}
-                  labelLine={{ stroke: '#6c6c6c', strokeWidth: 1 }}
+                  label={false}
+                  labelLine={false}
                 >
                   {sectorDonut.map((_, i) => (
                     <Cell key={i} fill={BLUE_SHADES[i % BLUE_SHADES.length]} />
@@ -134,19 +139,18 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
           </div>
         </div>
 
+        {/* Radar chart for deals by investor type */}
         <div className="dash-card">
           <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Deals by Investor Type</h3>
           <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={investorTypeDealCount} layout="vertical" barCategoryGap="25%" margin={{ left: 0, right: 10, top: 5, bottom: 5 }}>
-              <XAxis type="number" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-              <YAxis dataKey="name" type="category" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} width={120} />
+            <RadarChart data={investorTypeRadar} cx="50%" cy="50%" outerRadius="70%">
+              <PolarGrid stroke="#e0e8f0" />
+              <PolarAngleAxis dataKey="name" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#333' }} />
+              <PolarRadiusAxis tick={{ fontSize: 9, fontFamily: 'Lato', fill: '#6c6c6c' }} />
+              <Radar name="Deal Count" dataKey="count" stroke="#002D62" fill="#002D62" fillOpacity={0.3} strokeWidth={2} />
+              <Radar name="Funding (Mn)" dataKey="funding" stroke="#4A9BE8" fill="#4A9BE8" fillOpacity={0.15} strokeWidth={2} />
               <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-              <Bar dataKey="count" radius={[0, 3, 3, 0]}>
-                {investorTypeDealCount.map((entry, i) => (
-                  <Cell key={i} fill={INVESTOR_TYPE_COLORS[entry.name] || BLUE_SHADES[i % BLUE_SHADES.length]} />
-                ))}
-              </Bar>
-            </BarChart>
+            </RadarChart>
           </ResponsiveContainer>
         </div>
       </div>
