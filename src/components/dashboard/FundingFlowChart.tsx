@@ -7,12 +7,10 @@ interface FundingFlowChartProps {
   showBkash: boolean;
 }
 
-// Blue shades from dark to light (matching reference palette)
-const NODE_COLORS = [
-  '#001F3F', '#002D62', '#0A3D7C', '#1B4A8C', '#2563A8',
-  '#2E6EB5', '#3B82C4', '#4A9BE8', '#5BADF0', '#7EC8F5',
-  '#9DD5F7', '#aee8fb', '#c8e6ff', '#d1e9ff',
-];
+// Node colors - light blue shades for dark bg
+const NODE_COLORS_SOURCE = ['#3B82C4', '#5BADF0'];
+const NODE_COLORS_ROUND = ['#4A9BE8', '#3B82C4', '#5BADF0', '#7EC8F5', '#2E6EB5', '#89C4F4', '#9DD5F7', '#aee8fb', '#6AAFE6'];
+const NODE_COLORS_SECTOR = ['#4A9BE8', '#3B82C4', '#5BADF0', '#7EC8F5', '#2E6EB5', '#89C4F4'];
 
 // Dark blues for Global source flows
 const GLOBAL_LINK_COLORS = [
@@ -27,7 +25,6 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
 
   const sankeyData = useMemo(() => {
-    // Build flow: Investment Source → Round → Top Sectors
     const sources = ['Global', 'Local'];
     const rounds = [...new Set(filtered.map(d => d.round).filter(Boolean))].sort();
     const topSectors = (() => {
@@ -36,19 +33,17 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
       return Object.entries(sectorFunding).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([s]) => s);
     })();
 
-    // Nodes: sources, then rounds, then sectors
-    const nodes: { name: string }[] = [];
+    const nodes: { name: string; category: 'source' | 'round' | 'sector' }[] = [];
     const nodeIndex: Record<string, number> = {};
 
-    sources.forEach(s => { nodeIndex[`src_${s}`] = nodes.length; nodes.push({ name: s }); });
-    rounds.forEach(r => { nodeIndex[`rnd_${r}`] = nodes.length; nodes.push({ name: r }); });
+    sources.forEach(s => { nodeIndex[`src_${s}`] = nodes.length; nodes.push({ name: s, category: 'source' }); });
+    rounds.forEach(r => { nodeIndex[`rnd_${r}`] = nodes.length; nodes.push({ name: r, category: 'round' }); });
     topSectors.forEach(s => {
-      const label = s.length > 20 ? s.slice(0, 18) + '…' : s;
+      const label = s.length > 22 ? s.slice(0, 20) + '…' : s;
       nodeIndex[`sec_${s}`] = nodes.length;
-      nodes.push({ name: label });
+      nodes.push({ name: label, category: 'sector' });
     });
 
-    // Links: source → round (track origin for coloring)
     const links: { source: number; target: number; value: number; color: string }[] = [];
     const srcRndMap: Record<string, number> = {};
     filtered.forEach(d => {
@@ -71,7 +66,6 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
       }
     });
 
-    // Track which rounds are fed by which source (for round→sector coloring)
     const roundSourceWeight: Record<string, { global: number; local: number }> = {};
     filtered.forEach(d => {
       if (!d.investmentSource || !d.round) return;
@@ -80,7 +74,6 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
       else roundSourceWeight[d.round].local += d.amountUSD;
     });
 
-    // Links: round → sector
     const rndSecMap: Record<string, number> = {};
     filtered.forEach(d => {
       if (!d.round || !d.sector || !topSectors.includes(d.sector)) return;
@@ -108,17 +101,30 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
 
   if (!sankeyData.links.length) return null;
 
+  // Determine column positions for headers
+  const sourceCount = 2;
+  const roundCount = sankeyData.nodes.filter(n => n.category === 'round').length;
+
   return (
-    <div className="dash-card">
-      <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>
-        Funding Flow: Source → Round → Sector
-      </h3>
-      <ResponsiveContainer width="100%" height={500}>
+    <div style={{ background: '#0B1929', borderRadius: 12, padding: '24px 16px 16px', position: 'relative' }}>
+      {/* Column headers */}
+      <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0 80px 0 80px', marginBottom: 4 }}>
+        <span style={{ color: '#7EC8F5', fontSize: 13, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5 }}>
+          investment source
+        </span>
+        <span style={{ color: '#7EC8F5', fontSize: 13, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5 }}>
+          round
+        </span>
+        <span style={{ color: '#7EC8F5', fontSize: 13, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5 }}>
+          sector
+        </span>
+      </div>
+      <ResponsiveContainer width="100%" height={550}>
         <Sankey
           data={sankeyData}
-          nodePadding={40}
-          nodeWidth={14}
-          margin={{ top: 20, right: 160, bottom: 20, left: 80 }}
+          nodePadding={36}
+          nodeWidth={12}
+          margin={{ top: 10, right: 180, bottom: 10, left: 80 }}
           link={(props: any) => {
             const { sourceX, sourceY, sourceControlX, targetX, targetY, targetControlX, linkWidth, index } = props;
             const color = sankeyData.links[index]?.color || '#4A9BE8';
@@ -133,14 +139,23 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
                   Z
                 `}
                 fill={color}
-                fillOpacity={0.5}
+                fillOpacity={0.6}
                 stroke="none"
               />
             );
           }}
           node={({ x, y, width, height, index, payload }: any) => {
-            const name = payload?.name || sankeyData.nodes[index]?.name || '';
-            const isLeft = x < 100;
+            const node = sankeyData.nodes[index];
+            const name = payload?.name || node?.name || '';
+            const category = node?.category;
+            const isLeft = category === 'source';
+            const isRight = category === 'sector';
+
+            let fillColor: string;
+            if (category === 'source') fillColor = NODE_COLORS_SOURCE[index % NODE_COLORS_SOURCE.length];
+            else if (category === 'round') fillColor = NODE_COLORS_ROUND[(index - sourceCount) % NODE_COLORS_ROUND.length];
+            else fillColor = NODE_COLORS_SECTOR[(index - sourceCount - roundCount) % NODE_COLORS_SECTOR.length];
+
             return (
               <g>
                 <rect
@@ -148,15 +163,21 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
                   y={y}
                   width={width}
                   height={height}
-                  fill={NODE_COLORS[index % NODE_COLORS.length]}
+                  fill={fillColor}
+                  rx={3}
                   stroke="none"
                 />
                 <text
-                  x={isLeft ? x - 4 : x + width + 6}
+                  x={isLeft ? x - 8 : x + width + 8}
                   y={y + height / 2}
                   textAnchor={isLeft ? 'end' : 'start'}
                   dominantBaseline="central"
-                  style={{ fontSize: 11, fontFamily: 'Lato', fill: '#0c2a4b', fontWeight: 500 }}
+                  style={{
+                    fontSize: isRight ? 13 : 14,
+                    fontFamily: 'Lato',
+                    fill: '#ffffff',
+                    fontWeight: 700,
+                  }}
                 >
                   {name}
                 </text>
@@ -170,17 +191,17 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
               const d = payload[0].payload;
               if (d.source && d.target) {
                 return (
-                  <div style={{ background: '#fff', border: '1px solid #e0e8f0', borderRadius: 8, padding: 10, fontFamily: 'Lato', fontSize: 13 }}>
-                    <p style={{ color: '#0c2a4b', fontWeight: 600 }}>
+                  <div style={{ background: '#1a2d44', border: '1px solid #2E6EB5', borderRadius: 8, padding: 10, fontFamily: 'Lato', fontSize: 13 }}>
+                    <p style={{ color: '#fff', fontWeight: 600 }}>
                       {d.source.name} → {d.target.name}
                     </p>
-                    <p style={{ color: '#6c6c6c' }}>${d.value} Mn</p>
+                    <p style={{ color: '#9DD5F7' }}>${d.value} Mn</p>
                   </div>
                 );
               }
               return (
-                <div style={{ background: '#fff', border: '1px solid #e0e8f0', borderRadius: 8, padding: 10, fontFamily: 'Lato', fontSize: 13 }}>
-                  <p style={{ color: '#0c2a4b', fontWeight: 600 }}>{d.name}</p>
+                <div style={{ background: '#1a2d44', border: '1px solid #2E6EB5', borderRadius: 8, padding: 10, fontFamily: 'Lato', fontSize: 13 }}>
+                  <p style={{ color: '#fff', fontWeight: 600 }}>{d.name}</p>
                 </div>
               );
             }}
