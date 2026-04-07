@@ -99,7 +99,7 @@ const Index = () => {
         </div>
 
         {/* Main Chart + KPIs */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-4 mb-4">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-4 mb-4">
           <FundingBarChart deals={filteredDeals} showBkash={showBkash} />
           <div>
             <KPICards deals={filteredDeals} showBkash={showBkash} />

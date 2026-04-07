@@ -84,10 +84,36 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
       <ResponsiveContainer width="100%" height={500}>
         <Sankey
           data={sankeyData}
-          nodePadding={50}
+          nodePadding={40}
           nodeWidth={14}
-          margin={{ top: 20, right: 120, bottom: 20, left: 20 }}
-          link={{ stroke: '#4A9BE8', strokeOpacity: 0.35 }}
+          margin={{ top: 20, right: 160, bottom: 20, left: 10 }}
+          link={{ stroke: '#4A9BE8', strokeOpacity: 0.4 }}
+          node={({ x, y, width, height, index, payload }: any) => {
+            const name = payload?.name || sankeyData.nodes[index]?.name || '';
+            const isRight = x > 300;
+            const isLeft = x < 50;
+            return (
+              <g>
+                <rect
+                  x={x}
+                  y={y}
+                  width={width}
+                  height={height}
+                  fill={NODE_COLORS[index % NODE_COLORS.length]}
+                  stroke="none"
+                />
+                <text
+                  x={isLeft ? x - 4 : isRight ? x + width + 6 : x + width + 6}
+                  y={y + height / 2}
+                  textAnchor={isLeft ? 'end' : 'start'}
+                  dominantBaseline="central"
+                  style={{ fontSize: 11, fontFamily: 'Lato', fill: '#0c2a4b', fontWeight: 500 }}
+                >
+                  {name}
+                </text>
+              </g>
+            );
+          }}
         >
           <Tooltip
             content={({ payload }) => {
