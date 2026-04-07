@@ -140,18 +140,23 @@
   }
 
   .dash-kpi {
-    @apply rounded-lg p-3 flex items-center justify-between;
+    @apply rounded-lg p-3 flex items-center justify-between gap-2;
     background: hsl(var(--dash-navy));
     color: white;
+    overflow: visible;
+    min-width: 0;
   }
 
   .dash-kpi-label {
     @apply text-xs leading-tight;
     opacity: 0.85;
+    flex-shrink: 1;
+    min-width: 0;
   }
 
   .dash-kpi-value {
-    @apply text-2xl font-bold leading-none;
+    @apply text-xl font-bold leading-none;
+    flex-shrink: 0;
   }
 
   .dash-filter-btn {
