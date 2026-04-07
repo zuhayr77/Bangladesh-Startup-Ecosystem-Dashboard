@@ -7,16 +7,17 @@ interface FundingFlowChartProps {
   showBkash: boolean;
 }
 
+// Blue shades from dark to light (matching reference palette)
 const NODE_COLORS = [
-  '#002D62', '#1B4A8C', '#2E6EB5', '#4A9BE8', '#7EC8F5',
-  '#0c2a4b', '#aee8fb', '#374151', '#9CA3AF', '#b0d9f7',
-  '#c8e6ff', '#d1e9ff',
+  '#001F3F', '#002D62', '#0A3D7C', '#1B4A8C', '#2563A8',
+  '#2E6EB5', '#3B82C4', '#4A9BE8', '#5BADF0', '#7EC8F5',
+  '#9DD5F7', '#aee8fb', '#c8e6ff', '#d1e9ff',
 ];
 
 const LINK_COLORS = [
-  '#002D62', '#1B4A8C', '#2E6EB5', '#4A9BE8', '#7EC8F5',
-  '#0c2a4b', '#aee8fb', '#5B8DB8', '#3A7CC2', '#89C4F4',
-  '#6AAFE6', '#b0d9f7', '#374151', '#9CA3AF',
+  '#001F3F', '#0A3D7C', '#1B4A8C', '#2563A8', '#2E6EB5',
+  '#3B82C4', '#4A9BE8', '#5BADF0', '#6AAFE6', '#7EC8F5',
+  '#89C4F4', '#9DD5F7', '#aee8fb', '#b0d9f7',
 ];
 
 export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
