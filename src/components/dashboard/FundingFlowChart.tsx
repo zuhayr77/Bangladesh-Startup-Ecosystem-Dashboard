@@ -198,14 +198,22 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
             return (
               <g>
                 <rect x={x} y={y} width={width} height={height} fill={fillColor} rx={3} stroke="none" />
-                <text
-                  x={isLeft ? x - 8 : x + width + 8}
-                  y={y + height / 2}
-                  textAnchor={isLeft ? 'end' : 'start'}
-                  dominantBaseline="central"
-                  style={{ fontSize: 12, fontFamily: 'Lato', fontWeight: 700 }}
-                  fill="#073763"
-                >
+                {(() => {
+                  const darkLabelRounds = ['Grant', 'Pre-Series A', 'Pre-Seed', 'Unknown'];
+                  const textColor = category === 'round' && !darkLabelRounds.includes(name) ? '#B5E5F5' : '#073763';
+                  return (
+                    <text
+                      x={isLeft ? x - 8 : x + width + 8}
+                      y={y + height / 2}
+                      textAnchor={isLeft ? 'end' : 'start'}
+                      dominantBaseline="central"
+                      style={{ fontSize: 12, fontFamily: 'Lato', fontWeight: 700 }}
+                      fill={textColor}
+                    >
+                      {name}
+                    </text>
+                  );
+                })()}
                   {name}
                 </text>
               </g>
