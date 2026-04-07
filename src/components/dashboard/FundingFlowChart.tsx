@@ -7,18 +7,18 @@ interface FundingFlowChartProps {
   showBkash: boolean;
 }
 
-// Node colors - light blue shades for dark bg
-const NODE_COLORS_SOURCE = ['#3B82C4', '#5BADF0'];
-const NODE_COLORS_ROUND = ['#4A9BE8', '#3B82C4', '#5BADF0', '#7EC8F5', '#2E6EB5', '#89C4F4', '#9DD5F7', '#aee8fb', '#6AAFE6'];
-const NODE_COLORS_SECTOR = ['#4A9BE8', '#3B82C4', '#5BADF0', '#7EC8F5', '#2E6EB5', '#89C4F4'];
+// Node colors
+const NODE_COLORS_SOURCE = ['#1565C0', '#2196F3'];
+const NODE_COLORS_ROUND = ['#1976D2', '#2196F3', '#42A5F5', '#1E88E5', '#1565C0', '#0D47A1', '#2962FF', '#448AFF', '#64B5F6'];
+const NODE_COLORS_SECTOR = ['#1976D2', '#2196F3', '#42A5F5', '#1E88E5', '#1565C0', '#0D47A1'];
 
-// Dark blues for Global source flows
+// Dark navy blues for Global source flows
 const GLOBAL_LINK_COLORS = [
-  '#001F3F', '#002D62', '#0A3D7C', '#103B6E', '#1B4A8C', '#1E5599', '#2563A8',
+  '#0D1B2A', '#1B2838', '#0A1929', '#162A3E', '#1A3A5C', '#0F2744', '#13304D',
 ];
-// Light blues for Local source flows
+// Medium-bright blues for Local source flows
 const LOCAL_LINK_COLORS = [
-  '#5BADF0', '#6AAFE6', '#7EC8F5', '#89C4F4', '#9DD5F7', '#aee8fb', '#b0d9f7',
+  '#2979FF', '#448AFF', '#5C9CE6', '#6DB3F2', '#82B1FF', '#90CAF9', '#64B5F6',
 ];
 
 export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
@@ -106,16 +106,16 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
   const roundCount = sankeyData.nodes.filter(n => n.category === 'round').length;
 
   return (
-    <div style={{ background: '#ffffff', borderRadius: 12, padding: '24px 16px 16px', position: 'relative', border: '1px solid #e0e8f0' }}>
+    <div style={{ background: '#0B1929', borderRadius: 12, padding: '24px 16px 16px', position: 'relative', border: '1px solid #1A3A5C' }}>
       {/* Column headers */}
       <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0 80px 0 80px', marginBottom: 4 }}>
-        <span style={{ color: '#002D62', fontSize: 13, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const }}>
+        <span style={{ color: '#90CAF9', fontSize: 13, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const }}>
           investment source
         </span>
-        <span style={{ color: '#002D62', fontSize: 13, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const }}>
+        <span style={{ color: '#90CAF9', fontSize: 13, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const }}>
           round
         </span>
-        <span style={{ color: '#002D62', fontSize: 13, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const }}>
+        <span style={{ color: '#90CAF9', fontSize: 13, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const }}>
           sector
         </span>
       </div>
@@ -139,7 +139,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
                   Z
                 `}
                 fill={color}
-                fillOpacity={0.6}
+                fillOpacity={0.75}
                 stroke="none"
               />
             );
@@ -175,7 +175,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
                   style={{
                     fontSize: isRight ? 13 : 14,
                     fontFamily: 'Lato',
-                    fill: '#002D62',
+                    fill: '#90CAF9',
                     fontWeight: 700,
                   }}
                 >
@@ -191,17 +191,17 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
               const d = payload[0].payload;
               if (d.source && d.target) {
                 return (
-                  <div style={{ background: '#fff', border: '1px solid #c8e6ff', borderRadius: 8, padding: 10, fontFamily: 'Lato', fontSize: 13, boxShadow: '0 2px 8px rgba(0,0,0,0.1)' }}>
-                    <p style={{ color: '#002D62', fontWeight: 600 }}>
+                  <div style={{ background: '#0B1929', border: '1px solid #1A3A5C', borderRadius: 8, padding: 10, fontFamily: 'Lato', fontSize: 13, boxShadow: '0 2px 8px rgba(0,0,0,0.3)' }}>
+                    <p style={{ color: '#90CAF9', fontWeight: 600 }}>
                       {d.source.name} → {d.target.name}
                     </p>
-                    <p style={{ color: '#1B4A8C' }}>${d.value} Mn</p>
+                    <p style={{ color: '#64B5F6' }}>${d.value} Mn</p>
                   </div>
                 );
               }
               return (
-                <div style={{ background: '#fff', border: '1px solid #c8e6ff', borderRadius: 8, padding: 10, fontFamily: 'Lato', fontSize: 13, boxShadow: '0 2px 8px rgba(0,0,0,0.1)' }}>
-                  <p style={{ color: '#002D62', fontWeight: 600 }}>{d.name}</p>
+                <div style={{ background: '#0B1929', border: '1px solid #1A3A5C', borderRadius: 8, padding: 10, fontFamily: 'Lato', fontSize: 13, boxShadow: '0 2px 8px rgba(0,0,0,0.3)' }}>
+                  <p style={{ color: '#90CAF9', fontWeight: 600 }}>{d.name}</p>
                 </div>
               );
             }}
