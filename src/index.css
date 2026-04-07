@@ -187,13 +187,13 @@
 
   .dash-bkash-btn {
     @apply rounded-lg px-4 py-3 flex items-center gap-3 cursor-pointer transition-all text-sm font-medium font-body;
-    background: hsl(var(--dash-blue-medium));
-    color: white;
+    background: #B5E5F5;
+    color: #073763;
     border: none;
   }
 
   .dash-bkash-btn:hover {
-    background: hsl(var(--dash-blue-bright));
+    background: #90CAF9;
   }
 
   .dash-bkash-btn input[type="checkbox"] {
