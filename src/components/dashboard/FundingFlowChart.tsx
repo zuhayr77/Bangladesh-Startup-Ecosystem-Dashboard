@@ -13,6 +13,12 @@ const NODE_COLORS = [
   '#c8e6ff', '#d1e9ff',
 ];
 
+const LINK_COLORS = [
+  '#002D62', '#1B4A8C', '#2E6EB5', '#4A9BE8', '#7EC8F5',
+  '#0c2a4b', '#aee8fb', '#5B8DB8', '#3A7CC2', '#89C4F4',
+  '#6AAFE6', '#b0d9f7', '#374151', '#9CA3AF',
+];
+
 export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
 
@@ -86,12 +92,14 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
           data={sankeyData}
           nodePadding={40}
           nodeWidth={14}
-          margin={{ top: 20, right: 160, bottom: 20, left: 10 }}
-          link={{ stroke: '#4A9BE8', strokeOpacity: 0.4 }}
+          margin={{ top: 20, right: 160, bottom: 20, left: 80 }}
+          link={({ sourceRelativeY, targetRelativeY, ...props }: any) => {
+            const idx = (props.source?.index ?? 0) + (props.target?.index ?? 0);
+            return { stroke: LINK_COLORS[idx % LINK_COLORS.length], strokeOpacity: 0.45 };
+          }}
           node={({ x, y, width, height, index, payload }: any) => {
             const name = payload?.name || sankeyData.nodes[index]?.name || '';
-            const isRight = x > 300;
-            const isLeft = x < 50;
+            const isLeft = x < 100;
             return (
               <g>
                 <rect
