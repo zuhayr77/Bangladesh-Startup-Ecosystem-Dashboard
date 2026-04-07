@@ -195,6 +195,9 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
             else if (category === 'round') fillColor = NODE_COLORS_ROUND[(index - sourceCount) % NODE_COLORS_ROUND.length];
             else fillColor = NODE_COLORS_SECTOR[(index - sourceCount - roundCount) % NODE_COLORS_SECTOR.length];
 
+            const darkLabelRounds = ['Grant', 'Pre-Series A', 'Pre-Seed', 'Unknown'];
+            const textColor = category === 'round' && !darkLabelRounds.includes(name) ? '#B5E5F5' : '#073763';
+
             return (
               <g>
                 <rect x={x} y={y} width={width} height={height} fill={fillColor} rx={3} stroke="none" />
@@ -204,7 +207,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
                   textAnchor={isLeft ? 'end' : 'start'}
                   dominantBaseline="central"
                   style={{ fontSize: 12, fontFamily: 'Lato', fontWeight: 700 }}
-                  fill="#073763"
+                  fill={textColor}
                 >
                   {name}
                 </text>
