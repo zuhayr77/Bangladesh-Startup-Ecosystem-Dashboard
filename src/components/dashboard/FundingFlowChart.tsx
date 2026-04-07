@@ -191,17 +191,17 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
               const d = payload[0].payload;
               if (d.source && d.target) {
                 return (
-                  <div style={{ background: '#fff', border: '1px solid #c8e6ff', borderRadius: 8, padding: 10, fontFamily: 'Lato', fontSize: 13, boxShadow: '0 2px 8px rgba(0,0,0,0.1)' }}>
-                    <p style={{ color: '#002D62', fontWeight: 600 }}>
+                  <div style={{ background: '#0B1929', border: '1px solid #1A3A5C', borderRadius: 8, padding: 10, fontFamily: 'Lato', fontSize: 13, boxShadow: '0 2px 8px rgba(0,0,0,0.3)' }}>
+                    <p style={{ color: '#90CAF9', fontWeight: 600 }}>
                       {d.source.name} → {d.target.name}
                     </p>
-                    <p style={{ color: '#1B4A8C' }}>${d.value} Mn</p>
+                    <p style={{ color: '#64B5F6' }}>${d.value} Mn</p>
                   </div>
                 );
               }
               return (
-                <div style={{ background: '#fff', border: '1px solid #c8e6ff', borderRadius: 8, padding: 10, fontFamily: 'Lato', fontSize: 13, boxShadow: '0 2px 8px rgba(0,0,0,0.1)' }}>
-                  <p style={{ color: '#002D62', fontWeight: 600 }}>{d.name}</p>
+                <div style={{ background: '#0B1929', border: '1px solid #1A3A5C', borderRadius: 8, padding: 10, fontFamily: 'Lato', fontSize: 13, boxShadow: '0 2px 8px rgba(0,0,0,0.3)' }}>
+                  <p style={{ color: '#90CAF9', fontWeight: 600 }}>{d.name}</p>
                 </div>
               );
             }}
