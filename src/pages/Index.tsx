@@ -16,6 +16,7 @@ import { AFAnalysisCharts } from "@/components/dashboard/AFAnalysisCharts";
 import { Sheet17Charts } from "@/components/dashboard/Sheet17Charts";
 import { CompanyInvestorSection } from "@/components/dashboard/CompanyInvestorSection";
 import { RoundSectorDeepDive } from "@/components/dashboard/RoundSectorDeepDive";
+import { FundingFlowChart } from "@/components/dashboard/FundingFlowChart";
 
 const Index = () => {
   const { data: allDeals, isLoading, error } = useSheetData();
