@@ -112,7 +112,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
   const roundCount = sankeyData.nodes.filter(n => n.category === 'round').length;
 
   return (
-    <div style={{ background: '#ffffff', borderRadius: 12, padding: '24px 16px 16px', position: 'relative', border: '1px solid #e0e8f0' }}>
+    <div style={{ background: 'hsl(207, 50%, 97%)', borderRadius: 12, padding: '24px 16px 16px', position: 'relative', border: '1px solid #e0e8f0' }}>
       <h3 style={{ color: '#073763', fontSize: 14, fontFamily: 'Lato', fontWeight: 700, margin: '0 0 12px 16px' }}>Funding Flow</h3>
       {/* Column headers - aligned with node positions using same margins as Sankey */}
       <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0 0 0 0', marginBottom: 4, marginLeft: 16, marginRight: 16 }}>
