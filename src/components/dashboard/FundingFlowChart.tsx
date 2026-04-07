@@ -120,8 +120,8 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
           nodeWidth={14}
           margin={{ top: 20, right: 160, bottom: 20, left: 80 }}
           link={(props: any) => {
-            const { sourceX, sourceY, sourceControlX, targetX, targetY, targetControlX, linkWidth, index } = props;
-            const color = LINK_COLORS[index % LINK_COLORS.length];
+            const { sourceX, sourceY, sourceControlX, targetX, targetY, targetControlX, linkWidth, index, payload } = props;
+            const color = sankeyData.links[index]?.color || '#4A9BE8';
             return (
               <path
                 d={`
@@ -131,7 +131,8 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
                 fill="none"
                 stroke={color}
                 strokeWidth={linkWidth}
-                strokeOpacity={0.5}
+                strokeOpacity={0.55}
+              />
               />
             );
           }}
