@@ -213,9 +213,6 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
                       {name}
                     </text>
                   );
-                })()}
-                  {name}
-                </text>
               </g>
             );
           }}
