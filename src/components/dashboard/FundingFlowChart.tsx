@@ -122,7 +122,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
         <span style={{ color: '#073763', fontSize: 12, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const, textAlign: 'center', flex: 1 }}>
           round
         </span>
-        <span style={{ color: '#073763', fontSize: 12, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const, width: 180, textAlign: 'right' }}>
+        <span style={{ color: '#073763', fontSize: 12, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const, width: 180, textAlign: 'left', paddingLeft: 20 }}>
           sector
         </span>
       </div>
