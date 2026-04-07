@@ -115,12 +115,16 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
     <div style={{ background: '#ffffff', borderRadius: 12, padding: '24px 16px 16px', position: 'relative', border: '1px solid #e0e8f0' }}>
       <h3 style={{ color: '#073763', fontSize: 14, fontFamily: 'Lato', fontWeight: 700, margin: '0 0 12px 16px' }}>Funding Flow</h3>
       {/* Column headers */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0 80px 0 80px', marginBottom: 4 }}>
-        {['investment source', 'round', 'sector'].map(label => (
-          <span key={label} style={{ color: '#073763', fontSize: 12, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const }}>
-            {label}
-          </span>
-        ))}
+      <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0 16px 0 16px', marginBottom: 4 }}>
+        <span style={{ color: '#073763', fontSize: 12, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const, marginLeft: 64 }}>
+          investment source
+        </span>
+        <span style={{ color: '#073763', fontSize: 12, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const }}>
+          round
+        </span>
+        <span style={{ color: '#073763', fontSize: 12, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const, marginRight: 16 }}>
+          sector
+        </span>
       </div>
       {/* Hover tooltip */}
       {tooltipInfo && (

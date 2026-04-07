@@ -49,8 +49,8 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
         {/* Top 15 — horizontal bar with hyperlinked names, Y axis at left edge */}
         <div className="dash-card">
           <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Top 15 Funded Companies</h3>
-          <ResponsiveContainer width="100%" height={450}>
-            <BarChart data={topCompanies} layout="vertical" barCategoryGap="18%" margin={{ left: 0, right: 10, top: 5, bottom: 5 }}>
+          <ResponsiveContainer width="100%" height={520}>
+            <BarChart data={topCompanies} layout="vertical" barCategoryGap="14%" margin={{ left: 10, right: 10, top: 5, bottom: 5 }}>
               <XAxis type="number" tickFormatter={(v) => formatUSD(v)} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <YAxis
                 dataKey="company"
@@ -69,7 +69,7 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
                         y={y}
                         textAnchor="end"
                         fill="#1B4A8C"
-                        fontSize={10}
+                        fontSize={11}
                         fontFamily="Lato"
                         style={{ cursor: 'pointer', textDecoration: 'underline' }}
                         onClick={() => navigate(`/company/${encodeURIComponent(payload.value)}`)}
@@ -86,7 +86,7 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
                       dy={4}
                       textAnchor="end"
                       fill="#1B4A8C"
-                      fontSize={10}
+                      fontSize={11}
                       fontFamily="Lato"
                       style={{ cursor: 'pointer', textDecoration: 'underline' }}
                       onClick={() => navigate(`/company/${encodeURIComponent(payload.value)}`)}
@@ -97,7 +97,7 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
                 }}
                 tickLine={false}
                 axisLine={false}
-                width={150}
+                width={160}
                 mirror={false}
               />
               <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
