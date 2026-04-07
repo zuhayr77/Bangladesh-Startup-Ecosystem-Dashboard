@@ -16,6 +16,7 @@ import { AFAnalysisCharts } from "@/components/dashboard/AFAnalysisCharts";
 import { Sheet17Charts } from "@/components/dashboard/Sheet17Charts";
 import { CompanyInvestorSection } from "@/components/dashboard/CompanyInvestorSection";
 import { RoundSectorDeepDive } from "@/components/dashboard/RoundSectorDeepDive";
+import { FundingFlowChart } from "@/components/dashboard/FundingFlowChart";
 
 const Index = () => {
   const { data: allDeals, isLoading, error } = useSheetData();
@@ -141,6 +142,7 @@ const Index = () => {
 
           <MarketStructureSection deals={filteredDeals} showBkash={showBkash} />
           <CompanyInvestorSection deals={filteredDeals} showBkash={showBkash} />
+          <FundingFlowChart deals={filteredDeals} showBkash={showBkash} />
           <RoundSectorDeepDive deals={filteredDeals} showBkash={showBkash} />
           <PortfolioAnalysis deals={filteredDeals} showBkash={showBkash} />
 

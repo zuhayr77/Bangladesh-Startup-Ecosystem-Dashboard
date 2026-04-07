@@ -6,6 +6,11 @@ interface SectorRoundProps {
   showBkash: boolean;
 }
 
+const BLUE_GRADIENT = [
+  '#002D62', '#0c2a4b', '#1B4A8C', '#2E6EB5', '#4A9BE8',
+  '#7EC8F5', '#aee8fb', '#b0d9f7', '#c8e6ff', '#d1e9ff',
+];
+
 export function SectorRoundSection({ deals, showBkash }: SectorRoundProps) {
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
 
@@ -43,7 +48,7 @@ export function SectorRoundSection({ deals, showBkash }: SectorRoundProps) {
                   <div className="flex items-center justify-end gap-2">
                     <span style={{ color: '#333' }}>{row.count}</span>
                     <div className="w-16 h-2 rounded-full overflow-hidden" style={{ background: '#e6f8ff' }}>
-                      <div className="h-full rounded-full" style={{ width: `${(row.count / maxRoundCount) * 100}%`, background: 'linear-gradient(90deg, #f4a261, #ffb980)' }} />
+                      <div className="h-full rounded-full" style={{ width: `${(row.count / maxRoundCount) * 100}%`, background: `linear-gradient(90deg, ${BLUE_GRADIENT[i % BLUE_GRADIENT.length]}, ${BLUE_GRADIENT[(i + 2) % BLUE_GRADIENT.length]})` }} />
                     </div>
                   </div>
                 </td>

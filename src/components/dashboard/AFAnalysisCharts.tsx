@@ -41,7 +41,7 @@ export function AFAnalysisCharts({ data }: AFAnalysisChartsProps) {
     <div>
       <h2 className="dash-section-title mb-4">Funding Analysis</h2>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        {/* Share of Investments — donut with outer labels */}
+        {/* Share of Investments — donut, NO labels on chart */}
         <div className="dash-card">
           <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Share of Investments by Type</h3>
           <div className="flex items-start gap-4">
@@ -55,6 +55,8 @@ export function AFAnalysisCharts({ data }: AFAnalysisChartsProps) {
                   outerRadius={110}
                   paddingAngle={1}
                   dataKey="value"
+                  label={false}
+                  labelLine={false}
                 >
                   {investorPie.map((_, i) => (
                     <Cell key={i} fill={BLUE_SHADES[i % BLUE_SHADES.length]} />

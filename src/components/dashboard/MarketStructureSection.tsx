@@ -24,6 +24,11 @@ const STAGE_COLORS: Record<string, string> = {
 
 const Q_COLORS = { Q1: '#002D62', Q2: '#2E6EB5', Q3: '#7EC8F5', Q4: '#aee8fb' };
 
+const BLUE_SCATTER = [
+  '#002D62', '#0c2a4b', '#1B4A8C', '#2E6EB5', '#4A9BE8',
+  '#7EC8F5', '#aee8fb', '#b0d9f7', '#c8e6ff', '#d1e9ff',
+];
+
 function compressYears(years: string[]) {
   const grouped: { label: string; years: string[] }[] = [];
   let earlyYears: string[] = [];
@@ -79,7 +84,7 @@ export function MarketStructureSection({ deals, showBkash }: MarketStructureProp
         <div className="dash-card">
           <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Quarterly Funding</h3>
           <ResponsiveContainer width="100%" height={280}>
-            <AreaChart data={quarterlyData} margin={{ top: 10, right: 10, bottom: 0, left: 0 }}>
+            <AreaChart data={quarterlyData} margin={{ top: 15, right: 10, bottom: 0, left: 0 }}>
               <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
               <YAxis tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
@@ -92,11 +97,11 @@ export function MarketStructureSection({ deals, showBkash }: MarketStructureProp
           </ResponsiveContainer>
         </div>
 
-        {/* Annual Deals & Funding — scatter plot */}
+        {/* Annual Deals & Funding — scatter plot with blue shades */}
         <div className="dash-card">
           <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Annual Deals & Funding</h3>
           <ResponsiveContainer width="100%" height={280}>
-            <ScatterChart margin={{ top: 10, right: 10, bottom: 10, left: 10 }}>
+            <ScatterChart margin={{ top: 15, right: 10, bottom: 10, left: 10 }}>
               <XAxis type="number" dataKey="deals" name="Deals" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} label={{ value: "Deal Count", position: "bottom", offset: -2, style: { fontSize: 11, fontFamily: 'Lato', fill: '#0c2a4b' } }} />
               <YAxis type="number" dataKey="funding" name="Funding" tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <ZAxis range={[200, 200]} />
@@ -114,8 +119,8 @@ export function MarketStructureSection({ deals, showBkash }: MarketStructureProp
                 }}
               />
               <Scatter data={dealsVsFunding} fill="#002D62">
-                {dealsVsFunding.map((entry, i) => (
-                  <Cell key={i} fill={i === dealsVsFunding.length - 1 ? '#f4a261' : '#002D62'} />
+                {dealsVsFunding.map((_, i) => (
+                  <Cell key={i} fill={BLUE_SCATTER[i % BLUE_SCATTER.length]} />
                 ))}
               </Scatter>
             </ScatterChart>

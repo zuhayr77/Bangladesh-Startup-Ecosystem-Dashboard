@@ -41,23 +41,23 @@ export function KPICards({ deals, showBkash }: KPICardsProps) {
   };
 
   const kpis = [
-    { label: "Total Funding\n(USD)", value: fmtMn(stats.totalFunding) },
-    { label: "Total Deal\nCount", value: stats.totalDeals.toLocaleString() },
-    { label: "Unique\nStartups\nFunded", value: stats.uniqueStartups.toLocaleString() },
-    { label: "Publicly\nDisclosed\nDeals", value: stats.publiclyDisclosed.toLocaleString() },
-    { label: "Global Funding\n(USD)", value: fmtMn(stats.globalFunding) },
-    { label: "Local Funding\n(USD)", value: fmtMn(stats.localFunding) },
-    { label: "Early-Stage*\nFunding (USD)", value: fmtMn(stats.earlyStageFunding) },
-    { label: "Early-Stage*\nDeals", value: stats.earlyStageDeals.toLocaleString() },
+    { label: "Total Funding (USD)", value: fmtMn(stats.totalFunding) },
+    { label: "Total Deal Count", value: stats.totalDeals.toLocaleString() },
+    { label: "Unique Startups Funded", value: stats.uniqueStartups.toLocaleString() },
+    { label: "Publicly Disclosed Deals", value: stats.publiclyDisclosed.toLocaleString() },
+    { label: "Global Funding (USD)", value: fmtMn(stats.globalFunding) },
+    { label: "Local Funding (USD)", value: fmtMn(stats.localFunding) },
+    { label: "Early-Stage* Funding (USD)", value: fmtMn(stats.earlyStageFunding) },
+    { label: "Early-Stage* Deals", value: stats.earlyStageDeals.toLocaleString() },
   ];
 
   return (
     <div>
       <div className="grid grid-cols-2 gap-2">
         {kpis.map((kpi, i) => (
-          <div key={i} className="dash-kpi">
-            <span className="dash-kpi-label whitespace-pre-line">{kpi.label}</span>
-            <span className="dash-kpi-value" style={{ fontWeight: 400 }}>{kpi.value}</span>
+          <div key={i} className="dash-kpi flex items-center justify-between gap-2">
+            <span className="dash-kpi-label">{kpi.label}</span>
+            <span className="dash-kpi-value whitespace-nowrap" style={{ fontWeight: 400 }}>{kpi.value}</span>
           </div>
         ))}
       </div>

@@ -46,7 +46,7 @@ export function FundingBarChart({ deals, showBkash }: FundingBarChartProps) {
     <div className="dash-card">
       <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: 'hsl(var(--dash-navy))' }}>Annual Startup Funding Raised</h3>
       <ResponsiveContainer width="100%" height={300}>
-        <BarChart data={data} barCategoryGap="20%">
+        <BarChart data={data} barCategoryGap="20%" margin={{ top: 20, right: 5, bottom: 0, left: 0 }}>
           <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={{ stroke: '#e0e8f0' }} />
           <YAxis tickFormatter={formatAxis} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
           <Tooltip
