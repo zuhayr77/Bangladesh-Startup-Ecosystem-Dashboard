@@ -147,9 +147,9 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
       <ResponsiveContainer width="100%" height={550}>
         <Sankey
           data={sankeyData}
-          nodePadding={36}
+          nodePadding={44}
           nodeWidth={12}
-          margin={{ top: 10, right: 180, bottom: 10, left: 80 }}
+          margin={{ top: 10, right: 180, bottom: 30, left: 80 }}
           link={(props: any) => {
             const { sourceX, sourceY, sourceControlX, targetX, targetY, targetControlX, linkWidth, index } = props;
             const linkData = sankeyData.links[index];
@@ -204,39 +204,71 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
             else if (category === 'round') fillColor = NODE_COLORS_ROUND[(index - sourceCount) % NODE_COLORS_ROUND.length];
             else fillColor = NODE_COLORS_SECTOR[(index - sourceCount - roundCount) % NODE_COLORS_SECTOR.length];
 
-            const darkLabelRounds = ['Grant', 'Pre-Series A', 'Pre-Seed', 'Unknown'];
-            const isLightLabel = category === 'round' && !darkLabelRounds.includes(name);
-            // When hovering a link connected to this round node, darken the label
-            const isConnectedToHover = hoveredLink !== null && sankeyData.links[hoveredLink] &&
-              (sankeyData.links[hoveredLink].source === index || sankeyData.links[hoveredLink].target === index);
-            const textColor = isLightLabel
-              ? (isConnectedToHover ? '#073763' : '#B5E5F5')
-              : '#073763';
+            const isRound = category === 'round';
 
             return (
               <g>
                 <rect x={x} y={y} width={width} height={height} fill={fillColor} rx={3} stroke="none" />
-                <text
-                  x={isLeft ? x - 8 : x + width + 8}
-                  y={y + height / 2 - (nodeTotal > 0 ? 7 : 0)}
-                  textAnchor={isLeft ? 'end' : 'start'}
-                  dominantBaseline="central"
-                  style={{ fontSize: 12, fontFamily: 'Lato', fontWeight: 700, transition: 'fill 0.2s' }}
-                  fill={textColor}
-                >
-                  {name}
-                </text>
-                {nodeTotal > 0 && (
-                  <text
-                    x={isLeft ? x - 8 : x + width + 8}
-                    y={y + height / 2 + 9}
-                    textAnchor={isLeft ? 'end' : 'start'}
-                    dominantBaseline="central"
-                    style={{ fontSize: 10, fontFamily: 'Lato', fontWeight: 400 }}
-                    fill={isLightLabel ? (isConnectedToHover ? '#1B4A8C' : '#a0c4e8') : '#1B4A8C'}
-                  >
-                    ${nodeTotal} Mn
-                  </text>
+                {isRound && nodeTotal > 0 ? (
+                  <>
+                    {/* White background box for round labels */}
+                    <rect
+                      x={x + width + 6}
+                      y={y + height / 2 - 16}
+                      width={Math.max(name.length * 7.5 + 16, (`$${nodeTotal} Mn`).length * 6.5 + 16)}
+                      height={32}
+                      rx={4}
+                      fill="white"
+                      stroke="#c8e6ff"
+                      strokeWidth={0.5}
+                      fillOpacity={0.95}
+                    />
+                    <text
+                      x={x + width + 12}
+                      y={y + height / 2 - 5}
+                      textAnchor="start"
+                      dominantBaseline="central"
+                      style={{ fontSize: 11, fontFamily: 'Lato', fontWeight: 700 }}
+                      fill="#073763"
+                    >
+                      {name}
+                    </text>
+                    <text
+                      x={x + width + 12}
+                      y={y + height / 2 + 9}
+                      textAnchor="start"
+                      dominantBaseline="central"
+                      style={{ fontSize: 10, fontFamily: 'Lato', fontWeight: 400 }}
+                      fill="#1B4A8C"
+                    >
+                      ${nodeTotal} Mn
+                    </text>
+                  </>
+                ) : (
+                  <>
+                    <text
+                      x={isLeft ? x - 8 : x + width + 8}
+                      y={y + height / 2 - (nodeTotal > 0 ? 7 : 0)}
+                      textAnchor={isLeft ? 'end' : 'start'}
+                      dominantBaseline="central"
+                      style={{ fontSize: 12, fontFamily: 'Lato', fontWeight: 700 }}
+                      fill="#073763"
+                    >
+                      {name}
+                    </text>
+                    {nodeTotal > 0 && (
+                      <text
+                        x={isLeft ? x - 8 : x + width + 8}
+                        y={y + height / 2 + 9}
+                        textAnchor={isLeft ? 'end' : 'start'}
+                        dominantBaseline="central"
+                        style={{ fontSize: 10, fontFamily: 'Lato', fontWeight: 400 }}
+                        fill="#1B4A8C"
+                      >
+                        ${nodeTotal} Mn
+                      </text>
+                    )}
+                  </>
                 )}
               </g>
             );
