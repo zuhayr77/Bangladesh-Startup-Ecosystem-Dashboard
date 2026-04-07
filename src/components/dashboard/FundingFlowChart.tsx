@@ -139,7 +139,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
                   Z
                 `}
                 fill={color}
-                fillOpacity={0.6}
+                fillOpacity={0.75}
                 stroke="none"
               />
             );
