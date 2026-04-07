@@ -14,10 +14,13 @@ const NODE_COLORS = [
   '#9DD5F7', '#aee8fb', '#c8e6ff', '#d1e9ff',
 ];
 
-const LINK_COLORS = [
-  '#001F3F', '#0A3D7C', '#1B4A8C', '#2563A8', '#2E6EB5',
-  '#3B82C4', '#4A9BE8', '#5BADF0', '#6AAFE6', '#7EC8F5',
-  '#89C4F4', '#9DD5F7', '#aee8fb', '#b0d9f7',
+// Dark blues for Global source flows
+const GLOBAL_LINK_COLORS = [
+  '#001F3F', '#002D62', '#0A3D7C', '#103B6E', '#1B4A8C', '#1E5599', '#2563A8',
+];
+// Light blues for Local source flows
+const LOCAL_LINK_COLORS = [
+  '#5BADF0', '#6AAFE6', '#7EC8F5', '#89C4F4', '#9DD5F7', '#aee8fb', '#b0d9f7',
 ];
 
 export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
