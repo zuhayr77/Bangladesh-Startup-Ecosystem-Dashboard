@@ -21,7 +21,7 @@ export function AverageDealSizeChart({ deals, showBkash }: AverageDealSizeChartP
       const avgSize = dealCount > 0 ? totalFunding / dealCount : 0;
       return {
         year,
-        'Avg Deal Size': Math.round(avgSize / 1_000),
+        'Avg Deal Size': +(avgSize / 1_000_000).toFixed(2),
         'Deal Count': dealCount,
       };
     });
@@ -35,7 +35,7 @@ export function AverageDealSizeChart({ deals, showBkash }: AverageDealSizeChartP
           <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
           <YAxis
             yAxisId="left"
-            tickFormatter={(v: number) => `$${v}K`}
+            tickFormatter={(v: number) => `$${v} Mn`}
             tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }}
             tickLine={false}
             axisLine={false}
@@ -48,7 +48,7 @@ export function AverageDealSizeChart({ deals, showBkash }: AverageDealSizeChartP
             axisLine={false}
           />
           <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-          <Area yAxisId="left" type="monotone" dataKey="Avg Deal Size" stroke="#002D62" fill="#002D62" fillOpacity={0.2} strokeWidth={2.5} name="Avg Deal Size ($K)" />
+          <Area yAxisId="left" type="monotone" dataKey="Avg Deal Size" stroke="#002D62" fill="#002D62" fillOpacity={0.2} strokeWidth={2.5} name="Avg Deal Size ($Mn)" />
           <Area yAxisId="right" type="monotone" dataKey="Deal Count" stroke="#f4a261" fill="#f4a261" fillOpacity={0.15} strokeWidth={2} name="Deal Count" />
         </AreaChart>
       </ResponsiveContainer>
