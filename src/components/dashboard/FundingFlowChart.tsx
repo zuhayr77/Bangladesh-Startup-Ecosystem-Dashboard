@@ -197,6 +197,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
             const category = node?.category;
             const isLeft = category === 'source';
             const isRight = category === 'sector';
+            const nodeTotal = node?.totalValue || 0;
 
             let fillColor: string;
             if (category === 'source') fillColor = NODE_COLORS_SOURCE[index % NODE_COLORS_SOURCE.length];
@@ -204,21 +205,39 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
             else fillColor = NODE_COLORS_SECTOR[(index - sourceCount - roundCount) % NODE_COLORS_SECTOR.length];
 
             const darkLabelRounds = ['Grant', 'Pre-Series A', 'Pre-Seed', 'Unknown'];
-            const textColor = category === 'round' && !darkLabelRounds.includes(name) ? '#B5E5F5' : '#073763';
+            const isLightLabel = category === 'round' && !darkLabelRounds.includes(name);
+            // When hovering a link connected to this round node, darken the label
+            const isConnectedToHover = hoveredLink !== null && sankeyData.links[hoveredLink] &&
+              (sankeyData.links[hoveredLink].source === index || sankeyData.links[hoveredLink].target === index);
+            const textColor = isLightLabel
+              ? (isConnectedToHover ? '#073763' : '#B5E5F5')
+              : '#073763';
 
             return (
               <g>
                 <rect x={x} y={y} width={width} height={height} fill={fillColor} rx={3} stroke="none" />
                 <text
                   x={isLeft ? x - 8 : x + width + 8}
-                  y={y + height / 2}
+                  y={y + height / 2 - (nodeTotal > 0 ? 7 : 0)}
                   textAnchor={isLeft ? 'end' : 'start'}
                   dominantBaseline="central"
-                  style={{ fontSize: 12, fontFamily: 'Lato', fontWeight: 700 }}
+                  style={{ fontSize: 12, fontFamily: 'Lato', fontWeight: 700, transition: 'fill 0.2s' }}
                   fill={textColor}
                 >
                   {name}
                 </text>
+                {nodeTotal > 0 && (
+                  <text
+                    x={isLeft ? x - 8 : x + width + 8}
+                    y={y + height / 2 + 9}
+                    textAnchor={isLeft ? 'end' : 'start'}
+                    dominantBaseline="central"
+                    style={{ fontSize: 10, fontFamily: 'Lato', fontWeight: 400 }}
+                    fill={isLightLabel ? (isConnectedToHover ? '#1B4A8C' : '#a0c4e8') : '#1B4A8C'}
+                  >
+                    ${nodeTotal} Mn
+                  </text>
+                )}
               </g>
             );
           }}
