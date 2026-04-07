@@ -93,10 +93,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
           nodePadding={40}
           nodeWidth={14}
           margin={{ top: 20, right: 160, bottom: 20, left: 80 }}
-          link={({ sourceRelativeY, targetRelativeY, ...props }: any) => {
-            const idx = (props.source?.index ?? 0) + (props.target?.index ?? 0);
-            return { stroke: LINK_COLORS[idx % LINK_COLORS.length], strokeOpacity: 0.45 };
-          }}
+          link={{ stroke: '#4A9BE8', strokeOpacity: 0.4 }}
           node={({ x, y, width, height, index, payload }: any) => {
             const name = payload?.name || sankeyData.nodes[index]?.name || '';
             const isLeft = x < 100;
@@ -111,7 +108,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
                   stroke="none"
                 />
                 <text
-                  x={isLeft ? x - 4 : isRight ? x + width + 6 : x + width + 6}
+                  x={isLeft ? x - 4 : x + width + 6}
                   y={y + height / 2}
                   textAnchor={isLeft ? 'end' : 'start'}
                   dominantBaseline="central"
