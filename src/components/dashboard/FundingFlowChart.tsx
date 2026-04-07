@@ -158,7 +158,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
                   Z
                 `}
                 fill={color}
-                fillOpacity={isHovered ? 0.95 : isDimmed ? 0.2 : 0.75}
+                fillOpacity={isHovered ? 0.95 : isDimmed ? 0.15 : 0.9}
                 stroke="none"
                 style={{ cursor: 'pointer', transition: 'fill-opacity 0.2s, fill 0.2s' }}
                 onMouseEnter={(e) => {
