@@ -56,7 +56,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
       }));
   }, [filtered]);
 
-  // Investor type deal count — radar chart instead of horizontal bar
+  // Investor type deal count — radar chart (normalized to % for visibility)
   const investorTypeRadar = useMemo(() => {
     const types: Record<string, { count: number; funding: number }> = {};
     filtered.forEach((d) => {
@@ -65,9 +65,16 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
       types[d.investorType].count++;
       types[d.investorType].funding += d.amountUSD;
     });
-    return Object.entries(types)
-      .sort((a, b) => b[1].count - a[1].count)
-      .map(([name, data]) => ({ name, count: data.count, funding: Math.round(data.funding / 1_000_000) }));
+    const entries = Object.entries(types).sort((a, b) => b[1].count - a[1].count);
+    const maxCount = Math.max(...entries.map(([, d]) => d.count), 1);
+    const maxFunding = Math.max(...entries.map(([, d]) => d.funding), 1);
+    return entries.map(([name, data]) => ({
+      name,
+      count: Math.round((data.count / maxCount) * 100),
+      funding: Math.round((data.funding / maxFunding) * 100),
+      rawCount: data.count,
+      rawFunding: Math.round(data.funding / 1_000_000),
+    }));
   }, [filtered]);
 
   // Bubble chart data
