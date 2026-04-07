@@ -175,7 +175,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
                   style={{
                     fontSize: isRight ? 13 : 14,
                     fontFamily: 'Lato',
-                    fill: '#002D62',
+                    fill: '#90CAF9',
                     fontWeight: 700,
                   }}
                 >
