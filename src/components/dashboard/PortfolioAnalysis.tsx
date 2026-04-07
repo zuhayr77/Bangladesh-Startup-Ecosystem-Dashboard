@@ -146,9 +146,9 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
             <RadarChart data={investorTypeRadar} cx="50%" cy="50%" outerRadius="70%">
               <PolarGrid stroke="#e0e8f0" />
               <PolarAngleAxis dataKey="name" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#333' }} />
-              <PolarRadiusAxis tick={{ fontSize: 9, fontFamily: 'Lato', fill: '#6c6c6c' }} />
-              <Radar name="Deal Count" dataKey="count" stroke="#002D62" fill="#002D62" fillOpacity={0.3} strokeWidth={2} />
-              <Radar name="Funding (Mn)" dataKey="funding" stroke="#4A9BE8" fill="#4A9BE8" fillOpacity={0.15} strokeWidth={2} />
+              <PolarRadiusAxis tick={{ fontSize: 9, fontFamily: 'Lato', fill: '#6c6c6c' }} domain={[0, 'dataMax']} />
+              <Radar name="Deal Count" dataKey="count" stroke="#002D62" fill="#002D62" fillOpacity={0.3} strokeWidth={2} dot={{ r: 3, fill: '#002D62' }} />
+              <Radar name="Funding (Mn)" dataKey="funding" stroke="#4A9BE8" fill="#4A9BE8" fillOpacity={0.15} strokeWidth={2} dot={{ r: 3, fill: '#4A9BE8' }} />
               <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
             </RadarChart>
           </ResponsiveContainer>

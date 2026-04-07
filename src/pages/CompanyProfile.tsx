@@ -397,7 +397,7 @@ const CompanyProfile = () => {
                 <div className="dash-card">
                   <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Cumulative Funding</h3>
                   <ResponsiveContainer width="100%" height={250}>
-                  <AreaChart data={cumulativeFunding} margin={{ top: 20, right: 10, bottom: 0, left: 0 }}>
+                  <AreaChart data={cumulativeFunding} margin={{ top: 30, right: 10, bottom: 0, left: 10 }}>
                       <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
                       <YAxis tickFormatter={(v) => formatUSD(v)} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} domain={[0, 'auto']} />
                       <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />

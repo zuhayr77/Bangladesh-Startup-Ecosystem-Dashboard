@@ -50,7 +50,7 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
         <div className="dash-card">
           <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Top 15 Funded Companies</h3>
           <ResponsiveContainer width="100%" height={450}>
-            <BarChart data={topCompanies} layout="vertical" barCategoryGap="18%" margin={{ left: -10, right: 10, top: 5, bottom: 5 }}>
+            <BarChart data={topCompanies} layout="vertical" barCategoryGap="18%" margin={{ left: 0, right: 10, top: 5, bottom: 5 }}>
               <XAxis type="number" tickFormatter={(v) => formatUSD(v)} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <YAxis
                 dataKey="company"
