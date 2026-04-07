@@ -195,24 +195,22 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
             else if (category === 'round') fillColor = NODE_COLORS_ROUND[(index - sourceCount) % NODE_COLORS_ROUND.length];
             else fillColor = NODE_COLORS_SECTOR[(index - sourceCount - roundCount) % NODE_COLORS_SECTOR.length];
 
+            const darkLabelRounds = ['Grant', 'Pre-Series A', 'Pre-Seed', 'Unknown'];
+            const textColor = category === 'round' && !darkLabelRounds.includes(name) ? '#B5E5F5' : '#073763';
+
             return (
               <g>
                 <rect x={x} y={y} width={width} height={height} fill={fillColor} rx={3} stroke="none" />
-                {(() => {
-                  const darkLabelRounds = ['Grant', 'Pre-Series A', 'Pre-Seed', 'Unknown'];
-                  const textColor = category === 'round' && !darkLabelRounds.includes(name) ? '#B5E5F5' : '#073763';
-                  return (
-                    <text
-                      x={isLeft ? x - 8 : x + width + 8}
-                      y={y + height / 2}
-                      textAnchor={isLeft ? 'end' : 'start'}
-                      dominantBaseline="central"
-                      style={{ fontSize: 12, fontFamily: 'Lato', fontWeight: 700 }}
-                      fill={textColor}
-                    >
-                      {name}
-                    </text>
-                  );
+                <text
+                  x={isLeft ? x - 8 : x + width + 8}
+                  y={y + height / 2}
+                  textAnchor={isLeft ? 'end' : 'start'}
+                  dominantBaseline="central"
+                  style={{ fontSize: 12, fontFamily: 'Lato', fontWeight: 700 }}
+                  fill={textColor}
+                >
+                  {name}
+                </text>
               </g>
             );
           }}
