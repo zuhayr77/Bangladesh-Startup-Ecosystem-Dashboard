@@ -29,7 +29,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
       return Object.entries(sectorFunding).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([s]) => s);
     })();
 
-    const nodes: { name: string; category: 'source' | 'round' | 'sector' }[] = [];
+    const nodes: { name: string; category: 'source' | 'round' | 'sector'; totalValue?: number }[] = [];
     const nodeIndex: Record<string, number> = {};
 
     sources.forEach(s => { nodeIndex[`src_${s}`] = nodes.length; nodes.push({ name: s, category: 'source' }); });
