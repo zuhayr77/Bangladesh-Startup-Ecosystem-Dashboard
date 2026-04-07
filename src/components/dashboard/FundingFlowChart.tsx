@@ -158,7 +158,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
                   Z
                 `}
                 fill={color}
-                fillOpacity={isHovered ? 0.95 : isDimmed ? 0.15 : 0.9}
+                fillOpacity={isHovered ? 1 : isDimmed ? 0.15 : 1}
                 stroke="none"
                 style={{ cursor: 'pointer', transition: 'fill-opacity 0.2s, fill 0.2s' }}
                 onMouseEnter={(e) => {
@@ -203,7 +203,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
                   textAnchor={isLeft ? 'end' : 'start'}
                   dominantBaseline="central"
                   style={{ fontSize: 12, fontFamily: 'Lato', fontWeight: 700 }}
-                  fill="#073763"
+                  fill={category === 'round' ? LIGHT_BLUE : '#073763'}
                 >
                   {name}
                 </text>
