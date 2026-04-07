@@ -7,18 +7,18 @@ interface FundingFlowChartProps {
   showBkash: boolean;
 }
 
-// Node colors - light blue shades for dark bg
-const NODE_COLORS_SOURCE = ['#3B82C4', '#5BADF0'];
-const NODE_COLORS_ROUND = ['#4A9BE8', '#3B82C4', '#5BADF0', '#7EC8F5', '#2E6EB5', '#89C4F4', '#9DD5F7', '#aee8fb', '#6AAFE6'];
-const NODE_COLORS_SECTOR = ['#4A9BE8', '#3B82C4', '#5BADF0', '#7EC8F5', '#2E6EB5', '#89C4F4'];
+// Node colors
+const NODE_COLORS_SOURCE = ['#1565C0', '#2196F3'];
+const NODE_COLORS_ROUND = ['#1976D2', '#2196F3', '#42A5F5', '#1E88E5', '#1565C0', '#0D47A1', '#2962FF', '#448AFF', '#64B5F6'];
+const NODE_COLORS_SECTOR = ['#1976D2', '#2196F3', '#42A5F5', '#1E88E5', '#1565C0', '#0D47A1'];
 
-// Dark blues for Global source flows
+// Dark navy blues for Global source flows
 const GLOBAL_LINK_COLORS = [
-  '#001F3F', '#002D62', '#0A3D7C', '#103B6E', '#1B4A8C', '#1E5599', '#2563A8',
+  '#0D1B2A', '#1B2838', '#0A1929', '#162A3E', '#1A3A5C', '#0F2744', '#13304D',
 ];
-// Light blues for Local source flows
+// Medium-bright blues for Local source flows
 const LOCAL_LINK_COLORS = [
-  '#5BADF0', '#6AAFE6', '#7EC8F5', '#89C4F4', '#9DD5F7', '#aee8fb', '#b0d9f7',
+  '#2979FF', '#448AFF', '#5C9CE6', '#6DB3F2', '#82B1FF', '#90CAF9', '#64B5F6',
 ];
 
 export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
