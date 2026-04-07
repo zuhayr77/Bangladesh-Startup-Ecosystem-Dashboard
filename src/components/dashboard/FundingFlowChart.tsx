@@ -46,19 +46,21 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
     });
 
     // Links: source → round
-    const links: { source: number; target: number; value: number }[] = [];
+    const links: { source: number; target: number; value: number; color: string }[] = [];
     const srcRndMap: Record<string, number> = {};
     filtered.forEach(d => {
       if (!d.investmentSource || !d.round) return;
       const key = `${d.investmentSource}__${d.round}`;
       srcRndMap[key] = (srcRndMap[key] || 0) + d.amountUSD;
     });
+    let linkIdx = 0;
     Object.entries(srcRndMap).forEach(([key, value]) => {
       const [src, rnd] = key.split('__');
       const si = nodeIndex[`src_${src}`];
       const ri = nodeIndex[`rnd_${rnd}`];
       if (si !== undefined && ri !== undefined && value > 0) {
-        links.push({ source: si, target: ri, value: Math.round(value / 1_000_000) || 1 });
+        links.push({ source: si, target: ri, value: Math.round(value / 1_000_000) || 1, color: LINK_COLORS[linkIdx % LINK_COLORS.length] });
+        linkIdx++;
       }
     });
 
@@ -74,7 +76,8 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
       const ri = nodeIndex[`rnd_${rnd}`];
       const si = nodeIndex[`sec_${sec}`];
       if (ri !== undefined && si !== undefined && value > 0) {
-        links.push({ source: ri, target: si, value: Math.round(value / 1_000_000) || 1 });
+        links.push({ source: ri, target: si, value: Math.round(value / 1_000_000) || 1, color: LINK_COLORS[linkIdx % LINK_COLORS.length] });
+        linkIdx++;
       }
     });
 
