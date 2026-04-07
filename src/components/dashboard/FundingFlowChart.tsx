@@ -48,7 +48,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
       nodes.push({ name: label });
     });
 
-    // Links: source → round
+    // Links: source → round (track origin for coloring)
     const links: { source: number; target: number; value: number; color: string }[] = [];
     const srcRndMap: Record<string, number> = {};
     filtered.forEach(d => {
@@ -56,15 +56,28 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
       const key = `${d.investmentSource}__${d.round}`;
       srcRndMap[key] = (srcRndMap[key] || 0) + d.amountUSD;
     });
-    let linkIdx = 0;
+    let globalIdx = 0;
+    let localIdx = 0;
     Object.entries(srcRndMap).forEach(([key, value]) => {
       const [src, rnd] = key.split('__');
       const si = nodeIndex[`src_${src}`];
       const ri = nodeIndex[`rnd_${rnd}`];
       if (si !== undefined && ri !== undefined && value > 0) {
-        links.push({ source: si, target: ri, value: Math.round(value / 1_000_000) || 1, color: LINK_COLORS[linkIdx % LINK_COLORS.length] });
-        linkIdx++;
+        const isGlobal = src === 'Global';
+        const color = isGlobal
+          ? GLOBAL_LINK_COLORS[globalIdx++ % GLOBAL_LINK_COLORS.length]
+          : LOCAL_LINK_COLORS[localIdx++ % LOCAL_LINK_COLORS.length];
+        links.push({ source: si, target: ri, value: Math.round(value / 1_000_000) || 1, color });
       }
+    });
+
+    // Track which rounds are fed by which source (for round→sector coloring)
+    const roundSourceWeight: Record<string, { global: number; local: number }> = {};
+    filtered.forEach(d => {
+      if (!d.investmentSource || !d.round) return;
+      if (!roundSourceWeight[d.round]) roundSourceWeight[d.round] = { global: 0, local: 0 };
+      if (d.investmentSource === 'Global') roundSourceWeight[d.round].global += d.amountUSD;
+      else roundSourceWeight[d.round].local += d.amountUSD;
     });
 
     // Links: round → sector
@@ -74,13 +87,19 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
       const key = `${d.round}__${d.sector}`;
       rndSecMap[key] = (rndSecMap[key] || 0) + d.amountUSD;
     });
+    let globalIdx2 = 0;
+    let localIdx2 = 0;
     Object.entries(rndSecMap).forEach(([key, value]) => {
       const [rnd, sec] = key.split('__');
       const ri = nodeIndex[`rnd_${rnd}`];
       const si = nodeIndex[`sec_${sec}`];
       if (ri !== undefined && si !== undefined && value > 0) {
-        links.push({ source: ri, target: si, value: Math.round(value / 1_000_000) || 1, color: LINK_COLORS[linkIdx % LINK_COLORS.length] });
-        linkIdx++;
+        const w = roundSourceWeight[rnd];
+        const isGlobal = w ? w.global >= w.local : true;
+        const color = isGlobal
+          ? GLOBAL_LINK_COLORS[globalIdx2++ % GLOBAL_LINK_COLORS.length]
+          : LOCAL_LINK_COLORS[localIdx2++ % LOCAL_LINK_COLORS.length];
+        links.push({ source: ri, target: si, value: Math.round(value / 1_000_000) || 1, color });
       }
     });
 
