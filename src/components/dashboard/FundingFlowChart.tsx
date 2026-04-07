@@ -133,7 +133,6 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
                 strokeWidth={linkWidth}
                 strokeOpacity={0.55}
               />
-              />
             );
           }}
           node={({ x, y, width, height, index, payload }: any) => {
