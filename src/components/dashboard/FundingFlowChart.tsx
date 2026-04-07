@@ -7,16 +7,17 @@ interface FundingFlowChartProps {
   showBkash: boolean;
 }
 
+// Blue shades from dark to light (matching reference palette)
 const NODE_COLORS = [
-  '#002D62', '#1B4A8C', '#2E6EB5', '#4A9BE8', '#7EC8F5',
-  '#0c2a4b', '#aee8fb', '#374151', '#9CA3AF', '#b0d9f7',
-  '#c8e6ff', '#d1e9ff',
+  '#001F3F', '#002D62', '#0A3D7C', '#1B4A8C', '#2563A8',
+  '#2E6EB5', '#3B82C4', '#4A9BE8', '#5BADF0', '#7EC8F5',
+  '#9DD5F7', '#aee8fb', '#c8e6ff', '#d1e9ff',
 ];
 
 const LINK_COLORS = [
-  '#002D62', '#1B4A8C', '#2E6EB5', '#4A9BE8', '#7EC8F5',
-  '#0c2a4b', '#aee8fb', '#5B8DB8', '#3A7CC2', '#89C4F4',
-  '#6AAFE6', '#b0d9f7', '#374151', '#9CA3AF',
+  '#001F3F', '#0A3D7C', '#1B4A8C', '#2563A8', '#2E6EB5',
+  '#3B82C4', '#4A9BE8', '#5BADF0', '#6AAFE6', '#7EC8F5',
+  '#89C4F4', '#9DD5F7', '#aee8fb', '#b0d9f7',
 ];
 
 export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
@@ -45,19 +46,21 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
     });
 
     // Links: source → round
-    const links: { source: number; target: number; value: number }[] = [];
+    const links: { source: number; target: number; value: number; color: string }[] = [];
     const srcRndMap: Record<string, number> = {};
     filtered.forEach(d => {
       if (!d.investmentSource || !d.round) return;
       const key = `${d.investmentSource}__${d.round}`;
       srcRndMap[key] = (srcRndMap[key] || 0) + d.amountUSD;
     });
+    let linkIdx = 0;
     Object.entries(srcRndMap).forEach(([key, value]) => {
       const [src, rnd] = key.split('__');
       const si = nodeIndex[`src_${src}`];
       const ri = nodeIndex[`rnd_${rnd}`];
       if (si !== undefined && ri !== undefined && value > 0) {
-        links.push({ source: si, target: ri, value: Math.round(value / 1_000_000) || 1 });
+        links.push({ source: si, target: ri, value: Math.round(value / 1_000_000) || 1, color: LINK_COLORS[linkIdx % LINK_COLORS.length] });
+        linkIdx++;
       }
     });
 
@@ -73,7 +76,8 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
       const ri = nodeIndex[`rnd_${rnd}`];
       const si = nodeIndex[`sec_${sec}`];
       if (ri !== undefined && si !== undefined && value > 0) {
-        links.push({ source: ri, target: si, value: Math.round(value / 1_000_000) || 1 });
+        links.push({ source: ri, target: si, value: Math.round(value / 1_000_000) || 1, color: LINK_COLORS[linkIdx % LINK_COLORS.length] });
+        linkIdx++;
       }
     });
 
@@ -93,7 +97,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
           nodePadding={40}
           nodeWidth={14}
           margin={{ top: 20, right: 160, bottom: 20, left: 80 }}
-          link={{ stroke: '#4A9BE8', strokeOpacity: 0.4 }}
+          link={{ stroke: '#2563A8', strokeOpacity: 0.35 }}
           node={({ x, y, width, height, index, payload }: any) => {
             const name = payload?.name || sankeyData.nodes[index]?.name || '';
             const isLeft = x < 100;
