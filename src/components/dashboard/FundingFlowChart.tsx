@@ -8,7 +8,7 @@ interface FundingFlowChartProps {
 }
 
 const DARK_BLUE = '#0A2351';
-const LIGHT_BLUE = '#7EC8E3';
+const LIGHT_BLUE = '#B5E5F5';
 
 // Node colors
 const NODE_COLORS_SOURCE = [DARK_BLUE, LIGHT_BLUE];
@@ -105,6 +105,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
 
   return (
     <div style={{ background: '#ffffff', borderRadius: 12, padding: '24px 16px 16px', position: 'relative', border: '1px solid #e0e8f0' }}>
+      <h3 style={{ color: '#073763', fontSize: 14, fontFamily: 'Lato', fontWeight: 700, margin: '0 0 12px 16px' }}>Funding Flow</h3>
       {/* Column headers */}
       <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0 80px 0 80px', marginBottom: 4 }}>
         {['investment source', 'round', 'sector'].map(label => (
@@ -203,7 +204,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
                   textAnchor={isLeft ? 'end' : 'start'}
                   dominantBaseline="central"
                   style={{ fontSize: 12, fontFamily: 'Lato', fontWeight: 700 }}
-                  fill={category === 'round' ? LIGHT_BLUE : '#073763'}
+                  fill="#073763"
                 >
                   {name}
                 </text>
