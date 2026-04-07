@@ -95,6 +95,14 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
       }
     });
 
+    // Compute node totals from links
+    const nodeValues: Record<number, number> = {};
+    links.forEach(l => {
+      nodeValues[l.source] = (nodeValues[l.source] || 0) + l.value;
+      nodeValues[l.target] = (nodeValues[l.target] || 0) + l.value;
+    });
+    nodes.forEach((n, i) => { n.totalValue = nodeValues[i] || 0; });
+
     return { nodes, links };
   }, [filtered]);
 
