@@ -202,11 +202,8 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
                   y={y + height / 2}
                   textAnchor={isLeft ? 'end' : 'start'}
                   dominantBaseline="central"
-                  style={{ fontSize: 12, fontFamily: 'Lato', fontWeight: 400 }}
-                  fill="white"
-                  stroke="#073763"
-                  strokeWidth={3}
-                  paintOrder="stroke"
+                  style={{ fontSize: 12, fontFamily: 'Lato', fontWeight: 700 }}
+                  fill="#073763"
                 >
                   {name}
                 </text>
