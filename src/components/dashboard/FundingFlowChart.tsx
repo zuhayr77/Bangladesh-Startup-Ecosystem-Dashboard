@@ -1,5 +1,5 @@
 import { Deal, formatUSD } from "@/hooks/useSheetData";
-import { useMemo } from "react";
+import { useMemo, useState, useCallback } from "react";
 import { Sankey, Tooltip, ResponsiveContainer } from "recharts";
 
 interface FundingFlowChartProps {
@@ -23,6 +23,8 @@ const LOCAL_LINK_COLORS = [
 
 export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
+  const [hoveredLink, setHoveredLink] = useState<number | null>(null);
+  const [tooltipInfo, setTooltipInfo] = useState<{ x: number; y: number; source: string; target: string; value: number } | null>(null);
 
   const sankeyData = useMemo(() => {
     const sources = ['Global', 'Local'];
@@ -44,7 +46,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
       nodes.push({ name: label, category: 'sector' });
     });
 
-    const links: { source: number; target: number; value: number; color: string }[] = [];
+    const links: { source: number; target: number; value: number; color: string; sourceName: string; targetName: string }[] = [];
     const srcRndMap: Record<string, number> = {};
     filtered.forEach(d => {
       if (!d.investmentSource || !d.round) return;
@@ -62,7 +64,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
         const color = isGlobal
           ? GLOBAL_LINK_COLORS[globalIdx++ % GLOBAL_LINK_COLORS.length]
           : LOCAL_LINK_COLORS[localIdx++ % LOCAL_LINK_COLORS.length];
-        links.push({ source: si, target: ri, value: Math.round(value / 1_000_000) || 1, color });
+        links.push({ source: si, target: ri, value: Math.round(value / 1_000_000) || 1, color, sourceName: src, targetName: rnd });
       }
     });
 
@@ -92,7 +94,8 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
         const color = isGlobal
           ? GLOBAL_LINK_COLORS[globalIdx2++ % GLOBAL_LINK_COLORS.length]
           : LOCAL_LINK_COLORS[localIdx2++ % LOCAL_LINK_COLORS.length];
-        links.push({ source: ri, target: si, value: Math.round(value / 1_000_000) || 1, color });
+        const secLabel = sec.length > 22 ? sec.slice(0, 20) + '…' : sec;
+        links.push({ source: ri, target: si, value: Math.round(value / 1_000_000) || 1, color, sourceName: rnd, targetName: secLabel });
       }
     });
 
@@ -101,24 +104,45 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
 
   if (!sankeyData.links.length) return null;
 
-  // Determine column positions for headers
   const sourceCount = 2;
   const roundCount = sankeyData.nodes.filter(n => n.category === 'round').length;
 
   return (
-    <div style={{ background: '#0B1929', borderRadius: 12, padding: '24px 16px 16px', position: 'relative', border: '1px solid #1A3A5C' }}>
+    <div style={{ background: '#ffffff', borderRadius: 12, padding: '24px 16px 16px', position: 'relative', border: '1px solid #e0e8f0' }}>
       {/* Column headers */}
       <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0 80px 0 80px', marginBottom: 4 }}>
-        <span style={{ color: '#90CAF9', fontSize: 13, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const }}>
+        <span style={{ color: '#002D62', fontSize: 13, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const }}>
           investment source
         </span>
-        <span style={{ color: '#90CAF9', fontSize: 13, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const }}>
+        <span style={{ color: '#002D62', fontSize: 13, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const }}>
           round
         </span>
-        <span style={{ color: '#90CAF9', fontSize: 13, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const }}>
+        <span style={{ color: '#002D62', fontSize: 13, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const }}>
           sector
         </span>
       </div>
+      {/* Hover tooltip */}
+      {tooltipInfo && (
+        <div style={{
+          position: 'absolute',
+          left: tooltipInfo.x + 16,
+          top: tooltipInfo.y - 10,
+          background: '#fff',
+          border: '1px solid #c8e6ff',
+          borderRadius: 8,
+          padding: '8px 12px',
+          fontFamily: 'Lato',
+          fontSize: 13,
+          boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+          pointerEvents: 'none',
+          zIndex: 10,
+        }}>
+          <p style={{ color: '#002D62', fontWeight: 600, margin: 0 }}>
+            {tooltipInfo.source} → {tooltipInfo.target}
+          </p>
+          <p style={{ color: '#1B4A8C', margin: '2px 0 0' }}>${tooltipInfo.value} Mn</p>
+        </div>
+      )}
       <ResponsiveContainer width="100%" height={550}>
         <Sankey
           data={sankeyData}
@@ -127,8 +151,11 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
           margin={{ top: 10, right: 180, bottom: 10, left: 80 }}
           link={(props: any) => {
             const { sourceX, sourceY, sourceControlX, targetX, targetY, targetControlX, linkWidth, index } = props;
-            const color = sankeyData.links[index]?.color || '#4A9BE8';
+            const linkData = sankeyData.links[index];
+            const color = linkData?.color || '#4A9BE8';
             const halfWidth = linkWidth / 2;
+            const isHovered = hoveredLink === index;
+            const isDimmed = hoveredLink !== null && hoveredLink !== index;
             return (
               <path
                 d={`
@@ -139,8 +166,44 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
                   Z
                 `}
                 fill={color}
-                fillOpacity={0.75}
-                stroke="none"
+                fillOpacity={isHovered ? 0.95 : isDimmed ? 0.25 : 0.75}
+                stroke={isHovered ? '#fff' : 'none'}
+                strokeWidth={isHovered ? 0.5 : 0}
+                style={{ cursor: 'pointer', transition: 'fill-opacity 0.2s' }}
+                onMouseEnter={(e) => {
+                  setHoveredLink(index);
+                  if (linkData) {
+                    const rect = (e.target as SVGElement).closest('div')?.getBoundingClientRect();
+                    const svgRect = (e.target as SVGElement).closest('svg')?.getBoundingClientRect();
+                    if (svgRect && rect) {
+                      setTooltipInfo({
+                        x: e.clientX - rect.left,
+                        y: e.clientY - rect.top,
+                        source: linkData.sourceName,
+                        target: linkData.targetName,
+                        value: linkData.value,
+                      });
+                    }
+                  }
+                }}
+                onMouseMove={(e) => {
+                  if (linkData) {
+                    const rect = (e.target as SVGElement).closest('div')?.getBoundingClientRect();
+                    if (rect) {
+                      setTooltipInfo({
+                        x: e.clientX - rect.left,
+                        y: e.clientY - rect.top,
+                        source: linkData.sourceName,
+                        target: linkData.targetName,
+                        value: linkData.value,
+                      });
+                    }
+                  }
+                }}
+                onMouseLeave={() => {
+                  setHoveredLink(null);
+                  setTooltipInfo(null);
+                }}
               />
             );
           }}
@@ -175,7 +238,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
                   style={{
                     fontSize: isRight ? 13 : 14,
                     fontFamily: 'Lato',
-                    fill: '#90CAF9',
+                    fill: '#002D62',
                     fontWeight: 700,
                   }}
                 >
@@ -185,27 +248,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
             );
           }}
         >
-          <Tooltip
-            content={({ payload }) => {
-              if (!payload?.length) return null;
-              const d = payload[0].payload;
-              if (d.source && d.target) {
-                return (
-                  <div style={{ background: '#0B1929', border: '1px solid #1A3A5C', borderRadius: 8, padding: 10, fontFamily: 'Lato', fontSize: 13, boxShadow: '0 2px 8px rgba(0,0,0,0.3)' }}>
-                    <p style={{ color: '#90CAF9', fontWeight: 600 }}>
-                      {d.source.name} → {d.target.name}
-                    </p>
-                    <p style={{ color: '#64B5F6' }}>${d.value} Mn</p>
-                  </div>
-                );
-              }
-              return (
-                <div style={{ background: '#0B1929', border: '1px solid #1A3A5C', borderRadius: 8, padding: 10, fontFamily: 'Lato', fontSize: 13, boxShadow: '0 2px 8px rgba(0,0,0,0.3)' }}>
-                  <p style={{ color: '#90CAF9', fontWeight: 600 }}>{d.name}</p>
-                </div>
-              );
-            }}
-          />
+          <Tooltip content={() => null} />
         </Sankey>
       </ResponsiveContainer>
     </div>
