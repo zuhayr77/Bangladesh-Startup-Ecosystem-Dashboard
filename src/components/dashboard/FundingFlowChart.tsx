@@ -203,7 +203,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
                   textAnchor={isLeft ? 'end' : 'start'}
                   dominantBaseline="central"
                   style={{ fontSize: 12, fontFamily: 'Lato', fontWeight: 700 }}
-                  fill="#073763"
+                  fill={category === 'round' ? LIGHT_BLUE : '#073763'}
                 >
                   {name}
                 </text>
