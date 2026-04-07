@@ -106,16 +106,16 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
   const roundCount = sankeyData.nodes.filter(n => n.category === 'round').length;
 
   return (
-    <div style={{ background: '#ffffff', borderRadius: 12, padding: '24px 16px 16px', position: 'relative', border: '1px solid #e0e8f0' }}>
+    <div style={{ background: '#0B1929', borderRadius: 12, padding: '24px 16px 16px', position: 'relative', border: '1px solid #1A3A5C' }}>
       {/* Column headers */}
       <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0 80px 0 80px', marginBottom: 4 }}>
-        <span style={{ color: '#002D62', fontSize: 13, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const }}>
+        <span style={{ color: '#90CAF9', fontSize: 13, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const }}>
           investment source
         </span>
-        <span style={{ color: '#002D62', fontSize: 13, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const }}>
+        <span style={{ color: '#90CAF9', fontSize: 13, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const }}>
           round
         </span>
-        <span style={{ color: '#002D62', fontSize: 13, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const }}>
+        <span style={{ color: '#90CAF9', fontSize: 13, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const }}>
           sector
         </span>
       </div>
