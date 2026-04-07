@@ -14,10 +14,13 @@ const NODE_COLORS = [
   '#9DD5F7', '#aee8fb', '#c8e6ff', '#d1e9ff',
 ];
 
-const LINK_COLORS = [
-  '#001F3F', '#0A3D7C', '#1B4A8C', '#2563A8', '#2E6EB5',
-  '#3B82C4', '#4A9BE8', '#5BADF0', '#6AAFE6', '#7EC8F5',
-  '#89C4F4', '#9DD5F7', '#aee8fb', '#b0d9f7',
+// Dark blues for Global source flows
+const GLOBAL_LINK_COLORS = [
+  '#001F3F', '#002D62', '#0A3D7C', '#103B6E', '#1B4A8C', '#1E5599', '#2563A8',
+];
+// Light blues for Local source flows
+const LOCAL_LINK_COLORS = [
+  '#5BADF0', '#6AAFE6', '#7EC8F5', '#89C4F4', '#9DD5F7', '#aee8fb', '#b0d9f7',
 ];
 
 export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
@@ -45,7 +48,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
       nodes.push({ name: label });
     });
 
-    // Links: source → round
+    // Links: source → round (track origin for coloring)
     const links: { source: number; target: number; value: number; color: string }[] = [];
     const srcRndMap: Record<string, number> = {};
     filtered.forEach(d => {
@@ -53,15 +56,28 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
       const key = `${d.investmentSource}__${d.round}`;
       srcRndMap[key] = (srcRndMap[key] || 0) + d.amountUSD;
     });
-    let linkIdx = 0;
+    let globalIdx = 0;
+    let localIdx = 0;
     Object.entries(srcRndMap).forEach(([key, value]) => {
       const [src, rnd] = key.split('__');
       const si = nodeIndex[`src_${src}`];
       const ri = nodeIndex[`rnd_${rnd}`];
       if (si !== undefined && ri !== undefined && value > 0) {
-        links.push({ source: si, target: ri, value: Math.round(value / 1_000_000) || 1, color: LINK_COLORS[linkIdx % LINK_COLORS.length] });
-        linkIdx++;
+        const isGlobal = src === 'Global';
+        const color = isGlobal
+          ? GLOBAL_LINK_COLORS[globalIdx++ % GLOBAL_LINK_COLORS.length]
+          : LOCAL_LINK_COLORS[localIdx++ % LOCAL_LINK_COLORS.length];
+        links.push({ source: si, target: ri, value: Math.round(value / 1_000_000) || 1, color });
       }
+    });
+
+    // Track which rounds are fed by which source (for round→sector coloring)
+    const roundSourceWeight: Record<string, { global: number; local: number }> = {};
+    filtered.forEach(d => {
+      if (!d.investmentSource || !d.round) return;
+      if (!roundSourceWeight[d.round]) roundSourceWeight[d.round] = { global: 0, local: 0 };
+      if (d.investmentSource === 'Global') roundSourceWeight[d.round].global += d.amountUSD;
+      else roundSourceWeight[d.round].local += d.amountUSD;
     });
 
     // Links: round → sector
@@ -71,13 +87,19 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
       const key = `${d.round}__${d.sector}`;
       rndSecMap[key] = (rndSecMap[key] || 0) + d.amountUSD;
     });
+    let globalIdx2 = 0;
+    let localIdx2 = 0;
     Object.entries(rndSecMap).forEach(([key, value]) => {
       const [rnd, sec] = key.split('__');
       const ri = nodeIndex[`rnd_${rnd}`];
       const si = nodeIndex[`sec_${sec}`];
       if (ri !== undefined && si !== undefined && value > 0) {
-        links.push({ source: ri, target: si, value: Math.round(value / 1_000_000) || 1, color: LINK_COLORS[linkIdx % LINK_COLORS.length] });
-        linkIdx++;
+        const w = roundSourceWeight[rnd];
+        const isGlobal = w ? w.global >= w.local : true;
+        const color = isGlobal
+          ? GLOBAL_LINK_COLORS[globalIdx2++ % GLOBAL_LINK_COLORS.length]
+          : LOCAL_LINK_COLORS[localIdx2++ % LOCAL_LINK_COLORS.length];
+        links.push({ source: ri, target: si, value: Math.round(value / 1_000_000) || 1, color });
       }
     });
 
@@ -98,8 +120,8 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
           nodeWidth={14}
           margin={{ top: 20, right: 160, bottom: 20, left: 80 }}
           link={(props: any) => {
-            const { sourceX, sourceY, sourceControlX, targetX, targetY, targetControlX, linkWidth, index } = props;
-            const color = LINK_COLORS[index % LINK_COLORS.length];
+            const { sourceX, sourceY, sourceControlX, targetX, targetY, targetControlX, linkWidth, index, payload } = props;
+            const color = sankeyData.links[index]?.color || '#4A9BE8';
             return (
               <path
                 d={`
@@ -109,7 +131,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
                 fill="none"
                 stroke={color}
                 strokeWidth={linkWidth}
-                strokeOpacity={0.5}
+                strokeOpacity={0.55}
               />
             );
           }}
