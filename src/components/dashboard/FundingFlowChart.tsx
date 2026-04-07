@@ -81,20 +81,13 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
       <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>
         Funding Flow: Source → Round → Sector
       </h3>
-      <ResponsiveContainer width="100%" height={450}>
+      <ResponsiveContainer width="100%" height={500}>
         <Sankey
           data={sankeyData}
-          node={{
-            fill: '#002D62',
-            opacity: 0.9,
-          }}
-          link={{
-            stroke: '#e0e8f0',
-            opacity: 0.4,
-          }}
-          nodePadding={30}
-          nodeWidth={12}
-          margin={{ top: 10, right: 60, bottom: 10, left: 10 }}
+          nodePadding={50}
+          nodeWidth={14}
+          margin={{ top: 20, right: 120, bottom: 20, left: 20 }}
+          link={{ stroke: '#4A9BE8', strokeOpacity: 0.35 }}
         >
           <Tooltip
             content={({ payload }) => {

@@ -57,7 +57,7 @@ export function KPICards({ deals, showBkash }: KPICardsProps) {
         {kpis.map((kpi, i) => (
           <div key={i} className="dash-kpi flex items-center justify-between gap-2">
             <span className="dash-kpi-label">{kpi.label}</span>
-            <span className="dash-kpi-value whitespace-nowrap" style={{ fontWeight: 400 }}>{kpi.value}</span>
+            <span className="dash-kpi-value whitespace-nowrap" style={{ fontWeight: 400, minWidth: 'fit-content', flexShrink: 0 }}>{kpi.value}</span>
           </div>
         ))}
       </div>
