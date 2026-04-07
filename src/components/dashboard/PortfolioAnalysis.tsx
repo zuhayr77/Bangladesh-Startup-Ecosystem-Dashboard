@@ -56,7 +56,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
       }));
   }, [filtered]);
 
-  // Investor type deal count — radar chart instead of horizontal bar
+  // Investor type deal count — radar chart (normalized to % for visibility)
   const investorTypeRadar = useMemo(() => {
     const types: Record<string, { count: number; funding: number }> = {};
     filtered.forEach((d) => {
@@ -65,9 +65,16 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
       types[d.investorType].count++;
       types[d.investorType].funding += d.amountUSD;
     });
-    return Object.entries(types)
-      .sort((a, b) => b[1].count - a[1].count)
-      .map(([name, data]) => ({ name, count: data.count, funding: Math.round(data.funding / 1_000_000) }));
+    const entries = Object.entries(types).sort((a, b) => b[1].count - a[1].count);
+    const maxCount = Math.max(...entries.map(([, d]) => d.count), 1);
+    const maxFunding = Math.max(...entries.map(([, d]) => d.funding), 1);
+    return entries.map(([name, data]) => ({
+      name,
+      count: Math.round((data.count / maxCount) * 100),
+      funding: Math.round((data.funding / maxFunding) * 100),
+      rawCount: data.count,
+      rawFunding: Math.round(data.funding / 1_000_000),
+    }));
   }, [filtered]);
 
   // Bubble chart data
@@ -146,10 +153,20 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
             <RadarChart data={investorTypeRadar} cx="50%" cy="50%" outerRadius="70%">
               <PolarGrid stroke="#e0e8f0" />
               <PolarAngleAxis dataKey="name" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#333' }} />
-              <PolarRadiusAxis tick={{ fontSize: 9, fontFamily: 'Lato', fill: '#6c6c6c' }} domain={[0, 'dataMax']} />
-              <Radar name="Deal Count" dataKey="count" stroke="#002D62" fill="#002D62" fillOpacity={0.3} strokeWidth={2} dot={{ r: 3, fill: '#002D62' }} />
-              <Radar name="Funding (Mn)" dataKey="funding" stroke="#4A9BE8" fill="#4A9BE8" fillOpacity={0.15} strokeWidth={2} dot={{ r: 3, fill: '#4A9BE8' }} />
-              <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <PolarRadiusAxis tick={false} domain={[0, 100]} />
+              <Radar name="Deal Count (%)" dataKey="count" stroke="#002D62" fill="#002D62" fillOpacity={0.3} strokeWidth={2} dot={{ r: 4, fill: '#002D62' }} />
+              <Radar name="Funding (%)" dataKey="funding" stroke="#4A9BE8" fill="#4A9BE8" fillOpacity={0.15} strokeWidth={2} dot={{ r: 4, fill: '#4A9BE8' }} />
+              <Tooltip content={({ payload }) => {
+                if (!payload?.length) return null;
+                const d = payload[0].payload;
+                return (
+                  <div style={{ background: '#fff', border: '1px solid #e0e8f0', borderRadius: 8, padding: 10, fontFamily: 'Lato', fontSize: 13 }}>
+                    <p style={{ fontWeight: 600, color: '#0c2a4b' }}>{d.name}</p>
+                    <p style={{ color: '#333' }}>Deals: {d.rawCount}</p>
+                    <p style={{ color: '#333' }}>Funding: ${d.rawFunding} Mn</p>
+                  </div>
+                );
+              }} />
             </RadarChart>
           </ResponsiveContainer>
         </div>
