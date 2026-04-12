@@ -189,6 +189,7 @@
   .recharts-bar-rectangle {
     transition: all 0.2s ease-out;
     transform-origin: center;
+    cursor: pointer;
   }
   .recharts-bar-rectangle:hover rect,
   .recharts-bar-rectangle:hover path {
@@ -209,6 +210,7 @@
   .recharts-pie-sector {
     transition: all 0.2s ease-out;
     transform-origin: center;
+    cursor: pointer;
   }
   .recharts-pie-sector:hover path {
     stroke: #fff;
@@ -221,6 +223,7 @@
   .recharts-rectangle.recharts-treemap-depth-2 {
     transition: all 0.2s ease-out;
     transform-origin: center;
+    cursor: pointer;
   }
   .recharts-rectangle.recharts-treemap-depth-2:hover {
     transform: scale(1.15);
@@ -231,6 +234,7 @@
   .recharts-symbols {
     transition: all 0.2s ease-out;
     transform-origin: center;
+    cursor: pointer;
   }
   .recharts-symbols:hover {
     transform: scale(1.15);
@@ -239,6 +243,7 @@
   /* Waffle square hover */
   .waffle-square {
     transition: transform 0.2s ease-out, outline 0.2s ease-out, box-shadow 0.2s ease-out;
+    cursor: pointer;
   }
   .waffle-square:hover {
     transform: scale(1.35);
@@ -251,6 +256,7 @@
   .count-bar-mini {
     transition: transform 0.2s ease-out;
     transform-origin: left center;
+    cursor: pointer;
   }
   .count-bar-mini:hover {
     transform: scaleX(1.15) scaleY(1.8);
