@@ -185,6 +185,34 @@
     background: hsl(var(--dash-blue-ice)) !important;
   }
 
+  /* Recharts bar hover: scale up + white outline */
+  .recharts-bar-rectangle {
+    transition: transform 0.15s ease, filter 0.15s ease;
+    transform-origin: center;
+  }
+  .recharts-bar-rectangle:hover rect,
+  .recharts-bar-rectangle:hover path {
+    stroke: #fff;
+    stroke-width: 2;
+    filter: brightness(1.08);
+  }
+  .recharts-bar-rectangle:hover {
+    transform: scale(1.04);
+  }
+  /* Pie sector hover */
+  .recharts-pie-sector {
+    transition: transform 0.15s ease;
+    transform-origin: center;
+  }
+  .recharts-pie-sector:hover path {
+    stroke: #fff;
+    stroke-width: 2.5;
+    filter: brightness(1.08);
+  }
+  .recharts-pie-sector:hover {
+    transform: scale(1.05);
+  }
+
   .dash-bkash-btn {
     @apply rounded-lg px-4 py-3 flex items-center gap-3 cursor-pointer transition-all text-sm font-medium font-body;
     background: #B5E5F5;

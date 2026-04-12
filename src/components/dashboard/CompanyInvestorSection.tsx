@@ -1,5 +1,5 @@
 import { Deal, formatUSD } from "@/hooks/useSheetData";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from "recharts";
 import { useNavigate } from "react-router-dom";
 
@@ -20,6 +20,7 @@ const LOCAL_COLOR = '#4A9BE8';
 export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProps) {
   const navigate = useNavigate();
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
+  const [hoveredSquare, setHoveredSquare] = useState<number | null>(null);
 
   // Startups that raised multiple rounds
   const multiRoundStartups = useMemo(() => {
@@ -72,7 +73,7 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
           <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Startups with Multiple Funding Rounds</h3>
           <ResponsiveContainer width="100%" height={520}>
             <BarChart data={multiRoundStartups} layout="vertical" barCategoryGap="14%" margin={{ left: -30, right: 10, top: 5, bottom: 5 }}>
-              <XAxis type="number" tickFormatter={(v) => formatUSD(v)} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <XAxis type="number" domain={[0, 'auto']} allowDecimals={false} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} label={{ value: 'Number of Rounds', position: 'insideBottom', offset: -2, fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} />
               <YAxis
                 dataKey="company"
                 type="category"
@@ -103,10 +104,10 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
                 tickLine={false} axisLine={false} width={120} mirror={false}
               />
               <Tooltip
-                formatter={(v: number, name: string) => name === 'rounds' ? `${v} rounds` : formatUSD(v)}
+                formatter={(v: number, name: string) => name === 'rounds' ? `${v} rounds` : `${v} rounds`}
                 contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }}
               />
-              <Bar dataKey="amount" name="Total Funding" radius={[0, 3, 3, 0]}>
+              <Bar dataKey="rounds" name="Funding Rounds" radius={[0, 3, 3, 0]}>
                 {multiRoundStartups.map((_, i) => (
                   <Cell key={i} fill={BLUE_SHADES[i % BLUE_SHADES.length]} />
                 ))}
@@ -123,19 +124,43 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
           </p>
           <div className="flex-1 flex items-center justify-center">
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(10, 1fr)', gap: 3, width: 'fit-content' }}>
-              {waffleSquares.map((type, i) => (
-                <div
-                  key={i}
-                  style={{
-                    width: 28,
-                    height: 28,
-                    borderRadius: 3,
-                    background: type === 'global' ? GLOBAL_COLOR : LOCAL_COLOR,
-                  }}
-                />
-              ))}
+              {waffleSquares.map((type, i) => {
+                const isGlobal = type === 'global';
+                const isHovered = hoveredSquare === i;
+                const pctLabel = isGlobal
+                  ? `Global: square ${i + 1} of ${capitalSource.globalPct}`
+                  : `Local: square ${i + 1 - capitalSource.globalPct} of ${capitalSource.localPct}`;
+                return (
+                  <div
+                    key={i}
+                    onMouseEnter={() => setHoveredSquare(i)}
+                    onMouseLeave={() => setHoveredSquare(null)}
+                    title={`${isGlobal ? 'Global' : 'Local'} — ${isGlobal ? capitalSource.globalPct : capitalSource.localPct}% of deals`}
+                    style={{
+                      width: 28,
+                      height: 28,
+                      borderRadius: 3,
+                      background: isGlobal ? GLOBAL_COLOR : LOCAL_COLOR,
+                      transform: isHovered ? 'scale(1.25)' : 'scale(1)',
+                      outline: isHovered ? '2px solid #fff' : 'none',
+                      boxShadow: isHovered ? '0 0 8px rgba(0,0,0,0.3)' : 'none',
+                      transition: 'transform 0.15s ease, outline 0.15s ease, box-shadow 0.15s ease',
+                      cursor: 'pointer',
+                      zIndex: isHovered ? 10 : 1,
+                      position: 'relative',
+                    }}
+                  />
+                );
+              })}
             </div>
           </div>
+          {hoveredSquare !== null && (
+            <div className="text-center mt-2" style={{ fontSize: 12, fontFamily: 'Lato', color: '#0c2a4b', fontWeight: 600 }}>
+              {waffleSquares[hoveredSquare] === 'global'
+                ? `Global — ${capitalSource.globalPct}% (${capitalSource.globalCount} deals)`
+                : `Local — ${capitalSource.localPct}% (${capitalSource.localCount} deals)`}
+            </div>
+          )}
           <div className="flex items-center justify-center gap-6 mt-4">
             <div className="flex items-center gap-2">
               <div style={{ width: 14, height: 14, borderRadius: 3, background: GLOBAL_COLOR }} />
