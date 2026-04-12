@@ -1,6 +1,6 @@
 import { Deal, formatUSD } from "@/hooks/useSheetData";
 import { useMemo } from "react";
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend } from "recharts";
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from "recharts";
 
 interface SectorRoundProps {
   deals: Deal[];
@@ -30,15 +30,12 @@ export function SectorRoundSection({ deals, showBkash }: SectorRoundProps) {
       if (!d.round) return;
       rounds[d.round] = (rounds[d.round] || 0) + d.amountUSD;
     });
-    // Sort by ROUND_ORDER
     return ROUND_ORDER
       .filter(r => rounds[r])
-      .map(r => {
-        const row: Record<string, any> = { round: r };
-        // For horizontal stacked, we just show total as a single segment with round color
-        row['amount'] = Math.round(rounds[r] / 1_000_000);
-        return row;
-      });
+      .map(r => ({
+        round: r,
+        amount: Math.round(rounds[r] / 1_000_000),
+      }));
   }, [filtered]);
 
   return (
@@ -50,8 +47,8 @@ export function SectorRoundSection({ deals, showBkash }: SectorRoundProps) {
           <YAxis dataKey="round" type="category" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#333' }} tickLine={false} axisLine={false} width={90} />
           <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
           <Bar dataKey="amount" radius={[0, 3, 3, 0]}>
-            {roundData.map((row) => (
-              <rect key={row.round} fill={ROUND_COLORS[row.round as string] || '#1B4A8C'} />
+            {roundData.map((row, i) => (
+              <Cell key={i} fill={ROUND_COLORS[row.round] || '#1B4A8C'} />
             ))}
           </Bar>
         </BarChart>
