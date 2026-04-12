@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useSheetData, useAFAnalysis, getUniqueValues } from "@/hooks/useSheetData";
+import { useChartHover } from "@/hooks/useChartHover";
 import { FilterDropdown } from "@/components/dashboard/FilterDropdown";
 import { KPICards } from "@/components/dashboard/KPICards";
 import { FundingBarChart } from "@/components/dashboard/FundingBarChart";
@@ -19,6 +20,7 @@ const Index = () => {
   const { data: allDeals, isLoading, error } = useSheetData();
   const { data: afData } = useAFAnalysis();
   const location = useLocation();
+  useChartHover();
 
   const [yearFilter, setYearFilter] = useState<string[]>([]);
   const [quarterFilter, setQuarterFilter] = useState<string[]>([]);

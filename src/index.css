@@ -185,20 +185,6 @@
     background: hsl(var(--dash-blue-ice)) !important;
   }
 
-  /* Recharts bar hover: scale up + white outline */
-  .recharts-bar-rectangle {
-    transition: all 0.2s ease-out;
-    transform-origin: center;
-    cursor: pointer;
-  }
-  .recharts-bar-rectangle:hover rect,
-  .recharts-bar-rectangle:hover path {
-    stroke: #fff;
-    stroke-width: 2;
-  }
-  .recharts-bar-rectangle:hover {
-    transform: scale(1.15);
-  }
   /* Hide tooltip cursor and wrapper */
   .recharts-tooltip-cursor {
     display: none !important;
@@ -206,38 +192,13 @@
   .recharts-tooltip-wrapper {
     display: none !important;
   }
-  /* Pie sector hover */
-  .recharts-pie-sector {
-    transition: all 0.2s ease-out;
-    transform-origin: center;
+  /* Pointer cursor for all interactive chart elements */
+  .recharts-bar-rectangle,
+  .recharts-pie-sector,
+  .recharts-rectangle.recharts-treemap-depth-2,
+  .recharts-symbols,
+  .recharts-dot {
     cursor: pointer;
-  }
-  .recharts-pie-sector:hover path {
-    stroke: #fff;
-    stroke-width: 2.5;
-  }
-  .recharts-pie-sector:hover {
-    transform: scale(1.15);
-  }
-  /* Treemap cell hover */
-  .recharts-rectangle.recharts-treemap-depth-2 {
-    transition: all 0.2s ease-out;
-    transform-origin: center;
-    cursor: pointer;
-  }
-  .recharts-rectangle.recharts-treemap-depth-2:hover {
-    transform: scale(1.15);
-    stroke: #fff;
-    stroke-width: 2;
-  }
-  /* Scatter/bubble hover */
-  .recharts-symbols {
-    transition: all 0.2s ease-out;
-    transform-origin: center;
-    cursor: pointer;
-  }
-  .recharts-symbols:hover {
-    transform: scale(1.15);
   }
 
   /* Waffle square hover */
