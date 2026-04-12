@@ -55,7 +55,7 @@ export function KPICards({ deals, showBkash }: KPICardsProps) {
     <div>
       <div className="grid grid-cols-2 gap-2">
         {kpis.map((kpi, i) => (
-          <div key={i} className="dash-kpi flex flex-col justify-center gap-0.5 p-3">
+          <div key={i} className="dash-kpi flex flex-col justify-center gap-0.5 p-3" style={{ transition: 'transform 0.2s ease-out', cursor: 'pointer' }} onMouseEnter={e => (e.currentTarget.style.transform = 'scale(1.05)')} onMouseLeave={e => (e.currentTarget.style.transform = 'scale(1)')}>
             <span className="dash-kpi-label text-xs leading-tight">{kpi.label}</span>
             <span className="dash-kpi-value whitespace-nowrap text-2xl" style={{ fontWeight: 700 }}>{kpi.value}</span>
           </div>

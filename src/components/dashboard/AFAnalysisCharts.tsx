@@ -56,7 +56,7 @@ export function AFAnalysisCharts({ data }: AFAnalysisChartsProps) {
 
   return (
     <div>
-      <h2 className="dash-section-title mb-4">Funding Analysis</h2>
+      <h2 className="dash-section-title mb-4">Venture Capital Overview</h2>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Sector-Level VC Participation */}
         <div className="dash-card">

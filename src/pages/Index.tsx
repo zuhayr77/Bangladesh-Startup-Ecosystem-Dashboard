@@ -6,7 +6,6 @@ import { FilterDropdown } from "@/components/dashboard/FilterDropdown";
 import { KPICards } from "@/components/dashboard/KPICards";
 import { FundingBarChart } from "@/components/dashboard/FundingBarChart";
 import { InvestmentSourceSection } from "@/components/dashboard/InvestmentSourceSection";
-import { SectorRoundSection } from "@/components/dashboard/SectorRoundSection";
 import { TrendGrowthSection } from "@/components/dashboard/TrendGrowthSection";
 import { PortfolioAnalysis } from "@/components/dashboard/PortfolioAnalysis";
 import { SegmentedStackedChart } from "@/components/dashboard/SegmentedStackedChart";
@@ -128,15 +127,15 @@ const Index = () => {
           <InvestmentSourceSection deals={filteredDeals} showBkash={showBkash} />
           <SectorTreemap deals={filteredDeals} showBkash={showBkash} />
 
-          {/* Funding Analysis — moved below Sector Landscape */}
+          {/* Venture Capital Overview */}
           {afData && <AFAnalysisCharts data={afData} />}
 
-          {/* Trends & Growth: Investment Round + Investment Source by Round waffle */}
+          {/* Trends & Growth */}
           <div>
             <h2 className="dash-section-title mb-4">Trends & Growth</h2>
-            <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-4">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
               <TrendGrowthSection deals={filteredDeals} showBkash={showBkash} />
-              <SectorRoundSection deals={filteredDeals} showBkash={showBkash} />
+              <RoundSectorDeepDive deals={filteredDeals} showBkash={showBkash} />
             </div>
           </div>
 
@@ -148,7 +147,6 @@ const Index = () => {
 
           <CompanyInvestorSection deals={filteredDeals} showBkash={showBkash} />
           <FundingFlowChart deals={filteredDeals} showBkash={showBkash} />
-          <RoundSectorDeepDive deals={filteredDeals} showBkash={showBkash} />
           <PortfolioAnalysis deals={filteredDeals} showBkash={showBkash} />
         </div>
 
