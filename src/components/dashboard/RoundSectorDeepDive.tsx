@@ -49,22 +49,19 @@ export function RoundSectorDeepDive({ deals, showBkash }: RoundSectorDeepDivePro
   }, [filtered, allRounds]);
 
   return (
-    <div>
-      <h2 className="dash-section-title mb-4">Round Analysis</h2>
-      <div className="dash-card">
-        <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Round-Level Funding Over Time</h3>
-        <ResponsiveContainer width="100%" height={350}>
-          <BarChart data={roundByYear} barCategoryGap="20%" margin={{ top: 20, right: 10, left: 10, bottom: 5 }}>
-            <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
-            <YAxis tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-            <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-            <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
-            {allRounds.map((r) => (
-              <Bar key={r} dataKey={r} stackId="a" fill={ROUND_COLORS[r] || '#1B4A8C'} />
-            ))}
-          </BarChart>
-        </ResponsiveContainer>
-      </div>
+    <div className="dash-card">
+      <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Round-Level Funding Over Time</h3>
+      <ResponsiveContainer width="100%" height={300}>
+        <BarChart data={roundByYear} barCategoryGap="20%" margin={{ top: 20, right: 10, left: 10, bottom: 5 }}>
+          <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
+          <YAxis tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+          <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+          <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
+          {allRounds.map((r) => (
+            <Bar key={r} dataKey={r} stackId="a" fill={ROUND_COLORS[r] || '#1B4A8C'} />
+          ))}
+        </BarChart>
+      </ResponsiveContainer>
     </div>
   );
 }
