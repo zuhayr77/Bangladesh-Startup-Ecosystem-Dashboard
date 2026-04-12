@@ -28,14 +28,12 @@ const Index = () => {
   const [investorTypeFilter, setInvestorTypeFilter] = useState<string[]>([]);
   const [showBkash, setShowBkash] = useState(true);
 
-  // Scroll to company-investor section when coming back from company profile
   useEffect(() => {
     const state = location.state as { scrollToSection?: string } | null;
     if (state?.scrollToSection) {
       setTimeout(() => {
         document.getElementById(state.scrollToSection!)?.scrollIntoView({ behavior: 'smooth' });
       }, 300);
-      // Clear the state
       window.history.replaceState({}, document.title);
     }
   }, [location.state]);
@@ -127,8 +125,11 @@ const Index = () => {
         <div className="space-y-8">
           <InvestmentSourceSection deals={filteredDeals} showBkash={showBkash} />
           <SectorTreemap deals={filteredDeals} showBkash={showBkash} />
-          
-          {/* Top 5 Sectors on LEFT + Round Summary on RIGHT */}
+
+          {/* Funding Analysis — moved below Sector Landscape */}
+          {afData && <AFAnalysisCharts data={afData} />}
+
+          {/* Trends & Growth: Investment Round + Investment Source by Round waffle */}
           <div>
             <h2 className="dash-section-title mb-4">Trends & Growth</h2>
             <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-4">
@@ -137,7 +138,7 @@ const Index = () => {
             </div>
           </div>
 
-          {/* Funding Composition — only Funding by Stage */}
+          {/* Funding Composition — Funding by Stage */}
           <div>
             <h2 className="dash-section-title mb-4">Funding Composition</h2>
             <SegmentedStackedChart deals={filteredDeals} showBkash={showBkash} />
@@ -147,9 +148,6 @@ const Index = () => {
           <FundingFlowChart deals={filteredDeals} showBkash={showBkash} />
           <RoundSectorDeepDive deals={filteredDeals} showBkash={showBkash} />
           <PortfolioAnalysis deals={filteredDeals} showBkash={showBkash} />
-
-          {/* AF-Analysis Charts */}
-          {afData && <AFAnalysisCharts data={afData} />}
         </div>
 
         {/* Data Source Note */}

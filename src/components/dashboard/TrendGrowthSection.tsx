@@ -1,55 +1,77 @@
-import { Deal, formatUSD } from "@/hooks/useSheetData";
+import { Deal } from "@/hooks/useSheetData";
 import { useMemo } from "react";
-import {
-  LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend,
-} from "recharts";
 
 interface TrendGrowthProps {
   deals: Deal[];
   showBkash: boolean;
 }
 
-const SECTOR_COLORS: Record<string, string> = {
-  'Financial Services': '#002D62',
-  'Logistics & Mobility': '#2E6EB5',
-  'Ecommerce & Retail': '#f4a261',
-  'Healthcare': '#4A9BE8',
-  'Software, Technology & Enterprise Solutions': '#7EC8F5',
-};
+const GLOBAL_COLOR = '#002d62';
+const LOCAL_COLOR = '#4A9BE8';
 
 export function TrendGrowthSection({ deals, showBkash }: TrendGrowthProps) {
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
 
-  const top5Sectors = useMemo(() => {
-    const sectors: Record<string, number> = {};
-    filtered.forEach((d) => { if (d.sector) sectors[d.sector] = (sectors[d.sector] || 0) + d.amountUSD; });
-    return Object.entries(sectors).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([s]) => s);
-  }, [filtered]);
-
-  const trendData = useMemo(() => {
-    const years = [...new Set(filtered.map((d) => d.year))].filter(Boolean).sort();
-    return years.map((year) => {
-      const yd = filtered.filter((d) => d.year === year);
-      const row: Record<string, any> = { year };
-      top5Sectors.forEach((s) => { row[s] = Math.round(yd.filter((d) => d.sector === s).reduce((sum, d) => sum + d.amountUSD, 0) / 1_000_000); });
-      return row;
+  // Investment Source by Round — waffle charts (small multiples)
+  const waffleData = useMemo(() => {
+    const rounds: Record<string, { global: number; local: number }> = {};
+    filtered.forEach((d) => {
+      if (!d.round) return;
+      if (!rounds[d.round]) rounds[d.round] = { global: 0, local: 0 };
+      if (d.investmentSource === 'Global') rounds[d.round].global += d.amountUSD;
+      else if (d.investmentSource === 'Local') rounds[d.round].local += d.amountUSD;
     });
-  }, [filtered, top5Sectors]);
+    return Object.entries(rounds)
+      .sort((a, b) => (b[1].global + b[1].local) - (a[1].global + a[1].local))
+      .map(([round, data]) => {
+        const total = data.global + data.local;
+        const globalPct = total > 0 ? Math.round((data.global / total) * 100) : 0;
+        // Each square = 5%, so 20 squares total
+        const globalSquares = Math.round(globalPct / 5);
+        const localSquares = 20 - globalSquares;
+        return { round, globalPct, localPct: 100 - globalPct, globalSquares, localSquares };
+      });
+  }, [filtered]);
 
   return (
     <div className="dash-card">
-      <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Top 5 Sectors — Funding Trend</h3>
-      <ResponsiveContainer width="100%" height={300}>
-        <LineChart data={trendData} margin={{ top: 20, right: 10, bottom: 0, left: 0 }}>
-          <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
-          <YAxis tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-          <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-          <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
-          {top5Sectors.map((s) => (
-            <Line key={s} type="monotone" dataKey={s} stroke={SECTOR_COLORS[s] || '#1B4A8C'} strokeWidth={2} dot={{ r: 2 }} name={s.length > 25 ? s.slice(0, 22) + '…' : s} />
-          ))}
-        </LineChart>
-      </ResponsiveContainer>
+      <h3 className="text-sm font-semibold mb-2 font-body" style={{ color: '#0c2a4b' }}>Investment Source by Round</h3>
+      <p className="text-xs mb-4" style={{ color: '#6c6c6c', fontFamily: 'Lato' }}>
+        Each square = 5% of that round's funding. 20 squares per round.
+      </p>
+      <div className="flex flex-wrap gap-5 justify-center">
+        {waffleData.map((item) => (
+          <div key={item.round} className="flex flex-col items-center">
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 2 }}>
+              {Array.from({ length: 20 }).map((_, i) => (
+                <div
+                  key={i}
+                  style={{
+                    width: 14,
+                    height: 14,
+                    borderRadius: 2,
+                    background: i < item.globalSquares ? GLOBAL_COLOR : LOCAL_COLOR,
+                  }}
+                />
+              ))}
+            </div>
+            <span style={{ fontSize: 10, fontFamily: 'Lato', color: '#333', marginTop: 4, fontWeight: 600 }}>{item.round}</span>
+            <span style={{ fontSize: 9, fontFamily: 'Lato', color: '#6c6c6c' }}>
+              {item.globalPct}% Global
+            </span>
+          </div>
+        ))}
+      </div>
+      <div className="flex items-center justify-center gap-5 mt-4">
+        <div className="flex items-center gap-1.5">
+          <div style={{ width: 12, height: 12, borderRadius: 2, background: GLOBAL_COLOR }} />
+          <span style={{ fontSize: 11, fontFamily: 'Lato', color: '#333' }}>Global</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <div style={{ width: 12, height: 12, borderRadius: 2, background: LOCAL_COLOR }} />
+          <span style={{ fontSize: 11, fontFamily: 'Lato', color: '#333' }}>Local</span>
+        </div>
+      </div>
     </div>
   );
 }
