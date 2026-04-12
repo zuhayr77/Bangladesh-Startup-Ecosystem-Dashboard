@@ -48,17 +48,7 @@ export function FundingBarChart({ deals, showBkash }: FundingBarChartProps) {
       <ResponsiveContainer width="100%" height={300}>
         <BarChart data={data} barCategoryGap="20%" margin={{ top: 20, right: 5, bottom: 0, left: 0 }}>
           <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={{ stroke: '#e0e8f0' }} />
-          <YAxis tickFormatter={formatAxis} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-          <Tooltip
-            formatter={formatTooltip}
-            contentStyle={{
-              backgroundColor: '#fff',
-              border: '1px solid #e0e8f0',
-              borderRadius: 8,
-              fontFamily: 'Lato',
-              fontSize: 12,
-            }}
-          />
+          <YAxis tickFormatter={formatAxis} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} domain={[0, 500_000_000]} ticks={[0, 100_000_000, 200_000_000, 300_000_000, 400_000_000, 500_000_000]} />
           <Bar dataKey="base" stackId="a" fill="#021b3b" name="Funding" radius={[0, 0, 0, 0]}>
             {!showBkash && <LabelList dataKey="total" position="top" formatter={formatLabel} style={{ fontSize: 9, fontFamily: 'Lato', fill: '#0c2a4b' }} />}
           </Bar>
