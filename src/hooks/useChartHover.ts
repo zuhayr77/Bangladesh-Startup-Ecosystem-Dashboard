@@ -9,9 +9,9 @@ export function useChartHover() {
     const SELECTORS = [
       ".recharts-bar-rectangle",
       ".recharts-pie-sector",
-      ".recharts-treemap-depth-2",
       ".recharts-symbols",
       ".recharts-dot",
+      ".chart-hover-target",
     ];
 
     const getTarget = (el: Element): SVGGElement | null => {
@@ -22,14 +22,22 @@ export function useChartHover() {
       return null;
     };
 
+    let currentTarget: SVGGElement | null = null;
+
     const handleMouseOver = (e: MouseEvent) => {
       const target = getTarget(e.target as Element);
-      if (!target) return;
+      if (!target || target === currentTarget) return;
 
-      // Get the bounding box of the group to compute center
+      // Reset previous
+      if (currentTarget) {
+        currentTarget.removeAttribute("transform");
+      }
+
+      currentTarget = target;
+
       try {
         const bbox = (target as any).getBBox?.();
-        if (bbox) {
+        if (bbox && bbox.width > 0 && bbox.height > 0) {
           const cx = bbox.x + bbox.width / 2;
           const cy = bbox.y + bbox.height / 2;
           target.setAttribute(
@@ -45,28 +53,18 @@ export function useChartHover() {
 
     const handleMouseOut = (e: MouseEvent) => {
       const target = getTarget(e.target as Element);
-      if (!target) return;
-      target.removeAttribute("transform");
+      if (target) {
+        target.removeAttribute("transform");
+        if (target === currentTarget) currentTarget = null;
+      }
     };
 
-    document.addEventListener("mouseover", handleMouseOver);
-    document.addEventListener("mouseout", handleMouseOut);
-
-    // Also set pointer cursor on all matching elements
-    const setCursors = () => {
-      SELECTORS.forEach((sel) => {
-        document.querySelectorAll(sel).forEach((el) => {
-          (el as SVGElement).style.cursor = "pointer";
-        });
-      });
-    };
-    setCursors();
-    const interval = setInterval(setCursors, 2000);
+    document.addEventListener("mouseover", handleMouseOver, true);
+    document.addEventListener("mouseout", handleMouseOut, true);
 
     return () => {
-      document.removeEventListener("mouseover", handleMouseOver);
-      document.removeEventListener("mouseout", handleMouseOut);
-      clearInterval(interval);
+      document.removeEventListener("mouseover", handleMouseOver, true);
+      document.removeEventListener("mouseout", handleMouseOut, true);
     };
   }, []);
 }
