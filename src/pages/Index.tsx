@@ -6,7 +6,6 @@ import { FilterDropdown } from "@/components/dashboard/FilterDropdown";
 import { KPICards } from "@/components/dashboard/KPICards";
 import { FundingBarChart } from "@/components/dashboard/FundingBarChart";
 import { InvestmentSourceSection } from "@/components/dashboard/InvestmentSourceSection";
-import { SectorRoundSection } from "@/components/dashboard/SectorRoundSection";
 import { TrendGrowthSection } from "@/components/dashboard/TrendGrowthSection";
 import { PortfolioAnalysis } from "@/components/dashboard/PortfolioAnalysis";
 import { SegmentedStackedChart } from "@/components/dashboard/SegmentedStackedChart";
