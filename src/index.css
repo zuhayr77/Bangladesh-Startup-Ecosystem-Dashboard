@@ -236,6 +236,26 @@
     transform: scale(1.15);
   }
 
+  /* Waffle square hover */
+  .waffle-square {
+    transition: transform 0.2s ease-out, outline 0.2s ease-out, box-shadow 0.2s ease-out;
+  }
+  .waffle-square:hover {
+    transform: scale(1.35);
+    outline: 2px solid #fff;
+    box-shadow: 0 0 8px rgba(0,0,0,0.3);
+    z-index: 10;
+  }
+
+  /* Count bar mini hover */
+  .count-bar-mini {
+    transition: transform 0.2s ease-out;
+    transform-origin: left center;
+  }
+  .count-bar-mini:hover {
+    transform: scaleX(1.15) scaleY(1.8);
+  }
+
   .dash-bkash-btn {
     @apply rounded-lg px-4 py-3 flex items-center gap-3 cursor-pointer transition-all text-sm font-medium font-body;
     background: #B5E5F5;
