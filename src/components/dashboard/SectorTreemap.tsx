@@ -35,7 +35,7 @@ const CustomTreemapContent = (props: any) => {
   const isLight = lightColors.includes(color);
 
   return (
-    <g>
+    <g className="chart-hover-target" style={{ cursor: 'pointer' }}>
       <rect x={x} y={y} width={width} height={height} fill={color} stroke="#fff" strokeWidth={2} rx={3} />
       {showText && (
         <>

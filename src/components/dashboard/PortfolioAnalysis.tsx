@@ -173,7 +173,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
               const range = maxZ - minZ || 1;
               const r = 18 + ((payload.z - minZ) / range) * 45;
               return (
-                <g>
+                <g className="chart-hover-target" style={{ cursor: 'pointer' }}>
                   <circle cx={cx} cy={cy} r={r} fill={color} fillOpacity={0.75} stroke="#fff" strokeWidth={1.5} />
                 </g>
               );
