@@ -21,7 +21,6 @@ const ROUND_COLORS: Record<string, string> = {
 const ROUND_ORDER = ['Series B+', 'Series A', 'Pre-Series A', 'Seed', 'Pre-Seed', 'Grant'];
 
 export function AFAnalysisCharts({ data }: AFAnalysisChartsProps) {
-  // VC vs Other Investors by Sector — grouped horizontal bar
   const vcVsSectorBar = useMemo(() => {
     const sectorMap: Record<string, { vc: number; other: number }> = {};
     data.sectors.forEach(s => {
@@ -33,13 +32,12 @@ export function AFAnalysisCharts({ data }: AFAnalysisChartsProps) {
       .sort((a, b) => b[1].vc - a[1].vc)
       .slice(0, 10)
       .map(([sector, vals]) => ({
-        sector: sector.length > 22 ? sector.slice(0, 20) + '…' : sector,
-        'VC %': Math.round(vals.vc * 100) / 100,
-        'Other %': Math.round(vals.other * 100) / 100,
+        sector,
+        VC: Math.round(vals.vc * 100) / 100,
+        Other: Math.round(vals.other * 100) / 100,
       }));
   }, [data.sectors]);
 
-  // VC Capital Concentration by Round — donut
   const vcByRound = useMemo(() => {
     return data.rounds
       .filter(r => r.vcInvestments > 0)
@@ -60,22 +58,22 @@ export function AFAnalysisCharts({ data }: AFAnalysisChartsProps) {
     <div>
       <h2 className="dash-section-title mb-4">Funding Analysis</h2>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        {/* VC vs Other Investors by Sector */}
+        {/* Sector-Level VC Participation */}
         <div className="dash-card">
           <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Sector-Level VC Participation</h3>
-          <ResponsiveContainer width="100%" height={350}>
+          <ResponsiveContainer width="100%" height={380}>
             <BarChart data={vcVsSectorBar} layout="vertical" barCategoryGap="18%">
               <XAxis type="number" tickFormatter={(v) => `${v}%`} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-              <YAxis dataKey="sector" type="category" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#333' }} tickLine={false} axisLine={false} width={140} />
+              <YAxis dataKey="sector" type="category" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#333' }} tickLine={false} axisLine={false} width={260} />
               <Tooltip formatter={(v: number) => `${v}%`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
-              <Bar dataKey="VC %" fill="#002D62" radius={[0, 3, 3, 0]} barSize={12} />
-              <Bar dataKey="Other %" fill="#7EC8F5" radius={[0, 3, 3, 0]} barSize={12} />
+              <Bar dataKey="VC" fill="#002D62" radius={[0, 3, 3, 0]} barSize={12} />
+              <Bar dataKey="Other" fill="#7EC8F5" radius={[0, 3, 3, 0]} barSize={12} />
             </BarChart>
           </ResponsiveContainer>
         </div>
 
-        {/* VC Capital Concentration by Round — donut */}
+        {/* Where VCs Deploy Capital — donut */}
         <div className="dash-card">
           <h3 className="text-sm font-semibold mb-1 font-body" style={{ color: '#0c2a4b' }}>Where VCs Deploy Capital</h3>
           <p className="text-xs mb-3" style={{ color: '#6c6c6c', fontFamily: 'Lato', lineHeight: 1.4 }}>
@@ -99,7 +97,6 @@ export function AFAnalysisCharts({ data }: AFAnalysisChartsProps) {
                     <Cell key={item.name} fill={ROUND_COLORS[item.name] || '#1B4A8C'} />
                   ))}
                 </Pie>
-                {/* Center label */}
                 <text x="50%" y="48%" textAnchor="middle" dominantBaseline="central"
                   style={{ fontSize: 16, fontFamily: 'Lato', fontWeight: 700, fill: '#002D62' }}>
                   VC Focus

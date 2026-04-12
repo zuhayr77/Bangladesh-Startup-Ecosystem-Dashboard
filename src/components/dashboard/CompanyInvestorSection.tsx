@@ -33,7 +33,7 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
     });
     return Object.entries(companyRounds)
       .filter(([_, rounds]) => rounds.size >= 2)
-      .sort((a, b) => (companyFunding[b[0]] || 0) - (companyFunding[a[0]] || 0))
+      .sort((a, b) => b[1].size - a[1].size || (companyFunding[b[0]] || 0) - (companyFunding[a[0]] || 0))
       .slice(0, 15)
       .map(([company, rounds]) => ({
         company,
