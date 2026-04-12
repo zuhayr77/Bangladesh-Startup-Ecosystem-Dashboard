@@ -62,7 +62,7 @@ export function AFAnalysisCharts({ data }: AFAnalysisChartsProps) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* VC vs Other Investors by Sector */}
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>VC vs Other Investors by Sector</h3>
+          <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Sector-Level VC Participation</h3>
           <ResponsiveContainer width="100%" height={350}>
             <BarChart data={vcVsSectorBar} layout="vertical" barCategoryGap="18%">
               <XAxis type="number" tickFormatter={(v) => `${v}%`} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
@@ -77,7 +77,7 @@ export function AFAnalysisCharts({ data }: AFAnalysisChartsProps) {
 
         {/* VC Capital Concentration by Round — donut */}
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-1 font-body" style={{ color: '#0c2a4b' }}>VC Capital Concentration by Round</h3>
+          <h3 className="text-sm font-semibold mb-1 font-body" style={{ color: '#0c2a4b' }}>Where VCs Deploy Capital</h3>
           <p className="text-xs mb-3" style={{ color: '#6c6c6c', fontFamily: 'Lato', lineHeight: 1.4 }}>
             Over half of all VC capital went to Series B+ rounds — showing a bias toward scaling over seeding.
           </p>
