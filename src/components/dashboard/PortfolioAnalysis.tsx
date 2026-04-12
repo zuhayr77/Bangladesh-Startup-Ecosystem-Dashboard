@@ -98,7 +98,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
       {/* Sector Funding + Deals by Investor Type */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Sector Funding Share</h3>
+          <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Top Sectors by Total Funding</h3>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={sectorFunding} layout="vertical" barCategoryGap="18%">
               <XAxis type="number" tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
@@ -115,7 +115,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
 
         {/* Deals by Investor Type — horizontal grouped bar */}
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Deals by Investor Type</h3>
+          <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Investor Type: Deal Count and Funding</h3>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={investorTypeDeals} layout="vertical" barCategoryGap="20%">
               <XAxis type="number" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
@@ -135,7 +135,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
           Sector Performance Overview
         </h3>
         <ResponsiveContainer width="100%" height={450}>
-          <ScatterChart margin={{ top: 20, right: 40, bottom: 20, left: 30 }}>
+          <ScatterChart margin={{ top: 50, right: 40, bottom: 20, left: 30 }}>
             <XAxis type="number" dataKey="x" name="Deal Count" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} label={{ value: "Deal Count", position: "bottom", offset: 0, style: { fontSize: 12, fontFamily: 'Lato', fill: '#0c2a4b' } }} />
             <YAxis
               type="number"
