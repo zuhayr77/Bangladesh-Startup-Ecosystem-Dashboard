@@ -185,23 +185,6 @@
     background: hsl(var(--dash-blue-ice)) !important;
   }
 
-  /* Recharts bar hover: scale up + white outline */
-  .recharts-bar-rectangle {
-    cursor: pointer;
-  }
-  .recharts-bar-rectangle rect,
-  .recharts-bar-rectangle path {
-    transition: transform 0.2s ease-out, stroke 0.2s ease-out;
-    transform-box: fill-box;
-    transform-origin: center;
-    cursor: pointer;
-  }
-  .recharts-bar-rectangle:hover rect,
-  .recharts-bar-rectangle:hover path {
-    transform: scale(1.15);
-    stroke: #fff;
-    stroke-width: 2;
-  }
   /* Hide tooltip cursor and wrapper */
   .recharts-tooltip-cursor {
     display: none !important;
@@ -209,57 +192,13 @@
   .recharts-tooltip-wrapper {
     display: none !important;
   }
-  /* Pie sector hover */
-  .recharts-pie-sector {
-    cursor: pointer;
-  }
-  .recharts-pie-sector path {
-    transition: transform 0.2s ease-out, stroke 0.2s ease-out;
-    transform-box: fill-box;
-    transform-origin: center;
-    cursor: pointer;
-  }
-  .recharts-pie-sector:hover path {
-    transform: scale(1.15);
-    stroke: #fff;
-    stroke-width: 2.5;
-  }
-  /* Treemap cell hover */
-  .recharts-rectangle.recharts-treemap-depth-2 {
-    transition: transform 0.2s ease-out, stroke 0.2s ease-out;
-    transform-box: fill-box;
-    transform-origin: center;
-    cursor: pointer;
-  }
-  .recharts-rectangle.recharts-treemap-depth-2:hover {
-    transform: scale(1.15);
-    stroke: #fff;
-    stroke-width: 2;
-  }
-  /* Scatter/bubble hover */
-  .recharts-symbols {
-    cursor: pointer;
-  }
-  .recharts-symbols circle,
-  .recharts-symbols path {
-    transition: transform 0.2s ease-out;
-    transform-box: fill-box;
-    transform-origin: center;
-    cursor: pointer;
-  }
-  .recharts-symbols:hover circle,
-  .recharts-symbols:hover path {
-    transform: scale(1.15);
-  }
-  /* Area chart dots */
+  /* Pointer cursor for all interactive chart elements */
+  .recharts-bar-rectangle,
+  .recharts-pie-sector,
+  .recharts-rectangle.recharts-treemap-depth-2,
+  .recharts-symbols,
   .recharts-dot {
-    transition: transform 0.2s ease-out;
-    transform-box: fill-box;
-    transform-origin: center;
     cursor: pointer;
-  }
-  .recharts-dot:hover {
-    transform: scale(1.5);
   }
 
   /* Waffle square hover */
