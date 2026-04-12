@@ -1,6 +1,6 @@
 import { Deal, formatUSD } from "@/hooks/useSheetData";
 import { useMemo } from "react";
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell, Legend } from "recharts";
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from "recharts";
 import { useNavigate } from "react-router-dom";
 
 interface CompanyInvestorProps {
@@ -14,55 +14,64 @@ const BLUE_SHADES = [
   '#bfefff', '#374151', '#9CA3AF', '#f4a261', '#ffb980',
 ];
 
-function displayInvestorName(name: string): string {
-  const lower = name.toLowerCase().trim();
-  if (lower === 'mohammad maaz mamoon' || lower === 'mohammad samrat') return 'Angel Investor';
-  return name;
-}
+const GLOBAL_COLOR = '#002d62';
+const LOCAL_COLOR = '#4A9BE8';
 
 export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProps) {
   const navigate = useNavigate();
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
 
-  const topCompanies = useMemo(() => {
-    const companies: Record<string, number> = {};
-    filtered.forEach((d) => { if (d.company) companies[d.company] = (companies[d.company] || 0) + d.amountUSD; });
-    return Object.entries(companies).sort((a, b) => b[1] - a[1]).slice(0, 15).map(([company, amount]) => ({ company, amount }));
+  // Startups that raised multiple rounds
+  const multiRoundStartups = useMemo(() => {
+    const companyRounds: Record<string, Set<string>> = {};
+    const companyFunding: Record<string, number> = {};
+    filtered.forEach((d) => {
+      if (!d.company || !d.round) return;
+      if (!companyRounds[d.company]) companyRounds[d.company] = new Set();
+      companyRounds[d.company].add(d.round);
+      companyFunding[d.company] = (companyFunding[d.company] || 0) + d.amountUSD;
+    });
+    return Object.entries(companyRounds)
+      .filter(([_, rounds]) => rounds.size >= 2)
+      .sort((a, b) => (companyFunding[b[0]] || 0) - (companyFunding[a[0]] || 0))
+      .slice(0, 15)
+      .map(([company, rounds]) => ({
+        company,
+        amount: companyFunding[company],
+        rounds: rounds.size,
+      }));
   }, [filtered]);
 
-  // VC vs Other investor comparison
-  const vcVsOther = useMemo(() => {
-    const vcData: Record<string, number> = {};
-    const otherData: Record<string, number> = {};
+  // Waffle chart: Where Does Capital Come From?
+  const capitalSource = useMemo(() => {
+    let globalCount = 0;
+    let localCount = 0;
     filtered.forEach((d) => {
-      if (!d.leadInvestor) return;
-      const name = displayInvestorName(d.leadInvestor);
-      if (d.investorType === 'VC') {
-        vcData[name] = (vcData[name] || 0) + 1;
-      } else {
-        otherData[name] = (otherData[name] || 0) + 1;
-      }
+      if (d.investmentSource === 'Global') globalCount++;
+      else if (d.investmentSource === 'Local') localCount++;
     });
-    const topVC = Object.entries(vcData).sort((a, b) => b[1] - a[1]).slice(0, 8);
-    const topOther = Object.entries(otherData).sort((a, b) => b[1] - a[1]).slice(0, 8);
-    
-    const allNames = [...new Set([...topVC.map(([n]) => n), ...topOther.map(([n]) => n)])];
-    return allNames.map(name => ({
-      investor: name.length > 16 ? name.slice(0, 14) + '…' : name,
-      VC: vcData[name] || 0,
-      Other: otherData[name] || 0,
-    })).sort((a, b) => (b.VC + b.Other) - (a.VC + a.Other)).slice(0, 12);
+    const total = globalCount + localCount;
+    const globalPct = total > 0 ? Math.round((globalCount / total) * 100) : 0;
+    const localPct = 100 - globalPct;
+    return { globalCount, localCount, total, globalPct, localPct };
   }, [filtered]);
+
+  const waffleSquares = useMemo(() => {
+    const squares: ('global' | 'local')[] = [];
+    for (let i = 0; i < capitalSource.globalPct; i++) squares.push('global');
+    for (let i = 0; i < capitalSource.localPct; i++) squares.push('local');
+    return squares;
+  }, [capitalSource]);
 
   return (
     <div id="company-investor-section">
       <h2 className="dash-section-title mb-4">Company & Investor Overview</h2>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        {/* Top 15 — horizontal bar with hyperlinked names */}
+        {/* Multi-round startups */}
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Top 15 Funded Companies</h3>
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Startups with Multiple Funding Rounds</h3>
           <ResponsiveContainer width="100%" height={520}>
-            <BarChart data={topCompanies} layout="vertical" barCategoryGap="14%" margin={{ left: -30, right: 10, top: 5, bottom: 5 }}>
+            <BarChart data={multiRoundStartups} layout="vertical" barCategoryGap="14%" margin={{ left: -30, right: 10, top: 5, bottom: 5 }}>
               <XAxis type="number" tickFormatter={(v) => formatUSD(v)} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <YAxis
                 dataKey="company"
@@ -93,9 +102,12 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
                 }}
                 tickLine={false} axisLine={false} width={120} mirror={false}
               />
-              <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-              <Bar dataKey="amount" radius={[0, 3, 3, 0]}>
-                {topCompanies.map((_, i) => (
+              <Tooltip
+                formatter={(v: number, name: string) => name === 'rounds' ? `${v} rounds` : formatUSD(v)}
+                contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }}
+              />
+              <Bar dataKey="amount" name="Total Funding" radius={[0, 3, 3, 0]}>
+                {multiRoundStartups.map((_, i) => (
                   <Cell key={i} fill={BLUE_SHADES[i % BLUE_SHADES.length]} />
                 ))}
               </Bar>
@@ -103,31 +115,41 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
           </ResponsiveContainer>
         </div>
 
-        {/* VC vs Other Investors comparison */}
-        <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Most Active Investors: VC vs Other</h3>
-          <ResponsiveContainer width="100%" height={450}>
-            <BarChart data={vcVsOther} barCategoryGap="20%" margin={{ left: 5, right: 5, top: 5, bottom: 80 }}>
-              <XAxis
-                dataKey="investor"
-                tick={({ x, y, payload }: any) => {
-                  const name = payload.value || '';
-                  return (
-                    <text x={x} y={y + 8} textAnchor="end" fill="#333" fontSize={9} fontFamily="Lato"
-                      transform={`rotate(-45, ${x}, ${y + 8})`}>
-                      {name}
-                    </text>
-                  );
-                }}
-                tickLine={false} axisLine={false} height={80} interval={0}
-              />
-              <YAxis tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-              <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-              <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
-              <Bar dataKey="VC" fill="#002D62" radius={[3, 3, 0, 0]} />
-              <Bar dataKey="Other" fill="#7EC8F5" radius={[3, 3, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
+        {/* Waffle chart: Where Does Capital Come From? */}
+        <div className="dash-card flex flex-col">
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Where Does Capital Come From?</h3>
+          <p className="text-xs mb-4" style={{ color: '#6c6c6c', fontFamily: 'Lato' }}>
+            Each square = 1% of total deals ({capitalSource.total} total)
+          </p>
+          <div className="flex-1 flex items-center justify-center">
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(10, 1fr)', gap: 3, width: 'fit-content' }}>
+              {waffleSquares.map((type, i) => (
+                <div
+                  key={i}
+                  style={{
+                    width: 28,
+                    height: 28,
+                    borderRadius: 3,
+                    background: type === 'global' ? GLOBAL_COLOR : LOCAL_COLOR,
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+          <div className="flex items-center justify-center gap-6 mt-4">
+            <div className="flex items-center gap-2">
+              <div style={{ width: 14, height: 14, borderRadius: 3, background: GLOBAL_COLOR }} />
+              <span style={{ fontSize: 12, fontFamily: 'Lato', color: '#333' }}>
+                Global: {capitalSource.globalPct}% ({capitalSource.globalCount} deals)
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div style={{ width: 14, height: 14, borderRadius: 3, background: LOCAL_COLOR }} />
+              <span style={{ fontSize: 12, fontFamily: 'Lato', color: '#333' }}>
+                Local: {capitalSource.localPct}% ({capitalSource.localCount} deals)
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
