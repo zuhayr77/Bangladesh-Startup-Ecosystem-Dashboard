@@ -10,7 +10,6 @@ interface FundingFlowChartProps {
 const DARK_BLUE = '#0C2D5A';
 const LIGHT_BLUE = '#B5E5F5';
 
-// Node colors
 const NODE_COLORS_SOURCE = [DARK_BLUE, LIGHT_BLUE];
 const NODE_COLORS_ROUND = [DARK_BLUE, '#1565C0', '#1976D2', '#2196F3', '#42A5F5', '#1E88E5', '#0D47A1', '#2962FF', '#64B5F6'];
 const NODE_COLORS_SECTOR = [DARK_BLUE, '#1565C0', '#1976D2', '#2196F3', '#42A5F5', '#1E88E5'];
@@ -95,7 +94,6 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
       }
     });
 
-    // Compute node totals from links
     const nodeValues: Record<number, number> = {};
     links.forEach(l => {
       nodeValues[l.source] = (nodeValues[l.source] || 0) + l.value;
@@ -113,8 +111,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
 
   return (
     <div style={{ background: 'hsl(207, 50%, 97%)', borderRadius: 12, padding: '24px 16px 16px', position: 'relative', border: '1px solid #e0e8f0' }}>
-      <h3 style={{ color: '#073763', fontSize: 14, fontFamily: 'Lato', fontWeight: 700, margin: '0 0 12px 16px' }}>Funding Flow</h3>
-      {/* Column headers - aligned with node positions using same margins as Sankey */}
+      <h3 style={{ color: '#073763', fontSize: 14, fontFamily: 'Lato', fontWeight: 700, margin: '0 0 12px 16px' }}>Investment Flow: Source → Round → Sector</h3>
       <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0 0 0 0', marginBottom: 4, marginLeft: 16, marginRight: 16 }}>
         <span style={{ color: '#073763', fontSize: 12, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const, width: 160, textAlign: 'left' }}>
           investment source
@@ -126,25 +123,13 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
           sector
         </span>
       </div>
-      {/* Hover tooltip */}
       {tooltipInfo && (
         <div style={{
-          position: 'absolute',
-          left: tooltipInfo.x + 16,
-          top: tooltipInfo.y - 10,
-          background: '#fff',
-          border: '1px solid #c8e6ff',
-          borderRadius: 8,
-          padding: '8px 12px',
-          fontFamily: 'Lato',
-          fontSize: 12,
-          boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
-          pointerEvents: 'none',
-          zIndex: 10,
+          position: 'absolute', left: tooltipInfo.x + 16, top: tooltipInfo.y - 10,
+          background: '#fff', border: '1px solid #c8e6ff', borderRadius: 8, padding: '8px 12px',
+          fontFamily: 'Lato', fontSize: 12, boxShadow: '0 2px 8px rgba(0,0,0,0.1)', pointerEvents: 'none', zIndex: 10,
         }}>
-          <p style={{ color: '#073763', fontWeight: 600, margin: 0 }}>
-            {tooltipInfo.source} → {tooltipInfo.target}
-          </p>
+          <p style={{ color: '#073763', fontWeight: 600, margin: 0 }}>{tooltipInfo.source} → {tooltipInfo.target}</p>
           <p style={{ color: '#1B4A8C', margin: '2px 0 0' }}>${tooltipInfo.value} Mn</p>
         </div>
       )}
@@ -163,32 +148,20 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
             const halfWidth = linkWidth / 2;
             return (
               <path
-                d={`
-                  M${sourceX},${sourceY - halfWidth}
-                  C${sourceControlX},${sourceY - halfWidth} ${targetControlX},${targetY - halfWidth} ${targetX},${targetY - halfWidth}
-                  L${targetX},${targetY + halfWidth}
-                  C${targetControlX},${targetY + halfWidth} ${sourceControlX},${sourceY + halfWidth} ${sourceX},${sourceY + halfWidth}
-                  Z
-                `}
-                fill={color}
-                fillOpacity={isHovered ? 1 : isDimmed ? 0.15 : 1}
-                stroke="none"
+                d={`M${sourceX},${sourceY - halfWidth} C${sourceControlX},${sourceY - halfWidth} ${targetControlX},${targetY - halfWidth} ${targetX},${targetY - halfWidth} L${targetX},${targetY + halfWidth} C${targetControlX},${targetY + halfWidth} ${sourceControlX},${sourceY + halfWidth} ${sourceX},${sourceY + halfWidth} Z`}
+                fill={color} fillOpacity={isHovered ? 1 : isDimmed ? 0.15 : 1} stroke="none"
                 style={{ cursor: 'pointer', transition: 'fill-opacity 0.2s, fill 0.2s' }}
                 onMouseEnter={(e) => {
                   setHoveredLink(index);
                   if (linkData) {
                     const rect = (e.target as SVGElement).closest('div')?.getBoundingClientRect();
-                    if (rect) {
-                      setTooltipInfo({ x: e.clientX - rect.left, y: e.clientY - rect.top, source: linkData.sourceName, target: linkData.targetName, value: linkData.value });
-                    }
+                    if (rect) setTooltipInfo({ x: e.clientX - rect.left, y: e.clientY - rect.top, source: linkData.sourceName, target: linkData.targetName, value: linkData.value });
                   }
                 }}
                 onMouseMove={(e) => {
                   if (linkData) {
                     const rect = (e.target as SVGElement).closest('div')?.getBoundingClientRect();
-                    if (rect) {
-                      setTooltipInfo({ x: e.clientX - rect.left, y: e.clientY - rect.top, source: linkData.sourceName, target: linkData.targetName, value: linkData.value });
-                    }
+                    if (rect) setTooltipInfo({ x: e.clientX - rect.left, y: e.clientY - rect.top, source: linkData.sourceName, target: linkData.targetName, value: linkData.value });
                   }
                 }}
                 onMouseLeave={() => { setHoveredLink(null); setTooltipInfo(null); }}
@@ -215,62 +188,23 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
                 <rect x={x} y={y} width={width} height={height} fill={fillColor} rx={3} stroke="none" />
                 {isRound && nodeTotal > 0 ? (
                   <>
-                    {/* White background box for round labels */}
-                    <rect
-                      x={x + width + 6}
-                      y={y + height / 2 - 16}
+                    <rect x={x + width + 6} y={y + height / 2 - 16}
                       width={Math.max(name.length * 7.5 + 16, (`$${nodeTotal} Mn`).length * 6.5 + 16)}
-                      height={32}
-                      rx={4}
-                      fill="white"
-                      stroke="#c8e6ff"
-                      strokeWidth={0.5}
-                      fillOpacity={0.95}
-                    />
-                    <text
-                      x={x + width + 12}
-                      y={y + height / 2 - 5}
-                      textAnchor="start"
-                      dominantBaseline="central"
-                      style={{ fontSize: 11, fontFamily: 'Lato', fontWeight: 700 }}
-                      fill="#073763"
-                    >
-                      {name}
-                    </text>
-                    <text
-                      x={x + width + 12}
-                      y={y + height / 2 + 9}
-                      textAnchor="start"
-                      dominantBaseline="central"
-                      style={{ fontSize: 10, fontFamily: 'Lato', fontWeight: 400 }}
-                      fill="#1B4A8C"
-                    >
-                      ${nodeTotal} Mn
-                    </text>
+                      height={32} rx={4} fill="white" stroke="#c8e6ff" strokeWidth={0.5} fillOpacity={0.95} />
+                    <text x={x + width + 12} y={y + height / 2 - 5} textAnchor="start" dominantBaseline="central"
+                      style={{ fontSize: 11, fontFamily: 'Lato', fontWeight: 700 }} fill="#073763">{name}</text>
+                    <text x={x + width + 12} y={y + height / 2 + 9} textAnchor="start" dominantBaseline="central"
+                      style={{ fontSize: 10, fontFamily: 'Lato', fontWeight: 400 }} fill="#1B4A8C">${nodeTotal} Mn</text>
                   </>
                 ) : (
                   <>
-                    <text
-                      x={isLeft ? x - 8 : x + width + 8}
-                      y={y + height / 2 - (nodeTotal > 0 ? 7 : 0)}
-                      textAnchor={isLeft ? 'end' : 'start'}
-                      dominantBaseline="central"
-                      style={{ fontSize: 12, fontFamily: 'Lato', fontWeight: 700 }}
-                      fill="#073763"
-                    >
-                      {name}
-                    </text>
+                    <text x={isLeft ? x - 8 : x + width + 8} y={y + height / 2 - (nodeTotal > 0 ? 7 : 0)}
+                      textAnchor={isLeft ? 'end' : 'start'} dominantBaseline="central"
+                      style={{ fontSize: 12, fontFamily: 'Lato', fontWeight: 700 }} fill="#073763">{name}</text>
                     {nodeTotal > 0 && (
-                      <text
-                        x={isLeft ? x - 8 : x + width + 8}
-                        y={y + height / 2 + 9}
-                        textAnchor={isLeft ? 'end' : 'start'}
-                        dominantBaseline="central"
-                        style={{ fontSize: 10, fontFamily: 'Lato', fontWeight: 400 }}
-                        fill="#1B4A8C"
-                      >
-                        ${nodeTotal} Mn
-                      </text>
+                      <text x={isLeft ? x - 8 : x + width + 8} y={y + height / 2 + 9}
+                        textAnchor={isLeft ? 'end' : 'start'} dominantBaseline="central"
+                        style={{ fontSize: 10, fontFamily: 'Lato', fontWeight: 400 }} fill="#1B4A8C">${nodeTotal} Mn</text>
                     )}
                   </>
                 )}

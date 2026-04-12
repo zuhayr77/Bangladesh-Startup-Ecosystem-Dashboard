@@ -1,19 +1,16 @@
-import { useState, useMemo } from "react";
-import { useSheetData, useAFAnalysis, useSheet17, getUniqueValues } from "@/hooks/useSheetData";
+import { useState, useMemo, useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { useSheetData, useAFAnalysis, getUniqueValues } from "@/hooks/useSheetData";
 import { FilterDropdown } from "@/components/dashboard/FilterDropdown";
 import { KPICards } from "@/components/dashboard/KPICards";
 import { FundingBarChart } from "@/components/dashboard/FundingBarChart";
 import { InvestmentSourceSection } from "@/components/dashboard/InvestmentSourceSection";
 import { SectorRoundSection } from "@/components/dashboard/SectorRoundSection";
 import { TrendGrowthSection } from "@/components/dashboard/TrendGrowthSection";
-import { MarketStructureSection } from "@/components/dashboard/MarketStructureSection";
 import { PortfolioAnalysis } from "@/components/dashboard/PortfolioAnalysis";
-import { CumulativeFundingChart } from "@/components/dashboard/CumulativeFundingChart";
 import { SegmentedStackedChart } from "@/components/dashboard/SegmentedStackedChart";
-import { AverageDealSizeChart } from "@/components/dashboard/AverageDealSizeChart";
 import { SectorTreemap } from "@/components/dashboard/SectorTreemap";
 import { AFAnalysisCharts } from "@/components/dashboard/AFAnalysisCharts";
-import { Sheet17Charts } from "@/components/dashboard/Sheet17Charts";
 import { CompanyInvestorSection } from "@/components/dashboard/CompanyInvestorSection";
 import { RoundSectorDeepDive } from "@/components/dashboard/RoundSectorDeepDive";
 import { FundingFlowChart } from "@/components/dashboard/FundingFlowChart";
@@ -21,7 +18,7 @@ import { FundingFlowChart } from "@/components/dashboard/FundingFlowChart";
 const Index = () => {
   const { data: allDeals, isLoading, error } = useSheetData();
   const { data: afData } = useAFAnalysis();
-  const { data: sheet17Deals } = useSheet17();
+  const location = useLocation();
 
   const [yearFilter, setYearFilter] = useState<string[]>([]);
   const [quarterFilter, setQuarterFilter] = useState<string[]>([]);
@@ -30,6 +27,18 @@ const Index = () => {
   const [sourceFilter, setSourceFilter] = useState<string[]>([]);
   const [investorTypeFilter, setInvestorTypeFilter] = useState<string[]>([]);
   const [showBkash, setShowBkash] = useState(true);
+
+  // Scroll to company-investor section when coming back from company profile
+  useEffect(() => {
+    const state = location.state as { scrollToSection?: string } | null;
+    if (state?.scrollToSection) {
+      setTimeout(() => {
+        document.getElementById(state.scrollToSection!)?.scrollIntoView({ behavior: 'smooth' });
+      }, 300);
+      // Clear the state
+      window.history.replaceState({}, document.title);
+    }
+  }, [location.state]);
 
   const filterOptions = useMemo(() => {
     if (!allDeals) return { years: [], quarters: [], sectors: [], rounds: [], sources: [], investorTypes: [] };
@@ -128,19 +137,12 @@ const Index = () => {
             </div>
           </div>
 
-          {/* Funding Composition */}
+          {/* Funding Composition — only Funding by Stage */}
           <div>
             <h2 className="dash-section-title mb-4">Funding Composition</h2>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <SegmentedStackedChart deals={filteredDeals} showBkash={showBkash} />
-              <CumulativeFundingChart deals={filteredDeals} showBkash={showBkash} />
-            </div>
-            <div className="mt-4">
-              <AverageDealSizeChart deals={filteredDeals} showBkash={showBkash} />
-            </div>
+            <SegmentedStackedChart deals={filteredDeals} showBkash={showBkash} />
           </div>
 
-          <MarketStructureSection deals={filteredDeals} showBkash={showBkash} />
           <CompanyInvestorSection deals={filteredDeals} showBkash={showBkash} />
           <FundingFlowChart deals={filteredDeals} showBkash={showBkash} />
           <RoundSectorDeepDive deals={filteredDeals} showBkash={showBkash} />
@@ -148,9 +150,6 @@ const Index = () => {
 
           {/* AF-Analysis Charts */}
           {afData && <AFAnalysisCharts data={afData} />}
-
-          {/* Sheet 17 Charts */}
-          {sheet17Deals && sheet17Deals.length > 0 && <Sheet17Charts deals={sheet17Deals} />}
         </div>
 
         {/* Data Source Note */}

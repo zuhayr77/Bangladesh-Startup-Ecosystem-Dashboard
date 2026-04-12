@@ -1,6 +1,6 @@
 import { Deal, formatUSD } from "@/hooks/useSheetData";
 import { useMemo } from "react";
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from "recharts";
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell, Legend } from "recharts";
 import { useNavigate } from "react-router-dom";
 
 interface CompanyInvestorProps {
@@ -30,23 +30,35 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
     return Object.entries(companies).sort((a, b) => b[1] - a[1]).slice(0, 15).map(([company, amount]) => ({ company, amount }));
   }, [filtered]);
 
-  const topInvestors = useMemo(() => {
-    const investors: Record<string, { count: number; companies: Set<string> }> = {};
+  // VC vs Other investor comparison
+  const vcVsOther = useMemo(() => {
+    const vcData: Record<string, number> = {};
+    const otherData: Record<string, number> = {};
     filtered.forEach((d) => {
       if (!d.leadInvestor) return;
       const name = displayInvestorName(d.leadInvestor);
-      if (!investors[name]) investors[name] = { count: 0, companies: new Set() };
-      investors[name].count++;
-      investors[name].companies.add(d.company);
+      if (d.investorType === 'VC') {
+        vcData[name] = (vcData[name] || 0) + 1;
+      } else {
+        otherData[name] = (otherData[name] || 0) + 1;
+      }
     });
-    return Object.entries(investors).sort((a, b) => b[1].count - a[1].count).slice(0, 12).map(([investor, data]) => ({ investor, count: data.count }));
+    const topVC = Object.entries(vcData).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    const topOther = Object.entries(otherData).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    
+    const allNames = [...new Set([...topVC.map(([n]) => n), ...topOther.map(([n]) => n)])];
+    return allNames.map(name => ({
+      investor: name.length > 16 ? name.slice(0, 14) + '…' : name,
+      VC: vcData[name] || 0,
+      Other: otherData[name] || 0,
+    })).sort((a, b) => (b.VC + b.Other) - (a.VC + a.Other)).slice(0, 12);
   }, [filtered]);
 
   return (
-    <div>
+    <div id="company-investor-section">
       <h2 className="dash-section-title mb-4">Company & Investor Overview</h2>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        {/* Top 15 — horizontal bar with hyperlinked names, Y axis at left edge */}
+        {/* Top 15 — horizontal bar with hyperlinked names */}
         <div className="dash-card">
           <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Top 15 Funded Companies</h3>
           <ResponsiveContainer width="100%" height={520}>
@@ -57,48 +69,29 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
                 type="category"
                 tick={({ x, y, payload }: any) => {
                   const name = payload.value || '';
-                  // Split into 2 lines if > 18 chars
                   if (name.length > 10) {
                     const mid = name.lastIndexOf(' ', 12);
                     const splitAt = mid > 4 ? mid : 10;
                     const line1 = name.slice(0, splitAt);
                     const line2 = name.slice(splitAt).trim();
                     return (
-                      <text
-                        x={x}
-                        y={y}
-                        textAnchor="end"
-                        fill="#1B4A8C"
-                        fontSize={11}
-                        fontFamily="Lato"
+                      <text x={x} y={y} textAnchor="end" fill="#1B4A8C" fontSize={11} fontFamily="Lato"
                         style={{ cursor: 'pointer', textDecoration: 'underline' }}
-                        onClick={() => navigate(`/company/${encodeURIComponent(payload.value)}`)}
-                      >
+                        onClick={() => navigate(`/company/${encodeURIComponent(payload.value)}`)}>
                         <tspan x={x} dy={-3}>{line1}</tspan>
                         <tspan x={x} dy={12}>{line2.length > 20 ? line2.slice(0, 18) + '…' : line2}</tspan>
                       </text>
                     );
                   }
                   return (
-                    <text
-                      x={x}
-                      y={y}
-                      dy={4}
-                      textAnchor="end"
-                      fill="#1B4A8C"
-                      fontSize={11}
-                      fontFamily="Lato"
+                    <text x={x} y={y} dy={4} textAnchor="end" fill="#1B4A8C" fontSize={11} fontFamily="Lato"
                       style={{ cursor: 'pointer', textDecoration: 'underline' }}
-                      onClick={() => navigate(`/company/${encodeURIComponent(payload.value)}`)}
-                    >
+                      onClick={() => navigate(`/company/${encodeURIComponent(payload.value)}`)}>
                       {name}
                     </text>
                   );
                 }}
-                tickLine={false}
-                axisLine={false}
-                width={120}
-                mirror={false}
+                tickLine={false} axisLine={false} width={120} mirror={false}
               />
               <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Bar dataKey="amount" radius={[0, 3, 3, 0]}>
@@ -110,42 +103,29 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
           </ResponsiveContainer>
         </div>
 
-        {/* Most Active Investors — vertical bar with angled x-axis names */}
+        {/* VC vs Other Investors comparison */}
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Most Active Lead Investors</h3>
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Most Active Investors: VC vs Other</h3>
           <ResponsiveContainer width="100%" height={450}>
-            <BarChart data={topInvestors} barCategoryGap="20%" margin={{ left: 5, right: 5, top: 5, bottom: 80 }}>
+            <BarChart data={vcVsOther} barCategoryGap="20%" margin={{ left: 5, right: 5, top: 5, bottom: 80 }}>
               <XAxis
                 dataKey="investor"
                 tick={({ x, y, payload }: any) => {
                   const name = payload.value || '';
-                  const truncated = name.length > 16 ? name.slice(0, 14) + '…' : name;
                   return (
-                    <text
-                      x={x}
-                      y={y + 8}
-                      textAnchor="end"
-                      fill="#333"
-                      fontSize={9}
-                      fontFamily="Lato"
-                      transform={`rotate(-45, ${x}, ${y + 8})`}
-                    >
-                      {truncated}
+                    <text x={x} y={y + 8} textAnchor="end" fill="#333" fontSize={9} fontFamily="Lato"
+                      transform={`rotate(-45, ${x}, ${y + 8})`}>
+                      {name}
                     </text>
                   );
                 }}
-                tickLine={false}
-                axisLine={false}
-                height={80}
-                interval={0}
+                tickLine={false} axisLine={false} height={80} interval={0}
               />
               <YAxis tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-              <Bar dataKey="count" radius={[3, 3, 0, 0]}>
-                {topInvestors.map((_, i) => (
-                  <Cell key={i} fill={BLUE_SHADES[i % BLUE_SHADES.length]} />
-                ))}
-              </Bar>
+              <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
+              <Bar dataKey="VC" fill="#002D62" radius={[3, 3, 0, 0]} />
+              <Bar dataKey="Other" fill="#7EC8F5" radius={[3, 3, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>

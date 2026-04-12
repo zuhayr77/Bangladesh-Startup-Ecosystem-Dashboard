@@ -69,6 +69,11 @@ export function SegmentedStackedChart({ deals, showBkash }: SegmentedStackedChar
           <Bar dataKey="Early Stage" stackId="a" fill={STAGE_COLORS['Early Stage']} radius={[3, 3, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
+      <p className="mt-3 text-xs italic" style={{ color: '#6c6c6c', fontFamily: 'Lato', lineHeight: 1.5 }}>
+        <strong>Note:</strong> Early Stage includes Grant, Pre-Seed, and Seed rounds — typically first-time capital for validation and MVP development. 
+        Growth Stage covers Pre-Series A and Series A — capital for scaling operations and market expansion. 
+        Late Stage includes Series B+, M&A, Debt, and other rounds — capital for mature companies pursuing market dominance or exits.
+      </p>
     </div>
   );
 }
