@@ -79,14 +79,14 @@ export function InvestmentSourceSection({ deals, showBkash }: InvestmentSourcePr
             </thead>
             <tbody>
               {investorTypeBreakdown.map((row, i) => (
-                <tr key={row.type} className="dash-hoverable transition-colors cursor-default" style={{ borderBottom: '1px solid #e0e8f0', background: i % 2 === 0 ? '#f0f6fb' : '#fff' }}>
+                <tr key={row.type} className="transition-colors cursor-default" style={{ borderBottom: '1px solid #e0e8f0', background: i % 2 === 0 ? '#f0f6fb' : '#fff' }}>
                   <td className="py-1.5" style={{ color: '#333', fontSize: 12 }}>{row.type}</td>
                   <td className="py-1.5 text-right font-medium" style={{ color: '#0c2a4b', fontSize: 12 }}>{formatUSD(row.volume)}</td>
                   <td className="py-1.5 text-right">
                     <div className="flex items-center justify-end gap-2">
                       <span style={{ color: '#333', fontSize: 12 }}>{row.count}</span>
-                      <div className="w-16 h-2 rounded-full overflow-hidden" style={{ background: '#e6f8ff' }}>
-                        <div className="h-full rounded-full" style={{ width: `${(row.count / maxCount) * 100}%`, background: 'linear-gradient(90deg, #1B4A8C, #4A9BE8)' }} />
+                    <div className="w-16 h-2 rounded-full overflow-hidden" style={{ background: '#e6f8ff' }}>
+                        <div className="h-full rounded-full count-bar-mini" style={{ width: `${(row.count / maxCount) * 100}%`, background: 'linear-gradient(90deg, #1B4A8C, #4A9BE8)' }} />
                       </div>
                     </div>
                   </td>
