@@ -255,11 +255,11 @@
   /* Count bar mini hover */
   .count-bar-mini {
     transition: transform 0.2s ease-out;
-    transform-origin: left center;
+    transform-origin: center center;
     cursor: pointer;
   }
   .count-bar-mini:hover {
-    transform: scaleX(1.15) scaleY(1.8);
+    transform: scale(1.15);
   }
 
   .dash-bkash-btn {

@@ -224,7 +224,7 @@ const CompanyProfile = () => {
               {description && (
                 <p className="mt-1.5" style={{ color: '#333', fontFamily: 'Lato', fontSize: 13, lineHeight: 1.5 }}>{description}</p>
               )}
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 mt-3" style={{ fontSize: 12, fontFamily: 'Lato', color: '#333' }}>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1 mt-3" style={{ fontSize: 12, fontFamily: 'Lato', color: '#333' }}>
                 {foundedYear && <span className="flex items-center gap-1.5"><IconCalendar /> Founded: {foundedYear}</span>}
                 {sectorDisplay && <span className="flex items-center gap-1.5"><IconSector /> {sectorDisplay}</span>}
                 {stageDisplay && <span className="flex items-center gap-1.5"><IconStage /> {stageDisplay}</span>}
