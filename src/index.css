@@ -185,9 +185,9 @@
     background: hsl(var(--dash-blue-ice)) !important;
   }
 
-  /* Recharts bar hover: scale up + white outline */
+  /* Recharts bar hover: scale up + white outline, no grey cursor */
   .recharts-bar-rectangle {
-    transition: transform 0.15s ease, filter 0.15s ease;
+    transition: transform 0.2s ease, filter 0.2s ease;
     transform-origin: center;
   }
   .recharts-bar-rectangle:hover rect,
@@ -197,7 +197,11 @@
     filter: brightness(1.08);
   }
   .recharts-bar-rectangle:hover {
-    transform: scale(1.04);
+    transform: scale(1.05);
+  }
+  /* Hide the grey cursor overlay on bar charts */
+  .recharts-tooltip-cursor {
+    display: none !important;
   }
   /* Pie sector hover */
   .recharts-pie-sector {
