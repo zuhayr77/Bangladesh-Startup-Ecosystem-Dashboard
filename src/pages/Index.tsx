@@ -20,6 +20,7 @@ const Index = () => {
   const { data: allDeals, isLoading, error } = useSheetData();
   const { data: afData } = useAFAnalysis();
   const location = useLocation();
+  useChartHover();
 
   const [yearFilter, setYearFilter] = useState<string[]>([]);
   const [quarterFilter, setQuarterFilter] = useState<string[]>([]);
