@@ -1,5 +1,5 @@
 import { Deal, formatUSD } from "@/hooks/useSheetData";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from "recharts";
 import { useNavigate } from "react-router-dom";
 
