@@ -142,7 +142,8 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
               dataKey="y"
               name="Funding (Mn)"
               scale="log"
-              domain={['auto', 'auto']}
+              domain={[0.5, 800]}
+              ticks={[1, 5, 10, 50, 100, 200, 700]}
               tickFormatter={(v: number) => `$${Math.round(v)} Mn`}
               tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }}
               tickLine={false}
