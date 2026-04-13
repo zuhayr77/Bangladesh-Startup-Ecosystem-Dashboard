@@ -68,7 +68,7 @@ export function AFAnalysisCharts({ data }: AFAnalysisChartsProps) {
               <Tooltip formatter={(v: number) => `${v}%`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
               <Bar dataKey="VC" fill="#073763" radius={[0, 3, 3, 0]} barSize={12} />
-              <Bar dataKey="Other" fill="#ADD8E6" radius={[0, 3, 3, 0]} barSize={12} />
+              <Bar dataKey="Other" fill="#bbf2ff" radius={[0, 3, 3, 0]} barSize={12} />
             </BarChart>
           </ResponsiveContainer>
         </div>

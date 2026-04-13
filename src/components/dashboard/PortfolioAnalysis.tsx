@@ -118,7 +118,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
               <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
               <Bar dataKey="count" name="Deal Count" fill="#073763" radius={[0, 3, 3, 0]} barSize={14} />
-              <Bar dataKey="funding" name="Funding ($Mn)" fill="#ADD8E6" radius={[0, 3, 3, 0]} barSize={14} />
+              <Bar dataKey="funding" name="Funding ($Mn)" fill="#bbf2ff" radius={[0, 3, 3, 0]} barSize={14} />
             </BarChart>
           </ResponsiveContainer>
         </div>
