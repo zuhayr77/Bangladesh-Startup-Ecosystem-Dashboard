@@ -8,7 +8,7 @@ interface TrendGrowthProps {
 }
 
 const GLOBAL_COLOR = '#073763';
-const LOCAL_COLOR = '#bbf2ff';
+const LOCAL_COLOR = '#7BAED4';
 
 export function TrendGrowthSection({ deals, showBkash }: TrendGrowthProps) {
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
@@ -44,14 +44,11 @@ export function TrendGrowthSection({ deals, showBkash }: TrendGrowthProps) {
 
   return (
     <div className="dash-card">
-      <h3 className="text-sm font-semibold mb-2 font-body" style={{ color: '#073763' }}>Funding by Investment Source Over Time</h3>
-      <p className="text-xs mb-4" style={{ color: '#6c6c6c', fontFamily: 'Lato' }}>
-        Global vs local funding breakdown by year
-      </p>
+      <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#073763' }}>Funding by Investment Source Over Time</h3>
       <ResponsiveContainer width="100%" height={300}>
         <BarChart data={sourceByYear} barCategoryGap="20%" margin={{ top: 20, right: 10, left: 0, bottom: 0 }}>
           <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
-          <YAxis tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+          <YAxis tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} domain={[0, 500]} />
           <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
           <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
           <Bar dataKey="Global" stackId="a" fill={GLOBAL_COLOR} />

@@ -33,7 +33,7 @@ export function AFAnalysisCharts({ data }: AFAnalysisChartsProps) {
       .slice(0, 10)
       .map(([sector, vals]) => ({
         sector,
-        VC: Math.round(vals.vc * 100) / 100,
+        'Venture Capital': Math.round(vals.vc * 100) / 100,
         Other: Math.round(vals.other * 100) / 100,
       }));
   }, [data.sectors]);
@@ -58,27 +58,24 @@ export function AFAnalysisCharts({ data }: AFAnalysisChartsProps) {
     <div>
       <h2 className="dash-section-title mb-4">Venture Capital Overview</h2>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        {/* Sector-Level VC Participation */}
+        {/* Sector-Level Venture Capital Participation */}
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#073763' }}>Sector-Level VC Participation</h3>
+          <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#073763' }}>Sector-Level Venture Capital Participation</h3>
           <ResponsiveContainer width="100%" height={380}>
             <BarChart data={vcVsSectorBar} layout="vertical" barCategoryGap="18%">
               <XAxis type="number" tickFormatter={(v) => `${v}%`} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <YAxis dataKey="sector" type="category" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#333' }} tickLine={false} axisLine={false} width={260} />
               <Tooltip formatter={(v: number) => `${v}%`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
-              <Bar dataKey="VC" fill="#073763" radius={[0, 3, 3, 0]} barSize={12} />
+              <Bar dataKey="Venture Capital" fill="#073763" radius={[0, 3, 3, 0]} barSize={12} />
               <Bar dataKey="Other" fill="#bbf2ff" radius={[0, 3, 3, 0]} barSize={12} />
             </BarChart>
           </ResponsiveContainer>
         </div>
 
-        {/* Where VCs Deploy Capital — donut */}
+        {/* Where Venture Capital Deploys */}
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-1 font-body" style={{ color: '#073763' }}>Where VCs Deploy Capital</h3>
-          <p className="text-xs mb-3" style={{ color: '#6c6c6c', fontFamily: 'Lato', lineHeight: 1.4 }}>
-            Over half of all VC capital went to Series B+ rounds — showing a bias toward scaling over seeding.
-          </p>
+          <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#073763' }}>Where Venture Capital Deploys</h3>
           <div className="flex items-start gap-4">
             <ResponsiveContainer width="55%" height={300}>
               <PieChart>

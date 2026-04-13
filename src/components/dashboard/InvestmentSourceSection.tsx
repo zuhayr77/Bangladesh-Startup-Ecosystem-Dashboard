@@ -50,6 +50,16 @@ export function InvestmentSourceSection({ deals, showBkash }: InvestmentSourcePr
 
   const maxCount = useMemo(() => Math.max(...investorTypeBreakdown.map((d) => d.count)), [investorTypeBreakdown]);
 
+  // Generate gradient colors for count bars (dark to light blue)
+  const getCountBarGradient = (index: number, total: number) => {
+    const colors = [
+      '#073763', '#0c4a87', '#1a6bb5', '#2E6EB5', '#4A9BE8',
+      '#7EC8F5', '#90CAF9', '#aee8fb', '#bbf2ff', '#d1e9ff',
+    ];
+    const idx = Math.min(index, colors.length - 1);
+    return colors[idx];
+  };
+
   return (
     <div>
       <h2 className="dash-section-title mb-4">Investment Source Analysis</h2>
@@ -80,13 +90,13 @@ export function InvestmentSourceSection({ deals, showBkash }: InvestmentSourcePr
             <tbody>
               {investorTypeBreakdown.map((row, i) => (
                 <tr key={row.type} className="transition-colors cursor-default" style={{ borderBottom: '1px solid #e0e8f0', background: i % 2 === 0 ? '#f0f6fb' : '#fff' }}>
-                  <td className="py-1.5" style={{ color: '#333', fontSize: 12 }}>{row.type}</td>
+                  <td className="py-1.5 font-medium" style={{ color: '#073763', fontSize: 12 }}>{row.type}</td>
                   <td className="py-1.5 text-right font-medium" style={{ color: '#073763', fontSize: 12 }}>{formatUSD(row.volume)}</td>
                   <td className="py-1.5 text-right">
                     <div className="flex items-center justify-end gap-2">
-                      <span style={{ color: '#333', fontSize: 12 }}>{row.count}</span>
+                      <span style={{ color: '#073763', fontSize: 12, fontWeight: 500 }}>{row.count}</span>
                     <div className="w-16 h-2 rounded-full overflow-hidden" style={{ background: '#e6f8ff' }}>
-                        <div className="h-full rounded-full count-bar-mini" style={{ width: `${(row.count / maxCount) * 100}%`, background: 'linear-gradient(90deg, #073763, #ADD8E6)' }} />
+                        <div className="h-full rounded-full count-bar-mini" style={{ width: `${(row.count / maxCount) * 100}%`, background: getCountBarGradient(i, investorTypeBreakdown.length) }} />
                       </div>
                     </div>
                   </td>
