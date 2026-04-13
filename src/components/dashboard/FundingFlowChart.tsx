@@ -7,8 +7,8 @@ interface FundingFlowChartProps {
   showBkash: boolean;
 }
 
-const DARK_BLUE = '#0C2D5A';
-const LIGHT_BLUE = '#B5E5F5';
+const DARK_BLUE = '#073763';
+const LIGHT_BLUE = '#ADD8E6';
 
 const NODE_COLORS_SOURCE = [DARK_BLUE, LIGHT_BLUE];
 const NODE_COLORS_ROUND = [DARK_BLUE, '#1565C0', '#1976D2', '#2196F3', '#42A5F5', '#1E88E5', '#0D47A1', '#2962FF', '#64B5F6'];

@@ -8,12 +8,12 @@ interface RoundSectorDeepDiveProps {
 }
 
 const ROUND_COLORS: Record<string, string> = {
-  'Grant': '#7EC8F5',
-  'Pre-Seed': '#aee8fb',
+  'Grant': '#ADD8E6',
+  'Pre-Seed': '#90CAF9',
   'Seed': '#4A9BE8',
   'Pre-Series A': '#2E6EB5',
   'Series A': '#1B4A8C',
-  'Series B+': '#002D62',
+  'Series B+': '#073763',
   'M&A': '#f4a261',
   'Debt': '#374151',
   'Unknown': '#9CA3AF',
@@ -50,7 +50,7 @@ export function RoundSectorDeepDive({ deals, showBkash }: RoundSectorDeepDivePro
 
   return (
     <div className="dash-card">
-      <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Round-Level Funding Over Time</h3>
+      <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#073763' }}>Round-Level Funding Over Time</h3>
       <ResponsiveContainer width="100%" height={300}>
         <BarChart data={roundByYear} barCategoryGap="20%" margin={{ top: 20, right: 10, left: 10, bottom: 5 }}>
           <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />

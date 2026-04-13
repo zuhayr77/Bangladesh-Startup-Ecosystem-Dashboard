@@ -9,8 +9,8 @@ interface InvestmentSourceProps {
   showBkash: boolean;
 }
 
-const GLOBAL_COLOR = '#002d62';
-const LOCAL_COLOR = '#4A9BE8';
+const GLOBAL_COLOR = '#073763';
+const LOCAL_COLOR = '#ADD8E6';
 
 export function InvestmentSourceSection({ deals, showBkash }: InvestmentSourceProps) {
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
@@ -55,7 +55,7 @@ export function InvestmentSourceSection({ deals, showBkash }: InvestmentSourcePr
       <h2 className="dash-section-title mb-4">Investment Source Analysis</h2>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Investment Origin by Round</h3>
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#073763' }}>Investment Origin by Round</h3>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={splitByRound} layout="vertical" barCategoryGap="18%">
               <XAxis type="number" tickFormatter={(v) => `${v}%`} domain={[0, 100]} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
@@ -68,7 +68,7 @@ export function InvestmentSourceSection({ deals, showBkash }: InvestmentSourcePr
         </div>
 
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Investor Type Breakdown</h3>
+          <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#073763' }}>Investor Type Breakdown</h3>
           <table className="w-full text-sm font-body">
             <thead>
               <tr style={{ borderBottom: '1px solid #e0e8f0' }}>
@@ -81,12 +81,12 @@ export function InvestmentSourceSection({ deals, showBkash }: InvestmentSourcePr
               {investorTypeBreakdown.map((row, i) => (
                 <tr key={row.type} className="transition-colors cursor-default" style={{ borderBottom: '1px solid #e0e8f0', background: i % 2 === 0 ? '#f0f6fb' : '#fff' }}>
                   <td className="py-1.5" style={{ color: '#333', fontSize: 12 }}>{row.type}</td>
-                  <td className="py-1.5 text-right font-medium" style={{ color: '#0c2a4b', fontSize: 12 }}>{formatUSD(row.volume)}</td>
+                  <td className="py-1.5 text-right font-medium" style={{ color: '#073763', fontSize: 12 }}>{formatUSD(row.volume)}</td>
                   <td className="py-1.5 text-right">
                     <div className="flex items-center justify-end gap-2">
                       <span style={{ color: '#333', fontSize: 12 }}>{row.count}</span>
                     <div className="w-16 h-2 rounded-full overflow-hidden" style={{ background: '#e6f8ff' }}>
-                        <div className="h-full rounded-full count-bar-mini" style={{ width: `${(row.count / maxCount) * 100}%`, background: 'linear-gradient(90deg, #1B4A8C, #4A9BE8)' }} />
+                        <div className="h-full rounded-full count-bar-mini" style={{ width: `${(row.count / maxCount) * 100}%`, background: 'linear-gradient(90deg, #073763, #ADD8E6)' }} />
                       </div>
                     </div>
                   </td>

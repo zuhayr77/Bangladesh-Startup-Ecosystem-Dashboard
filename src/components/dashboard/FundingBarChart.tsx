@@ -9,13 +9,14 @@ interface FundingBarChartProps {
   showBkash: boolean;
 }
 
+const DARK_BLUE = '#073763';
+const LIGHT_BLUE = '#ADD8E6';
+
 const formatAxis = (val: number) => {
   if (val >= 1_000_000) return `${Math.round(val / 1_000_000)} Mn`;
   if (val >= 1_000) return `${Math.round(val / 1_000)}k`;
   return val.toString();
 };
-
-const formatTooltip = (val: number) => `$${val.toLocaleString()}`;
 
 const formatLabel = (val: number) => {
   if (val >= 1_000_000) return `$${Math.round(val / 1_000_000)} Mn`;
@@ -44,17 +45,17 @@ export function FundingBarChart({ deals, showBkash }: FundingBarChartProps) {
 
   return (
     <div className="dash-card">
-      <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: 'hsl(var(--dash-navy))' }}>Annual Startup Funding Raised</h3>
+      <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#073763' }}>Annual Startup Funding Raised</h3>
       <ResponsiveContainer width="100%" height={300}>
         <BarChart data={data} barCategoryGap="20%" margin={{ top: 20, right: 5, bottom: 0, left: 0 }}>
           <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={{ stroke: '#e0e8f0' }} />
           <YAxis tickFormatter={formatAxis} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} domain={[0, 500_000_000]} ticks={[0, 100_000_000, 200_000_000, 300_000_000, 400_000_000, 500_000_000]} />
-          <Bar dataKey="base" stackId="a" fill="#021b3b" name="Funding" radius={[0, 0, 0, 0]}>
-            {!showBkash && <LabelList dataKey="total" position="top" formatter={formatLabel} style={{ fontSize: 9, fontFamily: 'Lato', fill: '#0c2a4b' }} />}
+          <Bar dataKey="base" stackId="a" fill={DARK_BLUE} name="Funding" radius={[0, 0, 0, 0]}>
+            {!showBkash && <LabelList dataKey="total" position="top" formatter={formatLabel} style={{ fontSize: 9, fontFamily: 'Lato', fill: '#073763' }} />}
           </Bar>
           {showBkash && (
-            <Bar dataKey="bkash" stackId="a" fill="#aee8fb" name="bKash-SoftBank" radius={[2, 2, 0, 0]}>
-              <LabelList dataKey="total" position="top" formatter={formatLabel} style={{ fontSize: 9, fontFamily: 'Lato', fill: '#0c2a4b' }} />
+            <Bar dataKey="bkash" stackId="a" fill={LIGHT_BLUE} name="bKash-SoftBank" radius={[2, 2, 0, 0]}>
+              <LabelList dataKey="total" position="top" formatter={formatLabel} style={{ fontSize: 9, fontFamily: 'Lato', fill: '#073763' }} />
             </Bar>
           )}
         </BarChart>

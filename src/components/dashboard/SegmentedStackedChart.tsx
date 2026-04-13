@@ -10,9 +10,9 @@ interface SegmentedStackedChartProps {
 }
 
 const STAGE_COLORS: Record<string, string> = {
-  'Early Stage': '#7EC8F5',
+  'Early Stage': '#ADD8E6',
   'Growth Stage': '#2E6EB5',
-  'Late Stage': '#002D62',
+  'Late Stage': '#073763',
 };
 
 export function SegmentedStackedChart({ deals, showBkash }: SegmentedStackedChartProps) {
@@ -57,7 +57,7 @@ export function SegmentedStackedChart({ deals, showBkash }: SegmentedStackedChar
 
   return (
     <div className="dash-card">
-      <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Funding by Stage</h3>
+      <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#073763' }}>Funding by Stage</h3>
       <ResponsiveContainer width="100%" height={350}>
         <BarChart data={data} barCategoryGap="25%" margin={{ top: 20, right: 10, bottom: 0, left: 0 }}>
           <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
