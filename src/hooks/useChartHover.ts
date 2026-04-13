@@ -2,8 +2,8 @@ import { useEffect } from "react";
 
 /**
  * Adds hover effects to chart elements:
- * - Bar charts: color change only (no scale) + pointer cursor
- * - Pie/donut, bubbles, treemap, waffle: scale + pointer cursor
+ * - All charts (bars, pie, bubbles, treemap, waffle): subtle scale + pointer cursor
+ * - Bars scale as a group (stacked bars enlarge together)
  */
 export function useChartHover() {
   useEffect(() => {
@@ -19,6 +19,7 @@ export function useChartHover() {
     ];
 
     const SCALE = 1.04;
+    const BAR_SCALE = 1.02;
 
     const getScaleTarget = (el: Element): SVGGElement | null => {
       for (const sel of SCALE_SELECTORS) {
@@ -37,7 +38,7 @@ export function useChartHover() {
     };
 
     let currentScaleTargets: SVGGElement[] = [];
-    let currentBarTargets: { el: SVGGElement; origFill: string }[] = [];
+    let currentBarTargets: SVGGElement[] = [];
 
     const clearScale = () => {
       currentScaleTargets.forEach(t => t.removeAttribute("transform"));
@@ -45,14 +46,11 @@ export function useChartHover() {
     };
 
     const clearBars = () => {
-      currentBarTargets.forEach(({ el, origFill }) => {
-        const path = el.querySelector('path') || el.querySelector('rect');
-        if (path) path.setAttribute('fill', origFill);
-      });
+      currentBarTargets.forEach(t => t.removeAttribute("transform"));
       currentBarTargets = [];
     };
 
-    const applyScale = (target: SVGGElement) => {
+    const applyScale = (target: SVGGElement, scale: number) => {
       try {
         const bbox = (target as any).getBBox?.();
         if (bbox && bbox.width > 0 && bbox.height > 0) {
@@ -60,26 +58,13 @@ export function useChartHover() {
           const cy = bbox.y + bbox.height / 2;
           target.setAttribute(
             "transform",
-            `translate(${cx}, ${cy}) scale(${SCALE}) translate(${-cx}, ${-cy})`
+            `translate(${cx}, ${cy}) scale(${scale}) translate(${-cx}, ${-cy})`
           );
         }
       } catch {
         // getBBox can throw if element is not rendered
       }
       target.style.cursor = "pointer";
-    };
-
-    // Lighten a hex color for hover
-    const lightenColor = (hex: string): string => {
-      // Simple approach: blend with white
-      const r = parseInt(hex.slice(1, 3), 16);
-      const g = parseInt(hex.slice(3, 5), 16);
-      const b = parseInt(hex.slice(5, 7), 16);
-      const factor = 0.3;
-      const nr = Math.min(255, Math.round(r + (255 - r) * factor));
-      const ng = Math.min(255, Math.round(g + (255 - g) * factor));
-      const nb = Math.min(255, Math.round(b + (255 - b) * factor));
-      return `#${nr.toString(16).padStart(2, '0')}${ng.toString(16).padStart(2, '0')}${nb.toString(16).padStart(2, '0')}`;
     };
 
     const getBarGroupAtIndex = (target: SVGGElement): SVGGElement[] => {
@@ -108,18 +93,13 @@ export function useChartHover() {
 
       // Check for bar first
       const barTarget = getBarTarget(el);
-      if (barTarget && !currentBarTargets.some(b => b.el === barTarget)) {
+      if (barTarget && !currentBarTargets.includes(barTarget)) {
         clearBars();
         const group = getBarGroupAtIndex(barTarget);
         group.forEach(t => {
-          const path = t.querySelector('path') || t.querySelector('rect');
-          if (path) {
-            const origFill = path.getAttribute('fill') || '#002D62';
-            currentBarTargets.push({ el: t, origFill });
-            path.setAttribute('fill', lightenColor(origFill));
-          }
-          t.style.cursor = "pointer";
+          applyScale(t, BAR_SCALE);
         });
+        currentBarTargets = group;
         return;
       }
 
@@ -128,14 +108,14 @@ export function useChartHover() {
       if (scaleTarget && !currentScaleTargets.includes(scaleTarget)) {
         clearScale();
         currentScaleTargets = [scaleTarget];
-        applyScale(scaleTarget);
+        applyScale(scaleTarget, SCALE);
       }
     };
 
     const handleMouseOut = (e: MouseEvent) => {
       const el = e.target as Element;
       const barTarget = getBarTarget(el);
-      if (barTarget && currentBarTargets.some(b => b.el === barTarget)) {
+      if (barTarget && currentBarTargets.includes(barTarget)) {
         clearBars();
       }
       const scaleTarget = getScaleTarget(el);
