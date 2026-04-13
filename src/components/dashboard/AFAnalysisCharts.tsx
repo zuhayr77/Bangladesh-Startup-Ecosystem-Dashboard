@@ -14,7 +14,7 @@ const ROUND_COLORS: Record<string, string> = {
   'Series A': '#0c4a87',
   'Pre-Series A': '#1a6bb5',
   'Seed': '#3a8fd4',
-  'Pre-Seed': '#ADD8E6',
+  'Pre-Seed': '#bbf2ff',
   'Grant': '#d1e9ff',
 };
 

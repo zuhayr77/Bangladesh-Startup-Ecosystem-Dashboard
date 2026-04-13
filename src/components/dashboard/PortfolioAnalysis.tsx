@@ -12,7 +12,7 @@ const SECTOR_COLORS: Record<string, string> = {
   'Ecommerce & Retail': '#1B4A8C',
   'Logistics & Mobility': '#2E6EB5',
   'Healthcare': '#4A9BE8',
-  'Software, Technology & Enterprise Solutions': '#ADD8E6',
+  'Software, Technology & Enterprise Solutions': '#bbf2ff',
   'Consumer Services': '#374151',
   'Education': '#0c2a4b',
   'Food & Agriculture': '#9CA3AF',
@@ -27,7 +27,7 @@ const SECTOR_COLORS: Record<string, string> = {
 
 const BLUE_SHADES = [
   '#073763', '#0c2a4b', '#1B4A8C', '#2E6EB5', '#4A9BE8',
-  '#ADD8E6', '#90CAF9', '#b0d9f7', '#c8e6ff', '#d1e9ff',
+  '#bbf2ff', '#90CAF9', '#b0d9f7', '#c8e6ff', '#d1e9ff',
 ];
 
 export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) {
