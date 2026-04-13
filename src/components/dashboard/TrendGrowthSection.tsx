@@ -8,7 +8,7 @@ interface TrendGrowthProps {
 }
 
 const GLOBAL_COLOR = '#073763';
-const LOCAL_COLOR = '#7BAED4';
+const LOCAL_COLOR = '#bbf2ff';
 
 export function TrendGrowthSection({ deals, showBkash }: TrendGrowthProps) {
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
