@@ -57,8 +57,8 @@ export function RoundSectorDeepDive({ deals, showBkash }: RoundSectorDeepDivePro
           <YAxis tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} domain={[0, 500]} />
           <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
           <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
-          {allRounds.map((r) => (
-            <Bar key={r} dataKey={r} stackId="a" fill={ROUND_COLORS[r] || '#1B4A8C'} />
+          {allRounds.map((r, i) => (
+            <Bar key={r} dataKey={r} stackId="a" fill={ROUND_COLORS[r] || '#1B4A8C'} radius={i === allRounds.length - 1 ? [3, 3, 0, 0] : [0, 0, 0, 0]} />
           ))}
         </BarChart>
       </ResponsiveContainer>

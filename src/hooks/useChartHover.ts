@@ -2,8 +2,7 @@ import { useEffect } from "react";
 
 /**
  * Adds hover effects to chart elements:
- * - Vertical bars: scale from bottom-center (grows up + sides only)
- * - Horizontal bars: scale from left-center (grows right + top/bottom only)
+ * - Stacked bars: scale entire stack as one unit from bottom-center (vertical) or left-center (horizontal)
  * - Pie/donut, bubbles, treemap: scale from center
  * - All: pointer cursor on hover
  */
@@ -45,7 +44,6 @@ export function useChartHover() {
     const clearScale = () => {
       currentScaleTargets.forEach(t => {
         t.removeAttribute("transform");
-        t.style.removeProperty("filter");
       });
       currentScaleTargets = [];
     };
@@ -53,16 +51,11 @@ export function useChartHover() {
     const clearBars = () => {
       currentBarTargets.forEach(t => {
         t.removeAttribute("transform");
-        t.style.removeProperty("filter");
       });
       currentBarTargets = [];
     };
 
     const isHorizontalBarChart = (target: SVGGElement): boolean => {
-      const surface = target.closest('.recharts-surface');
-      if (!surface) return false;
-      // Horizontal bar charts have layout="vertical" which means bars go left-to-right
-      // Detect by checking if the bar's width > height
       try {
         const bbox = (target as any).getBBox?.();
         if (bbox && bbox.width > 0 && bbox.height > 0) {
@@ -70,34 +63,6 @@ export function useChartHover() {
         }
       } catch {}
       return false;
-    };
-
-    const applyBarScale = (target: SVGGElement, scale: number) => {
-      try {
-        const bbox = (target as any).getBBox?.();
-        if (bbox && bbox.width > 0 && bbox.height > 0) {
-          const horizontal = isHorizontalBarChart(target);
-          let anchorX: number, anchorY: number;
-
-          if (horizontal) {
-            // Horizontal bars: anchor at left-center (don't grow left into y-axis)
-            anchorX = bbox.x;
-            anchorY = bbox.y + bbox.height / 2;
-          } else {
-            // Vertical bars: anchor at bottom-center (don't grow down into x-axis)
-            anchorX = bbox.x + bbox.width / 2;
-            anchorY = bbox.y + bbox.height;
-          }
-
-          target.setAttribute(
-            "transform",
-            `translate(${anchorX}, ${anchorY}) scale(${scale}) translate(${-anchorX}, ${-anchorY})`
-          );
-        }
-      } catch {
-        // getBBox can throw if element is not rendered
-      }
-      target.style.cursor = "pointer";
     };
 
     const applyCenterScale = (target: SVGGElement, scale: number) => {
@@ -115,6 +80,7 @@ export function useChartHover() {
       target.style.cursor = "pointer";
     };
 
+    // Find all bars at the same x-index across all bar layers in the chart
     const getBarGroupAtIndex = (target: SVGGElement): SVGGElement[] => {
       const barLayer = target.closest('.recharts-bar');
       if (!barLayer) return [target];
@@ -136,6 +102,49 @@ export function useChartHover() {
       return group.length > 0 ? group : [target];
     };
 
+    // Compute combined bounding box for a group of elements
+    const getCombinedBBox = (targets: SVGGElement[]): { x: number; y: number; width: number; height: number } | null => {
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (const t of targets) {
+        try {
+          const bbox = (t as any).getBBox?.();
+          if (bbox && bbox.width > 0 && bbox.height > 0) {
+            minX = Math.min(minX, bbox.x);
+            minY = Math.min(minY, bbox.y);
+            maxX = Math.max(maxX, bbox.x + bbox.width);
+            maxY = Math.max(maxY, bbox.y + bbox.height);
+          }
+        } catch {}
+      }
+      if (minX === Infinity) return null;
+      return { x: minX, y: minY, width: maxX - minX, height: maxY - minY };
+    };
+
+    const applyGroupBarScale = (targets: SVGGElement[], scale: number) => {
+      const combined = getCombinedBBox(targets);
+      if (!combined) return;
+
+      const horizontal = targets.length > 0 && isHorizontalBarChart(targets[0]);
+      let anchorX: number, anchorY: number;
+
+      if (horizontal) {
+        anchorX = combined.x;
+        anchorY = combined.y + combined.height / 2;
+      } else {
+        anchorX = combined.x + combined.width / 2;
+        anchorY = combined.y + combined.height; // bottom-center
+      }
+
+      // Apply same transform to all bars in the group so they scale as one unit
+      targets.forEach(t => {
+        t.setAttribute(
+          "transform",
+          `translate(${anchorX}, ${anchorY}) scale(${scale}) translate(${-anchorX}, ${-anchorY})`
+        );
+        t.style.cursor = "pointer";
+      });
+    };
+
     const handleMouseOver = (e: MouseEvent) => {
       const el = e.target as Element;
 
@@ -147,9 +156,7 @@ export function useChartHover() {
       if (barTarget && !currentBarTargets.includes(barTarget)) {
         clearBars();
         const group = getBarGroupAtIndex(barTarget);
-        group.forEach(t => {
-          applyBarScale(t, BAR_SCALE);
-        });
+        applyGroupBarScale(group, BAR_SCALE);
         currentBarTargets = group;
         return;
       }
@@ -182,7 +189,9 @@ export function useChartHover() {
       .recharts-bar-rectangle path,
       .recharts-bar-rectangle rect {
         stroke: none !important;
+        stroke-width: 0 !important;
         outline: none !important;
+        shape-rendering: crispEdges;
       }
     `;
     if (!document.getElementById('chart-hover-style')) {
