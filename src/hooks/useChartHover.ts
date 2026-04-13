@@ -191,6 +191,7 @@ export function useChartHover() {
         stroke: none !important;
         stroke-width: 0 !important;
         outline: none !important;
+        shape-rendering: geometricPrecision;
       }
     `;
     if (!document.getElementById('chart-hover-style')) {
