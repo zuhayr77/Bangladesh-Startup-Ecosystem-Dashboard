@@ -111,7 +111,7 @@ const Index = () => {
           <FundingBarChart deals={filteredDeals} showBkash={showBkash} />
           <div>
             <KPICards deals={filteredDeals} showBkash={showBkash} />
-            <label className="dash-bkash-btn mt-3" style={{ background: '#073763', color: '#fff' }}>
+            <label className="dash-bkash-btn mt-3" style={{ background: '#bbf2ff', color: '#073763' }}>
               <input
                 type="checkbox"
                 checked={showBkash}
