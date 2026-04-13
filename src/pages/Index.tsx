@@ -118,7 +118,7 @@ const Index = () => {
                 const label = e.currentTarget;
                 label.style.color = '#ffffff';
                 const checkbox = label.querySelector('input');
-                if (checkbox) { checkbox.style.outline = '2px solid white'; checkbox.style.outlineOffset = '1px'; }
+                if (checkbox) { checkbox.style.outline = '1px solid white'; checkbox.style.outlineOffset = '0px'; }
               }}
               onMouseLeave={(e) => {
                 const label = e.currentTarget;
