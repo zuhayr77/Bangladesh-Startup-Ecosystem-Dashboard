@@ -216,6 +216,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
           <Tooltip content={() => null} />
         </Sankey>
       </ResponsiveContainer>
+      </div>
     </div>
   );
 }
