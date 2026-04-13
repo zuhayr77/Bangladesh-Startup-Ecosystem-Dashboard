@@ -9,13 +9,13 @@ interface CompanyInvestorProps {
 }
 
 const BLUE_SHADES = [
-  '#002D62', '#0c2a4b', '#1B4A8C', '#2E6EB5', '#4A9BE8',
-  '#7EC8F5', '#aee8fb', '#b0d9f7', '#c8e6ff', '#d1e9ff',
+  '#073763', '#0c2a4b', '#1B4A8C', '#2E6EB5', '#4A9BE8',
+  '#7EC8F5', '#ADD8E6', '#b0d9f7', '#c8e6ff', '#d1e9ff',
   '#bfefff', '#374151', '#9CA3AF', '#f4a261', '#ffb980',
 ];
 
-const GLOBAL_COLOR = '#002d62';
-const LOCAL_COLOR = '#4A9BE8';
+const GLOBAL_COLOR = '#073763';
+const LOCAL_COLOR = '#ADD8E6';
 
 export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProps) {
   const navigate = useNavigate();
@@ -70,7 +70,7 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Multi-round startups */}
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Startups with Multiple Funding Rounds</h3>
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#073763' }}>Startups with Multiple Funding Rounds</h3>
           <ResponsiveContainer width="100%" height={520}>
             <BarChart data={multiRoundStartups} layout="vertical" barCategoryGap="14%" margin={{ left: -30, right: 10, top: 5, bottom: 5 }}>
               <XAxis type="number" domain={[0, 'auto']} allowDecimals={false} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} label={{ value: 'Number of Rounds', position: 'insideBottom', offset: -2, fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} />
@@ -118,7 +118,7 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
 
         {/* Waffle chart: Where Does Capital Come From? */}
         <div className="dash-card flex flex-col">
-          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Where Does Capital Come From?</h3>
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#073763' }}>Where Does Capital Come From?</h3>
           <p className="text-xs mb-4" style={{ color: '#6c6c6c', fontFamily: 'Lato' }}>
             Each square = 1% of total deals ({capitalSource.total} total)
           </p>

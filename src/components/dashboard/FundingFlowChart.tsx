@@ -7,8 +7,8 @@ interface FundingFlowChartProps {
   showBkash: boolean;
 }
 
-const DARK_BLUE = '#0C2D5A';
-const LIGHT_BLUE = '#B5E5F5';
+const DARK_BLUE = '#073763';
+const LIGHT_BLUE = '#ADD8E6';
 
 const NODE_COLORS_SOURCE = [DARK_BLUE, LIGHT_BLUE];
 const NODE_COLORS_ROUND = [DARK_BLUE, '#1565C0', '#1976D2', '#2196F3', '#42A5F5', '#1E88E5', '#0D47A1', '#2962FF', '#64B5F6'];
@@ -110,8 +110,9 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
   const roundCount = sankeyData.nodes.filter(n => n.category === 'round').length;
 
   return (
-    <div style={{ background: 'hsl(207, 50%, 97%)', borderRadius: 12, padding: '24px 16px 16px', position: 'relative', border: '1px solid #e0e8f0' }}>
-      <h2 className="dash-section-title" style={{ margin: '0 0 12px 16px' }}>How Capital Flows Through the Ecosystem</h2>
+    <div>
+      <h2 className="dash-section-title mb-4">How Capital Flows Through the Ecosystem</h2>
+      <div style={{ background: 'hsl(207, 50%, 97%)', borderRadius: 12, padding: '16px 16px 16px', position: 'relative', border: '1px solid #e0e8f0' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0 0 0 0', marginBottom: 4, marginLeft: 16, marginRight: 16 }}>
         <span style={{ color: '#073763', fontSize: 12, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const, width: 160, textAlign: 'left' }}>
           investment source
@@ -215,6 +216,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
           <Tooltip content={() => null} />
         </Sankey>
       </ResponsiveContainer>
+      </div>
     </div>
   );
 }

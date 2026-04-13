@@ -1,5 +1,5 @@
 import { Deal, formatUSD } from "@/hooks/useSheetData";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 
 interface KPICardsProps {
   deals: Deal[];
@@ -7,6 +7,8 @@ interface KPICardsProps {
 }
 
 export function KPICards({ deals, showBkash }: KPICardsProps) {
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+
   const stats = useMemo(() => {
     const filtered = showBkash ? deals : deals.filter((d) => !d.bkash);
 
@@ -54,12 +56,25 @@ export function KPICards({ deals, showBkash }: KPICardsProps) {
   return (
     <div>
       <div className="grid grid-cols-2 gap-2">
-        {kpis.map((kpi, i) => (
-          <div key={i} className="dash-kpi flex flex-col justify-center gap-0.5 p-3" style={{ transition: 'transform 0.2s ease-out', cursor: 'pointer' }} onMouseEnter={e => (e.currentTarget.style.transform = 'scale(1.05)')} onMouseLeave={e => (e.currentTarget.style.transform = 'scale(1)')}>
-            <span className="dash-kpi-label text-xs leading-tight">{kpi.label}</span>
-            <span className="dash-kpi-value whitespace-nowrap text-2xl" style={{ fontWeight: 700 }}>{kpi.value}</span>
-          </div>
-        ))}
+        {kpis.map((kpi, i) => {
+          const isHovered = hoveredIndex === i;
+          return (
+            <div
+              key={i}
+              className="dash-kpi flex flex-col justify-center gap-0.5 p-3"
+              style={{
+                transition: 'transform 0.2s ease-out, color 0.2s ease-out',
+                cursor: 'pointer',
+                transform: isHovered ? 'scale(1.05)' : 'scale(1)',
+              }}
+              onMouseEnter={() => setHoveredIndex(i)}
+              onMouseLeave={() => setHoveredIndex(null)}
+            >
+              <span className="dash-kpi-label text-xs leading-tight" style={{ color: isHovered ? '#ADD8E6' : undefined }}>{kpi.label}</span>
+              <span className="dash-kpi-value whitespace-nowrap text-2xl" style={{ fontWeight: 700, color: isHovered ? '#ADD8E6' : undefined }}>{kpi.value}</span>
+            </div>
+          );
+        })}
       </div>
       <p className="text-xs text-muted-foreground mt-2">*Grant, Pre-Seed, and Seed Rounds</p>
     </div>

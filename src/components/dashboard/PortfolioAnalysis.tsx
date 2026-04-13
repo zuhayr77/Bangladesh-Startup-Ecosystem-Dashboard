@@ -8,15 +8,15 @@ interface PortfolioAnalysisProps {
 }
 
 const SECTOR_COLORS: Record<string, string> = {
-  'Financial Services': '#002D62',
+  'Financial Services': '#073763',
   'Ecommerce & Retail': '#1B4A8C',
   'Logistics & Mobility': '#2E6EB5',
   'Healthcare': '#4A9BE8',
-  'Software, Technology & Enterprise Solutions': '#7EC8F5',
+  'Software, Technology & Enterprise Solutions': '#ADD8E6',
   'Consumer Services': '#374151',
   'Education': '#0c2a4b',
   'Food & Agriculture': '#9CA3AF',
-  'Energy & Climate': '#aee8fb',
+  'Energy & Climate': '#90CAF9',
   'Sports, Media & Entertainment': '#b0d9f7',
   'Garments & Textile': '#c8e6ff',
   'Travel & Tourism': '#d1e9ff',
@@ -26,14 +26,13 @@ const SECTOR_COLORS: Record<string, string> = {
 };
 
 const BLUE_SHADES = [
-  '#002D62', '#0c2a4b', '#1B4A8C', '#2E6EB5', '#4A9BE8',
-  '#7EC8F5', '#aee8fb', '#b0d9f7', '#c8e6ff', '#d1e9ff',
+  '#073763', '#0c2a4b', '#1B4A8C', '#2E6EB5', '#4A9BE8',
+  '#ADD8E6', '#90CAF9', '#b0d9f7', '#c8e6ff', '#d1e9ff',
 ];
 
 export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) {
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
 
-  // Sector funding share — horizontal bar chart
   const sectorFunding = useMemo(() => {
     const sectors: Record<string, number> = {};
     filtered.forEach((d) => { if (d.sector) sectors[d.sector] = (sectors[d.sector] || 0) + d.amountUSD; });
@@ -46,7 +45,6 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
       }));
   }, [filtered]);
 
-  // Deal count by investor type — horizontal bar
   const investorTypeDeals = useMemo(() => {
     const types: Record<string, { count: number; funding: number }> = {};
     filtered.forEach((d) => {
@@ -64,7 +62,6 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
       }));
   }, [filtered]);
 
-  // Bubble chart data
   const bubbleData = useMemo(() => {
     const sectors: Record<string, { count: number; funding: number; companies: Set<string> }> = {};
     filtered.forEach((d) => {
@@ -78,7 +75,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
       .map(([sector, data]) => ({
         name: sector,
         x: data.count,
-        y: Math.max(data.funding / 1_000_000, 0.1), // ensure positive for log scale
+        y: Math.max(data.funding / 1_000_000, 0.1),
         z: data.companies.size,
       }))
       .sort((a, b) => b.y - a.y);
@@ -95,10 +92,9 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
     <div>
       <h2 className="dash-section-title mb-4">Portfolio Analysis</h2>
       
-      {/* Sector Funding + Deals by Investor Type */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Top Sectors by Total Funding</h3>
+          <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#073763' }}>Top Sectors by Total Funding</h3>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={sectorFunding} layout="vertical" barCategoryGap="18%">
               <XAxis type="number" tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
@@ -113,30 +109,28 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
           </ResponsiveContainer>
         </div>
 
-        {/* Deals by Investor Type — horizontal grouped bar */}
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Investor Type: Deal Count and Funding</h3>
+          <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#073763' }}>Investor Type: Deal Count and Funding</h3>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={investorTypeDeals} layout="vertical" barCategoryGap="20%">
               <XAxis type="number" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <YAxis dataKey="name" type="category" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#333' }} tickLine={false} axisLine={false} width={110} />
               <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
-              <Bar dataKey="count" name="Deal Count" fill="#002D62" radius={[0, 3, 3, 0]} barSize={14} />
-              <Bar dataKey="funding" name="Funding ($Mn)" fill="#7EC8F5" radius={[0, 3, 3, 0]} barSize={14} />
+              <Bar dataKey="count" name="Deal Count" fill="#073763" radius={[0, 3, 3, 0]} barSize={14} />
+              <Bar dataKey="funding" name="Funding ($Mn)" fill="#ADD8E6" radius={[0, 3, 3, 0]} barSize={14} />
             </BarChart>
           </ResponsiveContainer>
         </div>
       </div>
 
-      {/* Bubble Chart with log scale Y */}
       <div className="dash-card mb-4">
-        <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>
+        <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#073763' }}>
           Sector Performance Overview
         </h3>
         <ResponsiveContainer width="100%" height={450}>
           <ScatterChart margin={{ top: 50, right: 40, bottom: 20, left: 30 }}>
-            <XAxis type="number" dataKey="x" name="Deal Count" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} label={{ value: "Deal Count", position: "bottom", offset: 0, style: { fontSize: 12, fontFamily: 'Lato', fill: '#0c2a4b' } }} />
+            <XAxis type="number" dataKey="x" name="Deal Count" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} label={{ value: "Deal Count", position: "bottom", offset: 0, style: { fontSize: 12, fontFamily: 'Lato', fill: '#073763' } }} />
             <YAxis
               type="number"
               dataKey="y"
@@ -148,7 +142,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
               tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }}
               tickLine={false}
               axisLine={false}
-              label={{ value: "Total Funding (Mn, log scale)", angle: -90, position: "insideLeft", offset: -10, style: { fontSize: 12, fontFamily: 'Lato', fill: '#0c2a4b' } }}
+              label={{ value: "Total Funding (Mn, log scale)", angle: -90, position: "insideLeft", offset: -10, style: { fontSize: 12, fontFamily: 'Lato', fill: '#073763' } }}
             />
             <ZAxis type="number" dataKey="z" name="Unique Companies" range={[400, 5000]} />
             <Tooltip
@@ -157,7 +151,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
                 const d = payload[0].payload;
                 return (
                   <div style={{ background: '#fff', border: '1px solid #e0e8f0', borderRadius: 8, padding: 10, fontFamily: 'Lato', fontSize: 13 }}>
-                    <p style={{ fontWeight: 700, color: '#0c2a4b', marginBottom: 4 }}>{d.name}</p>
+                    <p style={{ fontWeight: 700, color: '#073763', marginBottom: 4 }}>{d.name}</p>
                     <p style={{ color: '#6c6c6c' }}>Deals: {d.x}</p>
                     <p style={{ color: '#6c6c6c' }}>Funding: ${Math.round(d.y)} Mn</p>
                     <p style={{ color: '#6c6c6c' }}>Companies: {d.z}</p>

@@ -7,13 +7,12 @@ interface TrendGrowthProps {
   showBkash: boolean;
 }
 
-const GLOBAL_COLOR = '#002d62';
-const LOCAL_COLOR = '#4A9BE8';
+const GLOBAL_COLOR = '#073763';
+const LOCAL_COLOR = '#ADD8E6';
 
 export function TrendGrowthSection({ deals, showBkash }: TrendGrowthProps) {
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
 
-  // Merged: Funding by Source over Time (year x-axis, total funding y-axis, Global/Local stacked)
   const sourceByYear = useMemo(() => {
     const years = [...new Set(filtered.map(d => d.year))].filter(Boolean).sort();
     const grouped: { label: string; years: string[] }[] = [];
@@ -45,7 +44,7 @@ export function TrendGrowthSection({ deals, showBkash }: TrendGrowthProps) {
 
   return (
     <div className="dash-card">
-      <h3 className="text-sm font-semibold mb-2 font-body" style={{ color: '#0c2a4b' }}>Funding by Investment Source Over Time</h3>
+      <h3 className="text-sm font-semibold mb-2 font-body" style={{ color: '#073763' }}>Funding by Investment Source Over Time</h3>
       <p className="text-xs mb-4" style={{ color: '#6c6c6c', fontFamily: 'Lato' }}>
         Global vs local funding breakdown by year
       </p>
