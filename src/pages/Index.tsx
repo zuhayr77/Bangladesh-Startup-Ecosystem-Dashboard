@@ -111,7 +111,22 @@ const Index = () => {
           <FundingBarChart deals={filteredDeals} showBkash={showBkash} />
           <div>
             <KPICards deals={filteredDeals} showBkash={showBkash} />
-            <label className="dash-bkash-btn mt-3" style={{ background: '#bbf2ff', color: '#073763' }}>
+            <label
+              className="dash-bkash-btn mt-3 group"
+              style={{ background: '#bbf2ff', color: '#073763', border: 'none', transition: 'all 0.2s' }}
+              onMouseEnter={(e) => {
+                const label = e.currentTarget;
+                label.style.color = '#ffffff';
+                const checkbox = label.querySelector('input');
+                if (checkbox) { checkbox.style.outline = '2px solid white'; checkbox.style.outlineOffset = '1px'; }
+              }}
+              onMouseLeave={(e) => {
+                const label = e.currentTarget;
+                label.style.color = '#073763';
+                const checkbox = label.querySelector('input');
+                if (checkbox) { checkbox.style.outline = 'none'; }
+              }}
+            >
               <input
                 type="checkbox"
                 checked={showBkash}
