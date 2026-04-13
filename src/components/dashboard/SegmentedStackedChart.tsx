@@ -10,7 +10,7 @@ interface SegmentedStackedChartProps {
 }
 
 const STAGE_COLORS: Record<string, string> = {
-  'Early Stage': '#ADD8E6',
+  'Early Stage': '#bbf2ff',
   'Growth Stage': '#2E6EB5',
   'Late Stage': '#073763',
 };

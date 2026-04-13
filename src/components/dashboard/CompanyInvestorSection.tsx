@@ -10,12 +10,12 @@ interface CompanyInvestorProps {
 
 const BLUE_SHADES = [
   '#073763', '#0c2a4b', '#1B4A8C', '#2E6EB5', '#4A9BE8',
-  '#7EC8F5', '#ADD8E6', '#b0d9f7', '#c8e6ff', '#d1e9ff',
+  '#7EC8F5', '#bbf2ff', '#b0d9f7', '#c8e6ff', '#d1e9ff',
   '#bfefff', '#374151', '#9CA3AF', '#f4a261', '#ffb980',
 ];
 
 const GLOBAL_COLOR = '#073763';
-const LOCAL_COLOR = '#ADD8E6';
+const LOCAL_COLOR = '#bbf2ff';
 
 export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProps) {
   const navigate = useNavigate();

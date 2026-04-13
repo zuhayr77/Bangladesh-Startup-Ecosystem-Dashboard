@@ -8,7 +8,7 @@ interface RoundSectorDeepDiveProps {
 }
 
 const ROUND_COLORS: Record<string, string> = {
-  'Grant': '#ADD8E6',
+  'Grant': '#bbf2ff',
   'Pre-Seed': '#90CAF9',
   'Seed': '#4A9BE8',
   'Pre-Series A': '#2E6EB5',

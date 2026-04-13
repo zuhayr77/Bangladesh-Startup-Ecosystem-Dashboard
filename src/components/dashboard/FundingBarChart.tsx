@@ -10,7 +10,7 @@ interface FundingBarChartProps {
 }
 
 const DARK_BLUE = '#073763';
-const LIGHT_BLUE = '#ADD8E6';
+const LIGHT_BLUE = '#bbf2ff';
 
 const formatAxis = (val: number) => {
   if (val >= 1_000_000) return `${Math.round(val / 1_000_000)} Mn`;
