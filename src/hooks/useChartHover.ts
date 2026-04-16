@@ -137,10 +137,8 @@ export function useChartHover() {
 
       // Apply same transform to all bars in the group so they scale as one unit
       targets.forEach(t => {
-        t.setAttribute(
-          "transform",
-          `translate(${anchorX}, ${anchorY}) scale(${scale}) translate(${-anchorX}, ${-anchorY})`
-        );
+        t.style.transformOrigin = `${anchorX}px ${anchorY}px`;
+        t.style.transform = `scale(${scale})`;
         t.style.cursor = "pointer";
       });
     };
