@@ -1,7 +1,7 @@
 import { Deal, formatUSD } from "@/hooks/useSheetData";
 import { useMemo } from "react";
 import {
-  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend,
+  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend, Cell,
 } from "recharts";
 
 interface InvestmentSourceProps {
@@ -71,7 +71,14 @@ export function InvestmentSourceSection({ deals, showBkash }: InvestmentSourcePr
               <XAxis type="number" tickFormatter={(v) => `${v}%`} domain={[0, 100]} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <YAxis dataKey="round" type="category" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#333' }} tickLine={false} axisLine={false} width={90} />
               <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
-              <Bar dataKey="Global" stackId="a" fill={GLOBAL_COLOR} />
+              <Bar dataKey="Global" stackId="a" fill={GLOBAL_COLOR}>
+                {splitByRound.map((entry) => (
+                  <Cell
+                    key={`global-${entry.round}`}
+                    radius={entry.Local === 0 ? [0, 3, 3, 0] : [0, 0, 0, 0]}
+                  />
+                ))}
+              </Bar>
               <Bar dataKey="Local" stackId="a" fill={LOCAL_COLOR} radius={[0, 3, 3, 0]} />
             </BarChart>
           </ResponsiveContainer>
