@@ -50,7 +50,8 @@ export function useChartHover() {
 
     const clearBars = () => {
       currentBarTargets.forEach(t => {
-        t.removeAttribute("transform");
+        t.style.transform = '';
+        t.style.transformOrigin = '';
       });
       currentBarTargets = [];
     };
