@@ -1,7 +1,7 @@
 import { Deal, formatUSD } from "@/hooks/useSheetData";
 import { useMemo } from "react";
 import {
-  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend, Cell,
+  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend,
 } from "recharts";
 
 interface InvestmentSourceProps {
@@ -11,6 +11,32 @@ interface InvestmentSourceProps {
 
 const GLOBAL_COLOR = '#073763';
 const LOCAL_COLOR = '#bbf2ff';
+
+function RoundedTerminalBar(props: any) {
+  const { fill, x = 0, y = 0, width = 0, height = 0, payload } = props;
+
+  if (!width || !height) return null;
+
+  const shouldRoundRightEdge = payload?.Local === 0;
+  if (!shouldRoundRightEdge) {
+    return <rect x={x} y={y} width={width} height={height} fill={fill} />;
+  }
+
+  const radius = Math.min(3, height / 2, width / 2);
+  const right = x + width;
+  const bottom = y + height;
+  const path = [
+    `M${x},${y}`,
+    `H${right - radius}`,
+    `Q${right},${y} ${right},${y + radius}`,
+    `V${bottom - radius}`,
+    `Q${right},${bottom} ${right - radius},${bottom}`,
+    `H${x}`,
+    'Z',
+  ].join(' ');
+
+  return <path d={path} fill={fill} />;
+}
 
 export function InvestmentSourceSection({ deals, showBkash }: InvestmentSourceProps) {
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
@@ -71,14 +97,7 @@ export function InvestmentSourceSection({ deals, showBkash }: InvestmentSourcePr
               <XAxis type="number" tickFormatter={(v) => `${v}%`} domain={[0, 100]} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <YAxis dataKey="round" type="category" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#333' }} tickLine={false} axisLine={false} width={90} />
               <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
-              <Bar dataKey="Global" stackId="a" fill={GLOBAL_COLOR}>
-                {splitByRound.map((entry) => (
-                  <Cell
-                    key={`global-${entry.round}`}
-                    radius={entry.Local === 0 ? [0, 3, 3, 0] : [0, 0, 0, 0]}
-                  />
-                ))}
-              </Bar>
+              <Bar dataKey="Global" stackId="a" fill={GLOBAL_COLOR} shape={<RoundedTerminalBar />} />
               <Bar dataKey="Local" stackId="a" fill={LOCAL_COLOR} radius={[0, 3, 3, 0]} />
             </BarChart>
           </ResponsiveContainer>
