@@ -192,6 +192,11 @@ export function useChartHover() {
         stroke-width: 0 !important;
         outline: none !important;
         shape-rendering: geometricPrecision;
+        vector-effect: non-scaling-stroke;
+      }
+      .recharts-bar-rectangle {
+        transform-origin: center center;
+        will-change: transform;
       }
     `;
     if (!document.getElementById('chart-hover-style')) {
