@@ -50,7 +50,8 @@ export function useChartHover() {
 
     const clearBars = () => {
       currentBarTargets.forEach(t => {
-        t.removeAttribute("transform");
+        t.style.transform = '';
+        t.style.transformOrigin = '';
       });
       currentBarTargets = [];
     };
@@ -137,10 +138,8 @@ export function useChartHover() {
 
       // Apply same transform to all bars in the group so they scale as one unit
       targets.forEach(t => {
-        t.setAttribute(
-          "transform",
-          `translate(${anchorX}, ${anchorY}) scale(${scale}) translate(${-anchorX}, ${-anchorY})`
-        );
+        t.style.transformOrigin = `${anchorX}px ${anchorY}px`;
+        t.style.transform = `scale(${scale})`;
         t.style.cursor = "pointer";
       });
     };
@@ -192,6 +191,11 @@ export function useChartHover() {
         stroke-width: 0 !important;
         outline: none !important;
         shape-rendering: geometricPrecision;
+        vector-effect: non-scaling-stroke;
+      }
+      .recharts-bar-rectangle {
+        transition: transform 0.15s ease;
+        will-change: transform;
       }
     `;
     if (!document.getElementById('chart-hover-style')) {
