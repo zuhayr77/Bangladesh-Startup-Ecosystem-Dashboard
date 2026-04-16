@@ -194,7 +194,7 @@ export function useChartHover() {
         vector-effect: non-scaling-stroke;
       }
       .recharts-bar-rectangle {
-        transform-origin: center center;
+        transition: transform 0.15s ease;
         will-change: transform;
       }
     `;
