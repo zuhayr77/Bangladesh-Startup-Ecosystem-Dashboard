@@ -54,20 +54,21 @@ export function KPICards({ deals, showBkash }: KPICardsProps) {
   ];
 
   return (
-    <div>
-      <div className="grid grid-cols-2 gap-2">
+    <div className="h-full flex flex-col">
+      <div className="grid grid-cols-2 gap-2 flex-1">
         {kpis.map((kpi, i) => {
           const isHovered = hoveredIndex === i;
           return (
             <div
               key={i}
-              className="dash-kpi flex flex-col justify-center gap-0.5 p-3"
+              className="dash-kpi flex flex-col justify-center gap-1 p-4"
               style={{
                 transition: 'transform 0.2s ease-out, color 0.2s ease-out, box-shadow 0.2s ease-out',
                 cursor: 'pointer',
                 transform: isHovered ? 'scale(1.05)' : 'scale(1)',
                 boxShadow: isHovered ? 'inset 0 0 0 1px rgba(255,255,255,0.7)' : 'none',
                 borderRadius: 8,
+                minHeight: 80,
               }}
               onMouseEnter={() => setHoveredIndex(i)}
               onMouseLeave={() => setHoveredIndex(null)}
