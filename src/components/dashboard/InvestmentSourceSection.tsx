@@ -114,7 +114,27 @@ export function InvestmentSourceSection({ deals, showBkash }: InvestmentSourcePr
             <BarChart data={splitByRound} layout="vertical" barCategoryGap="18%">
               <XAxis type="number" tickFormatter={(v) => `${v}%`} domain={[0, 100]} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <YAxis dataKey="round" type="category" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#333' }} tickLine={false} axisLine={false} width={90} />
-              <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
+              <Legend
+                wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }}
+                content={(props: any) => (
+                  <div style={{ display: 'flex', justifyContent: 'center', gap: 16, marginTop: 4, fontSize: 10, fontFamily: 'Lato' }}>
+                    {props.payload?.map((entry: any) => {
+                      const isLocal = entry.value === 'Local';
+                      return (
+                        <div key={entry.value} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                          <span style={{
+                            display: 'inline-block', width: 12, height: 12,
+                            background: entry.color,
+                            border: isLocal ? '1px solid #073763' : 'none',
+                            borderRadius: 2,
+                          }} />
+                          <span style={{ color: '#333' }}>{entry.value}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              />
               <Bar dataKey="Global" stackId="a" fill={GLOBAL_COLOR} shape={<RoundedTerminalBar />} />
               <Bar dataKey="Local" stackId="a" fill={LOCAL_COLOR} shape={<LocalBar />} />
             </BarChart>
