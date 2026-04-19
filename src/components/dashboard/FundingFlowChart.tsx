@@ -193,7 +193,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
                       width={Math.max(name.length * 7.5 + 16, (`$${nodeTotal} Mn`).length * 6.5 + 16)}
                       height={32} rx={4} fill="white" stroke="#c8e6ff" strokeWidth={0.5} fillOpacity={0.95} />
                     <text x={x + width + 12} y={y + height / 2 - 5} textAnchor="start" dominantBaseline="central"
-                      style={{ fontSize: 11, fontFamily: 'Inter', fontWeight: 700 }} fill="#073763">{name}</text>
+                      style={{ fontSize: 11, fontFamily: 'Inter', fontWeight: 400 }} fill="#073763">{name}</text>
                     <text x={x + width + 12} y={y + height / 2 + 9} textAnchor="start" dominantBaseline="central"
                       style={{ fontSize: 10, fontFamily: 'Inter', fontWeight: 400 }} fill="#1B4A8C">${nodeTotal} Mn</text>
                   </>
@@ -201,7 +201,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
                   <>
                     <text x={isLeft ? x - 8 : x + width + 8} y={y + height / 2 - (nodeTotal > 0 ? 7 : 0)}
                       textAnchor={isLeft ? 'end' : 'start'} dominantBaseline="central"
-                      style={{ fontSize: 12, fontFamily: 'Inter', fontWeight: 700 }} fill="#073763">{name}</text>
+                      style={{ fontSize: 12, fontFamily: 'Inter', fontWeight: 400 }} fill="#073763">{name}</text>
                     {nodeTotal > 0 && (
                       <text x={isLeft ? x - 8 : x + width + 8} y={y + height / 2 + 9}
                         textAnchor={isLeft ? 'end' : 'start'} dominantBaseline="central"

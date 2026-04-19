@@ -35,7 +35,7 @@ export function FundingBarChart({ deals }: FundingBarChartProps) {
 
   return (
     <div className="dash-card">
-      <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#073763' }}>Annual Startup Funding Raised</h3>
+      <h3 className="text-base font-semibold mb-4 font-body" style={{ color: '#073763' }}>Annual Startup Funding Raised</h3>
       <ResponsiveContainer width="100%" height={340}>
         <BarChart data={data} barCategoryGap="20%" margin={{ top: 20, right: 5, bottom: 0, left: 0 }}>
           <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={{ stroke: '#e0e8f0' }} />
@@ -45,6 +45,7 @@ export function FundingBarChart({ deals }: FundingBarChartProps) {
           </Bar>
         </BarChart>
       </ResponsiveContainer>
+      <p className="mt-2 text-xs italic" style={{ color: '#6c6c6c', fontFamily: 'Inter' }}>Note: Funding axis uses a logarithmic scale</p>
     </div>
   );
 }

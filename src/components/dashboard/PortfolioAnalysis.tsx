@@ -241,6 +241,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
             </div>
           ))}
         </div>
+        <p className="mt-3 text-xs italic" style={{ color: '#6c6c6c', fontFamily: 'Inter' }}>Note: Funding axis uses a logarithmic scale</p>
       </div>
     </div>
   );
