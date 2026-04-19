@@ -13,9 +13,9 @@ const DARK_BLUE = '#073763';
 const LIGHT_BLUE = '#bbf2ff';
 
 const formatAxis = (val: number) => {
-  if (val >= 1_000_000) return `${Math.round(val / 1_000_000)} Mn`;
-  if (val >= 1_000) return `${Math.round(val / 1_000)}k`;
-  return val.toString();
+  if (val >= 1_000_000) return `$${Math.round(val / 1_000_000)}`;
+  if (val >= 1_000) return `$${Math.round(val / 1_000)}k`;
+  return `$${val}`;
 };
 
 const formatLabel = (val: number) => {
@@ -49,7 +49,7 @@ export function FundingBarChart({ deals, showBkash }: FundingBarChartProps) {
       <ResponsiveContainer width="100%" height={300}>
         <BarChart data={data} barCategoryGap="20%" margin={{ top: 20, right: 5, bottom: 0, left: 0 }}>
           <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={{ stroke: '#e0e8f0' }} />
-          <YAxis tickFormatter={formatAxis} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} domain={[0, 500_000_000]} ticks={[0, 100_000_000, 200_000_000, 300_000_000, 400_000_000, 500_000_000]} />
+          <YAxis tickFormatter={formatAxis} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} scale="log" domain={[1_000_000, 1_000_000_000]} ticks={[1_000_000, 5_000_000, 10_000_000, 50_000_000, 100_000_000, 500_000_000, 1_000_000_000]} allowDataOverflow />
           <Bar dataKey="base" stackId="a" fill={DARK_BLUE} name="Funding" radius={showBkash ? [0, 0, 0, 0] : [4, 4, 0, 0]}>
             {!showBkash && <LabelList dataKey="total" position="top" formatter={formatLabel} style={{ fontSize: 9, fontFamily: 'Lato', fill: '#073763' }} />}
           </Bar>

@@ -54,9 +54,39 @@ export function RoundSectorDeepDive({ deals, showBkash }: RoundSectorDeepDivePro
       <ResponsiveContainer width="100%" height={300}>
         <BarChart data={roundByYear} barCategoryGap="20%" margin={{ top: 20, right: 10, left: 10, bottom: 5 }}>
           <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
-          <YAxis tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} domain={[0, 500]} />
+          <YAxis
+            scale="log"
+            domain={[1, 1000]}
+            ticks={[1, 5, 10, 50, 100, 500, 1000]}
+            allowDataOverflow
+            tickFormatter={(v) => `$${v}`}
+            tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }}
+            tickLine={false}
+            axisLine={false}
+          />
           <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-          <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
+          <Legend
+            wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }}
+            content={(props: any) => (
+              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12, marginTop: 4, fontSize: 10, fontFamily: 'Lato' }}>
+                {props.payload?.map((entry: any) => {
+                  const lightColors = ['#bbf2ff', '#90CAF9', '#aee8fb', '#b0d9f7', '#c8e6ff', '#d1e9ff'];
+                  const isLight = lightColors.includes(entry.color);
+                  return (
+                    <div key={entry.value} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                      <span style={{
+                        display: 'inline-block', width: 12, height: 12,
+                        background: entry.color,
+                        border: isLight ? '1px solid #073763' : 'none',
+                        borderRadius: 2,
+                      }} />
+                      <span style={{ color: '#333' }}>{entry.value}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          />
           {allRounds.map((r, i) => {
             const isTop = i === allRounds.length - 1;
             return <Bar key={r} dataKey={r} stackId="a" fill={ROUND_COLORS[r] || '#1B4A8C'} radius={isTop ? [4, 4, 0, 0] : [0, 0, 0, 0]} />;

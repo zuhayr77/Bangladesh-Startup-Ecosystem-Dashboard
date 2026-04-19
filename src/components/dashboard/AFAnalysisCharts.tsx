@@ -62,9 +62,9 @@ export function AFAnalysisCharts({ data }: AFAnalysisChartsProps) {
         <div className="dash-card">
           <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#073763' }}>Sector-Level Venture Capital Participation</h3>
           <ResponsiveContainer width="100%" height={380}>
-            <BarChart data={vcVsSectorBar} layout="vertical" barCategoryGap="18%">
+            <BarChart data={vcVsSectorBar} layout="vertical" barCategoryGap="18%" margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
               <XAxis type="number" tickFormatter={(v) => `${v}%`} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-              <YAxis dataKey="sector" type="category" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#333' }} tickLine={false} axisLine={false} width={260} />
+              <YAxis dataKey="sector" type="category" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#333' }} tickLine={false} axisLine={false} width={210} />
               <Tooltip formatter={(v: number) => `${v}%`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
               <Bar dataKey="Venture Capital" fill="#073763" radius={[0, 3, 3, 0]} barSize={12} />
@@ -75,16 +75,16 @@ export function AFAnalysisCharts({ data }: AFAnalysisChartsProps) {
 
         {/* Where Venture Capital Deploys */}
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#073763' }}>Where Venture Capital Deploys</h3>
-          <div className="flex items-start gap-4">
-            <ResponsiveContainer width="55%" height={300}>
+          <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#073763' }}>Venture Capital investments across various stages</h3>
+          <div className="flex items-center gap-4">
+            <ResponsiveContainer width="60%" height={360}>
               <PieChart>
                 <Pie
                   data={vcByRound}
                   cx="50%"
                   cy="50%"
-                  innerRadius={55}
-                  outerRadius={110}
+                  innerRadius={70}
+                  outerRadius={140}
                   paddingAngle={1}
                   dataKey="value"
                   label={false}
@@ -95,23 +95,25 @@ export function AFAnalysisCharts({ data }: AFAnalysisChartsProps) {
                   ))}
                 </Pie>
                 <text x="50%" y="48%" textAnchor="middle" dominantBaseline="central"
-                  style={{ fontSize: 16, fontFamily: 'Lato', fontWeight: 700, fill: '#073763' }}>
+                  style={{ fontSize: 18, fontFamily: 'Lato', fontWeight: 700, fill: '#073763' }}>
                   VC Focus
                 </text>
                 <text x="50%" y="56%" textAnchor="middle" dominantBaseline="central"
-                  style={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }}>
+                  style={{ fontSize: 13, fontFamily: 'Lato', fill: '#6c6c6c' }}>
                   {formatUSD(totalVC)}
                 </text>
                 <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               </PieChart>
             </ResponsiveContainer>
-            <div className="flex flex-col gap-1.5 pt-6" style={{ minWidth: 130 }}>
+            <div className="flex flex-col gap-2" style={{ minWidth: 140 }}>
               {vcByRound.map((item) => {
                 const pct = totalVC > 0 ? Math.round((item.value / totalVC) * 100) : 0;
+                const lightColors = ['#bbf2ff', '#d1e9ff'];
+                const isLight = lightColors.includes(ROUND_COLORS[item.name] || '');
                 return (
                   <div key={item.name} className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-sm flex-shrink-0" style={{ background: ROUND_COLORS[item.name] || '#1B4A8C' }} />
-                    <span style={{ fontSize: 11, fontFamily: 'Lato', color: '#333', lineHeight: 1.3 }}>
+                    <div className="w-3.5 h-3.5 rounded-sm flex-shrink-0" style={{ background: ROUND_COLORS[item.name] || '#1B4A8C', border: isLight ? '1px solid #073763' : 'none' }} />
+                    <span style={{ fontSize: 12, fontFamily: 'Lato', color: '#333', lineHeight: 1.3 }}>
                       {item.name} <span style={{ color: '#6c6c6c' }}>({pct}%)</span>
                     </span>
                   </div>
