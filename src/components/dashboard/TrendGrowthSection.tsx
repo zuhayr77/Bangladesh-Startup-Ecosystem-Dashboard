@@ -34,10 +34,11 @@ export function TrendGrowthSection({ deals, showBkash }: TrendGrowthProps) {
       const yd = filtered.filter(d => yrs.includes(d.year));
       const global = yd.filter(d => d.investmentSource === 'Global').reduce((s, d) => s + d.amountUSD, 0);
       const local = yd.filter(d => d.investmentSource === 'Local').reduce((s, d) => s + d.amountUSD, 0);
+      const total = global + local;
       return {
         year: label,
-        Global: Math.round(global / 1_000_000),
-        Local: Math.round(local / 1_000_000),
+        Global: total > 0 ? Math.round((global / total) * 1000) / 10 : 0,
+        Local: total > 0 ? Math.round((local / total) * 1000) / 10 : 0,
       };
     });
   }, [filtered]);
@@ -49,16 +50,15 @@ export function TrendGrowthSection({ deals, showBkash }: TrendGrowthProps) {
         <BarChart data={sourceByYear} barCategoryGap="20%" margin={{ top: 20, right: 10, left: 0, bottom: 0 }}>
           <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
           <YAxis
-            scale="log"
-            domain={[1, 1000]}
-            ticks={[1, 5, 10, 50, 100, 500, 1000]}
-            allowDataOverflow
-            tickFormatter={(v) => `$${v} Mn`}
+            domain={[0, 100]}
+            ticks={[0, 25, 50, 75, 100]}
+            tickFormatter={(v) => `${v}%`}
             tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }}
             tickLine={false}
             axisLine={false}
+            width={45}
           />
-          <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+          <Tooltip formatter={(v: number) => `${v}%`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
           <Legend
             wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }}
             content={(props: any) => (
