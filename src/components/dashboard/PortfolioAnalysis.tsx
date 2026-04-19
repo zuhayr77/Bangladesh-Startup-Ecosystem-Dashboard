@@ -97,7 +97,17 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
           <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#073763' }}>Top Sectors by Total Funding</h3>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={sectorFunding} layout="vertical" barCategoryGap="18%">
-              <XAxis type="number" tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <XAxis
+                type="number"
+                scale="log"
+                domain={[1, 5000]}
+                ticks={[1, 10, 100, 1000, 5000]}
+                allowDataOverflow
+                tickFormatter={(v) => `$${v}`}
+                tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }}
+                tickLine={false}
+                axisLine={false}
+              />
               <YAxis dataKey="name" type="category" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#333' }} tickLine={false} axisLine={false} width={140} />
               <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Bar dataKey="amount" radius={[0, 3, 3, 0]}>
@@ -113,7 +123,16 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
           <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#073763' }}>Investor Type: Deal Count and Funding</h3>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={investorTypeDeals} layout="vertical" barCategoryGap="20%">
-              <XAxis type="number" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <XAxis
+                type="number"
+                scale="log"
+                domain={[1, 5000]}
+                ticks={[1, 10, 100, 1000, 5000]}
+                allowDataOverflow
+                tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }}
+                tickLine={false}
+                axisLine={false}
+              />
               <YAxis dataKey="name" type="category" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#333' }} tickLine={false} axisLine={false} width={110} />
               <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
@@ -142,7 +161,6 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
               tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }}
               tickLine={false}
               axisLine={false}
-              label={{ value: "Total Funding (Mn, log scale)", angle: -90, position: "insideLeft", offset: -10, style: { fontSize: 12, fontFamily: 'Lato', fill: '#073763' } }}
             />
             <ZAxis type="number" dataKey="z" name="Unique Companies" range={[400, 5000]} />
             <Tooltip

@@ -47,9 +47,9 @@ const CustomTreemapContent = (props: any) => {
             fill="#fff"
             fontSize={fontSize}
             fontFamily="Lato"
-            fontWeight={300}
+            fontWeight={700}
             stroke={isLight ? '#002D62' : 'none'}
-            strokeWidth={isLight ? 0.3 : 0}
+            strokeWidth={isLight ? 0.4 : 0}
             paintOrder="stroke"
           >
             {name && name.length > maxChars ? name.slice(0, maxChars - 1) + '…' : name}
@@ -61,12 +61,12 @@ const CustomTreemapContent = (props: any) => {
                 y={y + height / 2 + Math.max(8, fontSize * 0.7)}
                 textAnchor="middle"
                 dominantBaseline="central"
-                fill="rgba(255,255,255,0.85)"
+                fill="rgba(255,255,255,0.95)"
                 fontSize={Math.max(fontSize - 2, 8)}
                 fontFamily="Lato"
-                fontWeight={300}
+                fontWeight={700}
                 stroke={isLight ? '#002D62' : 'none'}
-                strokeWidth={isLight ? 0.2 : 0}
+                strokeWidth={isLight ? 0.3 : 0}
                 paintOrder="stroke"
               >
                 {formatUSD(funding || 0)}
@@ -76,12 +76,12 @@ const CustomTreemapContent = (props: any) => {
                 y={y + height / 2 + Math.max(8, fontSize * 0.7) + 14}
                 textAnchor="middle"
                 dominantBaseline="central"
-                fill="rgba(255,255,255,0.7)"
+                fill="rgba(255,255,255,0.85)"
                 fontSize={Math.max(fontSize - 3, 7)}
                 fontFamily="Lato"
-                fontWeight={300}
+                fontWeight={700}
                 stroke={isLight ? '#002D62' : 'none'}
-                strokeWidth={isLight ? 0.2 : 0}
+                strokeWidth={isLight ? 0.3 : 0}
                 paintOrder="stroke"
               >
                 {count || 0} deals
