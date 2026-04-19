@@ -22,7 +22,7 @@ function RoundedTerminalBar(props: any) {
     return <rect x={x} y={y} width={width} height={height} fill={fill} />;
   }
 
-  const radius = Math.min(3, height / 2, width / 2);
+  const radius = Math.min(5, height / 2, width / 2);
   const right = x + width;
   const bottom = y + height;
   const path = [
