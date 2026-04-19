@@ -94,7 +94,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
       
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#073763' }}>Top Sectors by Total Funding</h3>
+          <h3 className="text-base font-semibold mb-3 font-body" style={{ color: '#073763' }}>Top Sectors by Total Funding</h3>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={sectorFunding} layout="vertical" barCategoryGap="18%">
               <XAxis
@@ -104,11 +104,11 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
                 ticks={[1, 10, 100, 1000]}
                 allowDataOverflow
                 tickFormatter={(v) => `$${v} Mn`}
-                tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }}
+                tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }}
                 tickLine={false}
                 axisLine={false}
               />
-              <YAxis dataKey="name" type="category" tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#333' }} tickLine={false} axisLine={false} width={140} />
+              <YAxis dataKey="name" type="category" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#333' }} tickLine={false} axisLine={false} width={140} />
               <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Inter', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Bar dataKey="amount" radius={[0, 3, 3, 0]}>
                 {sectorFunding.map((_, i) => (
@@ -117,24 +117,47 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
               </Bar>
             </BarChart>
           </ResponsiveContainer>
+          <p className="mt-2 text-xs italic" style={{ color: '#6c6c6c', fontFamily: 'Inter' }}>Note: Funding axis uses a logarithmic scale</p>
         </div>
 
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#073763' }}>Investor Type: Deal Count and Funding</h3>
+          <h3 className="text-base font-semibold mb-3 font-body" style={{ color: '#073763' }}>Investor Type: Deal Count and Funding</h3>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={investorTypeDeals} layout="vertical" barCategoryGap="20%">
               <XAxis
                 type="number"
                 scale="log"
-                domain={[1, 5000]}
-                ticks={[1, 10, 100, 1000, 5000]}
+                domain={[1, 1000]}
+                ticks={[1, 10, 100, 1000]}
                 allowDataOverflow
-                tick={false}
+                tickFormatter={(v) => `$${v} Mn`}
+                tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }}
                 tickLine={false}
                 axisLine={false}
-                height={0}
               />
-              <YAxis dataKey="name" type="category" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#333' }} tickLine={false} axisLine={false} width={110} />
+              <YAxis
+                dataKey="name"
+                type="category"
+                tick={({ x, y, payload }: any) => {
+                  const name = payload.value || '';
+                  if (name.length > 14) {
+                    const sp = name.indexOf('/') >= 0 ? name.indexOf('/') + 1 : name.lastIndexOf(' ', 14);
+                    const splitAt = sp > 4 ? sp : 14;
+                    const line1 = name.slice(0, splitAt);
+                    const line2 = name.slice(splitAt).trim();
+                    return (
+                      <text x={x} y={y} textAnchor="end" fill="#333" fontSize={11} fontFamily="Inter">
+                        <tspan x={x} dy={-3}>{line1}</tspan>
+                        <tspan x={x} dy={12}>{line2}</tspan>
+                      </text>
+                    );
+                  }
+                  return <text x={x} y={y} dy={4} textAnchor="end" fill="#333" fontSize={11} fontFamily="Inter">{name}</text>;
+                }}
+                tickLine={false}
+                axisLine={false}
+                width={120}
+              />
               <Tooltip contentStyle={{ fontFamily: 'Inter', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Legend
                 content={(props: any) => (
@@ -155,11 +178,12 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
               <Bar dataKey="funding" name="Funding ($Mn)" fill="#bbf2ff" radius={[0, 3, 3, 0]} barSize={14} />
             </BarChart>
           </ResponsiveContainer>
+          <p className="mt-2 text-xs italic" style={{ color: '#6c6c6c', fontFamily: 'Inter' }}>Note: Funding axis uses a logarithmic scale</p>
         </div>
       </div>
 
       <div className="dash-card mb-4">
-        <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#073763' }}>
+        <h3 className="text-base font-semibold mb-3 font-body" style={{ color: '#073763' }}>
           Sector Performance Overview
         </h3>
         <ResponsiveContainer width="100%" height={450}>
