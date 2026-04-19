@@ -100,15 +100,15 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
               <XAxis
                 type="number"
                 scale="log"
-                domain={[1, 5000]}
-                ticks={[1, 10, 100, 1000, 5000]}
+                domain={[1, 1000]}
+                ticks={[1, 10, 100, 1000]}
                 allowDataOverflow
-                tickFormatter={(v) => `$${v}`}
-                tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }}
+                tickFormatter={(v) => `$${v} Mn`}
+                tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }}
                 tickLine={false}
                 axisLine={false}
               />
-              <YAxis dataKey="name" type="category" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#333' }} tickLine={false} axisLine={false} width={140} />
+              <YAxis dataKey="name" type="category" tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#333' }} tickLine={false} axisLine={false} width={140} />
               <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Bar dataKey="amount" radius={[0, 3, 3, 0]}>
                 {sectorFunding.map((_, i) => (
@@ -136,7 +136,21 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
               />
               <YAxis dataKey="name" type="category" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#333' }} tickLine={false} axisLine={false} width={110} />
               <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-              <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
+              <Legend
+                content={(props: any) => (
+                  <div style={{ display: 'flex', justifyContent: 'center', gap: 16, marginTop: 4, fontSize: 10, fontFamily: 'Inter' }}>
+                    {props.payload?.map((entry: any) => {
+                      const isLight = entry.value === 'Funding ($Mn)';
+                      return (
+                        <div key={entry.value} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                          <span style={{ display: 'inline-block', width: 12, height: 12, background: entry.color, border: isLight ? '1px solid #073763' : 'none', borderRadius: 2 }} />
+                          <span style={{ color: '#333' }}>{entry.value}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              />
               <Bar dataKey="count" name="Deal Count" fill="#073763" radius={[0, 3, 3, 0]} barSize={14} />
               <Bar dataKey="funding" name="Funding ($Mn)" fill="#bbf2ff" radius={[0, 3, 3, 0]} barSize={14} />
             </BarChart>
@@ -156,12 +170,13 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
               dataKey="y"
               name="Funding (Mn)"
               scale="log"
-              domain={[0.5, 800]}
-              ticks={[1, 5, 10, 50, 100, 200, 700]}
+              domain={[0.5, 1000]}
+              ticks={[1, 10, 100, 1000]}
               tickFormatter={(v: number) => `$${Math.round(v)} Mn`}
-              tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }}
+              tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }}
               tickLine={false}
               axisLine={false}
+              width={75}
             />
             <ZAxis type="number" dataKey="z" name="Unique Companies" range={[400, 5000]} />
             <Tooltip
