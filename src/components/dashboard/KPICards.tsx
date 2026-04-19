@@ -58,23 +58,24 @@ export function KPICards({ deals, showBkash }: KPICardsProps) {
       <div className="grid grid-cols-2 gap-2 flex-1">
         {kpis.map((kpi, i) => {
           const isHovered = hoveredIndex === i;
+          const hoverColor = '#bbf2ff';
           return (
             <div
               key={i}
-              className="dash-kpi flex flex-col justify-center gap-1 p-4"
+              className="dash-kpi flex flex-col items-center justify-center gap-1 p-3 text-center"
               style={{
                 transition: 'transform 0.2s ease-out, color 0.2s ease-out, box-shadow 0.2s ease-out',
                 cursor: 'pointer',
                 transform: isHovered ? 'scale(1.05)' : 'scale(1)',
-                boxShadow: isHovered ? 'inset 0 0 0 1px rgba(255,255,255,0.7)' : 'none',
+                boxShadow: isHovered ? `inset 0 0 0 1px ${hoverColor}` : 'inset 0 0 0 1px rgba(187,242,255,0.55)',
                 borderRadius: 8,
                 minHeight: 80,
               }}
               onMouseEnter={() => setHoveredIndex(i)}
               onMouseLeave={() => setHoveredIndex(null)}
             >
-              <span className="dash-kpi-label leading-tight" style={{ fontSize: '0.95rem', color: isHovered ? '#bbf2ff' : undefined, transition: 'color 0.2s' }}>{kpi.label}</span>
-              <span className="dash-kpi-value whitespace-nowrap" style={{ fontSize: '1.875rem', fontWeight: 700, color: isHovered ? '#bbf2ff' : undefined, transition: 'color 0.2s' }}>{kpi.value}</span>
+              <span className="dash-kpi-label leading-tight whitespace-nowrap" style={{ fontSize: '0.8rem', color: isHovered ? hoverColor : undefined, transition: 'color 0.2s' }}>{kpi.label}</span>
+              <span className="dash-kpi-value whitespace-nowrap" style={{ fontSize: '1.625rem', fontWeight: 700, color: isHovered ? hoverColor : undefined, transition: 'color 0.2s' }}>{kpi.value}</span>
             </div>
           );
         })}
