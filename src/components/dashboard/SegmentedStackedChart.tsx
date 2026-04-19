@@ -57,7 +57,7 @@ export function SegmentedStackedChart({ deals, showBkash }: SegmentedStackedChar
 
   return (
     <div className="dash-card">
-      <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#073763' }}>Funding by Stage</h3>
+      <h3 className="text-base font-semibold mb-3 font-body" style={{ color: '#073763' }}>Funding by Stage</h3>
       <ResponsiveContainer width="100%" height={350}>
         <BarChart data={data} barCategoryGap="25%" margin={{ top: 20, right: 10, bottom: 0, left: 0 }}>
           <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} />
@@ -103,6 +103,7 @@ export function SegmentedStackedChart({ deals, showBkash }: SegmentedStackedChar
         <strong>Note:</strong> Early Stage includes Grant, Pre-Seed, and Seed rounds — typically first-time capital for validation and MVP development. 
         Growth Stage covers Pre-Series A and Series A — capital for scaling operations and market expansion. 
         Late Stage includes Series B+, M&A, Debt, and other rounds — capital for mature companies pursuing market dominance or exits.
+        <br /><span style={{ fontStyle: 'italic' }}>Note: Funding axis uses a logarithmic scale</span>
       </p>
     </div>
   );

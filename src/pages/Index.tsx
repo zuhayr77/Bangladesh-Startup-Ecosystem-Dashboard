@@ -118,8 +118,8 @@ const Index = () => {
           <div>
             <h2 className="dash-section-title mb-4">Investment Source Analysis</h2>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              {afData && <VCStagesPie data={afData} />}
               <InvestorTypeBreakdown deals={filteredDeals} showBkash={showBkash} />
+              {afData && <VCStagesPie data={afData} />}
             </div>
           </div>
 

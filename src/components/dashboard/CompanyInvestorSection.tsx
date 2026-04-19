@@ -65,10 +65,10 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Top 15 startups by funding */}
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#073763' }}>Top 15 Startups: Funding Raised</h3>
+          <h3 className="text-base font-semibold mb-4 font-body" style={{ color: '#073763' }}>Top 15 Startups: Funding Raised</h3>
           <ResponsiveContainer width="100%" height={520}>
             <BarChart data={topFundedStartups} layout="vertical" barCategoryGap="14%" margin={{ left: -30, right: 10, top: 5, bottom: 5 }}>
-              <XAxis type="number" scale="log" domain={[1, 1000]} ticks={[1, 10, 100, 1000]} allowDataOverflow tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <XAxis type="number" scale="log" domain={[1, 1000]} ticks={[1, 10, 100, 1000]} allowDataOverflow tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <YAxis
                 dataKey="company"
                 type="category"
@@ -109,11 +109,12 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
               </Bar>
             </BarChart>
           </ResponsiveContainer>
+          <p className="mt-2 text-xs italic" style={{ color: '#6c6c6c', fontFamily: 'Inter' }}>Note: Funding axis uses a logarithmic scale</p>
         </div>
 
         {/* Waffle chart: Where Does Capital Come From? */}
         <div className="dash-card flex flex-col">
-          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#073763' }}>Where Does Capital Come From?</h3>
+          <h3 className="text-base font-semibold mb-4 font-body" style={{ color: '#073763' }}>Where Does Capital Come From?</h3>
           <p className="text-xs mb-4" style={{ color: '#6c6c6c', fontFamily: 'Inter' }}>
             Each square = 1% of total deals ({capitalSource.total} total)
           </p>
