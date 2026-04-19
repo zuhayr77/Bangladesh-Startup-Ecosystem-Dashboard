@@ -116,14 +116,19 @@ export function InvestmentSourceSection({ deals, showBkash }: InvestmentSourcePr
               <YAxis dataKey="round" type="category" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#333' }} tickLine={false} axisLine={false} width={90} />
               <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
               <Bar dataKey="Global" stackId="a" fill={GLOBAL_COLOR} shape={<RoundedTerminalBar />} />
-              <Bar dataKey="Local" stackId="a" fill={LOCAL_COLOR} radius={[0, 3, 3, 0]} />
+              <Bar dataKey="Local" stackId="a" fill={LOCAL_COLOR} shape={<LocalBar />} />
             </BarChart>
           </ResponsiveContainer>
         </div>
 
         <div className="dash-card">
           <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#073763' }}>Investor Type Breakdown</h3>
-          <table className="w-full text-sm font-body">
+          <table className="w-full text-sm font-body" style={{ tableLayout: 'fixed' }}>
+            <colgroup>
+              <col style={{ width: '40%' }} />
+              <col style={{ width: '25%' }} />
+              <col style={{ width: '35%' }} />
+            </colgroup>
             <thead>
               <tr style={{ borderBottom: '1px solid #e0e8f0' }}>
                 <th className="text-left py-1.5 text-xs font-semibold uppercase tracking-wide" style={{ color: '#6c6c6c' }}>Type</th>
@@ -139,7 +144,7 @@ export function InvestmentSourceSection({ deals, showBkash }: InvestmentSourcePr
                   <td className="py-1.5 text-right">
                     <div className="flex items-center justify-end gap-2">
                       <span style={{ color: '#073763', fontSize: 12, fontWeight: 500 }}>{row.count}</span>
-                    <div className="w-16 h-2 rounded-full overflow-hidden" style={{ background: '#e6f8ff' }}>
+                    <div className="h-2 rounded-full overflow-hidden" style={{ background: '#e6f8ff', width: 128 }}>
                         <div className="h-full rounded-full count-bar-mini" style={{ width: `${(row.count / maxCount) * 100}%`, background: getCountBarGradient(i, investorTypeBreakdown.length) }} />
                       </div>
                     </div>
