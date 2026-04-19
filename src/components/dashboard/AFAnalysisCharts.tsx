@@ -33,37 +33,39 @@ export function VCStagesPie({ data }: VCStagesPieProps) {
 
   return (
     <div className="dash-card">
-      <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#073763' }}>Venture Capital Investments Across Various Stages</h3>
-      <div className="flex items-center gap-4">
-        <ResponsiveContainer width="60%" height={360}>
-          <PieChart>
-            <Pie
-              data={vcByRound}
-              cx="50%"
-              cy="50%"
-              innerRadius={70}
-              outerRadius={140}
-              paddingAngle={1}
-              dataKey="value"
-              label={false}
-              labelLine={false}
-            >
-              {vcByRound.map((item) => (
-                <Cell key={item.name} fill={ROUND_COLORS[item.name] || '#1B4A8C'} />
-              ))}
-            </Pie>
-            <text x="50%" y="48%" textAnchor="middle" dominantBaseline="central"
-              style={{ fontSize: 18, fontFamily: 'Inter', fontWeight: 700, fill: '#073763' }}>
-              VC Focus
-            </text>
-            <text x="50%" y="56%" textAnchor="middle" dominantBaseline="central"
-              style={{ fontSize: 13, fontFamily: 'Inter', fill: '#6c6c6c' }}>
-              {formatUSD(totalVC)}
-            </text>
-            <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Inter', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-          </PieChart>
-        </ResponsiveContainer>
-        <div className="flex flex-col gap-2" style={{ minWidth: 140 }}>
+      <h3 className="text-base font-semibold mb-3 font-body" style={{ color: '#073763' }}>Venture Capital Investments Across Various Stages</h3>
+      <div className="flex items-center gap-2">
+        <div style={{ width: '68%', height: 360, padding: '10px 0' }}>
+          <ResponsiveContainer width="100%" height="100%">
+            <PieChart margin={{ top: 10, right: 10, bottom: 10, left: 10 }}>
+              <Pie
+                data={vcByRound}
+                cx="50%"
+                cy="50%"
+                innerRadius={62}
+                outerRadius={125}
+                paddingAngle={1}
+                dataKey="value"
+                label={false}
+                labelLine={false}
+              >
+                {vcByRound.map((item) => (
+                  <Cell key={item.name} fill={ROUND_COLORS[item.name] || '#1B4A8C'} />
+                ))}
+              </Pie>
+              <text x="50%" y="48%" textAnchor="middle" dominantBaseline="central"
+                style={{ fontSize: 18, fontFamily: 'Inter', fontWeight: 700, fill: '#073763' }}>
+                VC Focus
+              </text>
+              <text x="50%" y="56%" textAnchor="middle" dominantBaseline="central"
+                style={{ fontSize: 13, fontFamily: 'Inter', fill: '#6c6c6c' }}>
+                {formatUSD(totalVC)}
+              </text>
+              <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Inter', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+            </PieChart>
+          </ResponsiveContainer>
+        </div>
+        <div className="flex flex-col gap-2" style={{ width: '32%', minWidth: 130 }}>
           {vcByRound.map((item) => {
             const pct = totalVC > 0 ? Math.round((item.value / totalVC) * 100) : 0;
             const lightColors = ['#bbf2ff', '#d1e9ff'];
