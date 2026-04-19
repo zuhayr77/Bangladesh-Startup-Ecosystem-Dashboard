@@ -114,13 +114,13 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
       <h2 className="dash-section-title mb-4">How Capital Flows Through the Ecosystem</h2>
       <div style={{ background: 'hsl(207, 50%, 97%)', borderRadius: 12, padding: '16px 16px 16px', position: 'relative', border: '1px solid #e0e8f0' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0 0 0 0', marginBottom: 4, marginLeft: 16, marginRight: 16 }}>
-        <span style={{ color: '#073763', fontSize: 12, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const, width: 160, textAlign: 'left' }}>
+        <span style={{ color: '#073763', fontSize: 12, fontFamily: 'Inter', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const, width: 160, textAlign: 'left' }}>
           investment source
         </span>
-        <span style={{ color: '#073763', fontSize: 12, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const, textAlign: 'center', flex: 1 }}>
+        <span style={{ color: '#073763', fontSize: 12, fontFamily: 'Inter', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const, textAlign: 'center', flex: 1 }}>
           round
         </span>
-        <span style={{ color: '#073763', fontSize: 12, fontFamily: 'Lato', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const, width: 180, textAlign: 'left', paddingLeft: 20 }}>
+        <span style={{ color: '#073763', fontSize: 12, fontFamily: 'Inter', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const, width: 180, textAlign: 'left', paddingLeft: 20 }}>
           sector
         </span>
       </div>
@@ -128,7 +128,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
         <div style={{
           position: 'absolute', left: tooltipInfo.x + 16, top: tooltipInfo.y - 10,
           background: '#fff', border: '1px solid #c8e6ff', borderRadius: 8, padding: '8px 12px',
-          fontFamily: 'Lato', fontSize: 12, boxShadow: '0 2px 8px rgba(0,0,0,0.1)', pointerEvents: 'none', zIndex: 10,
+          fontFamily: 'Inter', fontSize: 12, boxShadow: '0 2px 8px rgba(0,0,0,0.1)', pointerEvents: 'none', zIndex: 10,
         }}>
           <p style={{ color: '#073763', fontWeight: 600, margin: 0 }}>{tooltipInfo.source} → {tooltipInfo.target}</p>
           <p style={{ color: '#1B4A8C', margin: '2px 0 0' }}>${tooltipInfo.value} Mn</p>
@@ -193,19 +193,19 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
                       width={Math.max(name.length * 7.5 + 16, (`$${nodeTotal} Mn`).length * 6.5 + 16)}
                       height={32} rx={4} fill="white" stroke="#c8e6ff" strokeWidth={0.5} fillOpacity={0.95} />
                     <text x={x + width + 12} y={y + height / 2 - 5} textAnchor="start" dominantBaseline="central"
-                      style={{ fontSize: 11, fontFamily: 'Lato', fontWeight: 700 }} fill="#073763">{name}</text>
+                      style={{ fontSize: 11, fontFamily: 'Inter', fontWeight: 700 }} fill="#073763">{name}</text>
                     <text x={x + width + 12} y={y + height / 2 + 9} textAnchor="start" dominantBaseline="central"
-                      style={{ fontSize: 10, fontFamily: 'Lato', fontWeight: 400 }} fill="#1B4A8C">${nodeTotal} Mn</text>
+                      style={{ fontSize: 10, fontFamily: 'Inter', fontWeight: 400 }} fill="#1B4A8C">${nodeTotal} Mn</text>
                   </>
                 ) : (
                   <>
                     <text x={isLeft ? x - 8 : x + width + 8} y={y + height / 2 - (nodeTotal > 0 ? 7 : 0)}
                       textAnchor={isLeft ? 'end' : 'start'} dominantBaseline="central"
-                      style={{ fontSize: 12, fontFamily: 'Lato', fontWeight: 700 }} fill="#073763">{name}</text>
+                      style={{ fontSize: 12, fontFamily: 'Inter', fontWeight: 700 }} fill="#073763">{name}</text>
                     {nodeTotal > 0 && (
                       <text x={isLeft ? x - 8 : x + width + 8} y={y + height / 2 + 9}
                         textAnchor={isLeft ? 'end' : 'start'} dominantBaseline="central"
-                        style={{ fontSize: 10, fontFamily: 'Lato', fontWeight: 400 }} fill="#1B4A8C">${nodeTotal} Mn</text>
+                        style={{ fontSize: 10, fontFamily: 'Inter', fontWeight: 400 }} fill="#1B4A8C">${nodeTotal} Mn</text>
                     )}
                   </>
                 )}

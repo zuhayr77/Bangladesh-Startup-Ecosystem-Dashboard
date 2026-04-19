@@ -46,7 +46,7 @@ const CustomTreemapContent = (props: any) => {
             dominantBaseline="central"
             fill="#fff"
             fontSize={fontSize}
-            fontFamily="Lato"
+            fontFamily="Inter"
             fontWeight={700}
             stroke={isLight ? '#002D62' : 'none'}
             strokeWidth={isLight ? 0.4 : 0}
@@ -63,7 +63,7 @@ const CustomTreemapContent = (props: any) => {
                 dominantBaseline="central"
                 fill="rgba(255,255,255,0.95)"
                 fontSize={Math.max(fontSize - 2, 8)}
-                fontFamily="Lato"
+                fontFamily="Inter"
                 fontWeight={700}
                 stroke={isLight ? '#002D62' : 'none'}
                 strokeWidth={isLight ? 0.3 : 0}
@@ -78,7 +78,7 @@ const CustomTreemapContent = (props: any) => {
                 dominantBaseline="central"
                 fill="rgba(255,255,255,0.85)"
                 fontSize={Math.max(fontSize - 3, 7)}
-                fontFamily="Lato"
+                fontFamily="Inter"
                 fontWeight={700}
                 stroke={isLight ? '#002D62' : 'none'}
                 strokeWidth={isLight ? 0.3 : 0}
@@ -135,7 +135,7 @@ export function SectorTreemap({ deals, showBkash }: SectorTreemapProps) {
               if (!payload?.length) return null;
               const d = payload[0].payload;
               return (
-                <div style={{ background: '#fff', border: '1px solid #e0e8f0', borderRadius: 8, padding: 10, fontFamily: 'Lato', fontSize: 13 }}>
+                <div style={{ background: '#fff', border: '1px solid #e0e8f0', borderRadius: 8, padding: 10, fontFamily: 'Inter', fontSize: 13 }}>
                   <p style={{ fontWeight: 700, color: '#0c2a4b', marginBottom: 4 }}>{d.name}</p>
                   <p style={{ color: '#6c6c6c' }}>Funding: {formatUSD(d.funding || 0)}</p>
                   <p style={{ color: '#6c6c6c' }}>Deals: {d.count}</p>

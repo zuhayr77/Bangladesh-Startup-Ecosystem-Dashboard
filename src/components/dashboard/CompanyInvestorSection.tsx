@@ -68,7 +68,7 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
           <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#073763' }}>Top 15 Startups: Funding Raised</h3>
           <ResponsiveContainer width="100%" height={520}>
             <BarChart data={topFundedStartups} layout="vertical" barCategoryGap="14%" margin={{ left: -30, right: 10, top: 5, bottom: 5 }}>
-              <XAxis type="number" tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <XAxis type="number" scale="log" domain={[1, 1000]} ticks={[1, 10, 100, 1000]} allowDataOverflow tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <YAxis
                 dataKey="company"
                 type="category"
@@ -80,7 +80,7 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
                     const line1 = name.slice(0, splitAt);
                     const line2 = name.slice(splitAt).trim();
                     return (
-                      <text x={x} y={y} textAnchor="end" fill="#1B4A8C" fontSize={11} fontFamily="Lato"
+                      <text x={x} y={y} textAnchor="end" fill="#1B4A8C" fontSize={11} fontFamily="Inter"
                         style={{ cursor: 'pointer', textDecoration: 'underline' }}
                         onClick={() => navigate(`/company/${encodeURIComponent(payload.value)}`)}>
                         <tspan x={x} dy={-3}>{line1}</tspan>
@@ -89,7 +89,7 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
                     );
                   }
                   return (
-                    <text x={x} y={y} dy={4} textAnchor="end" fill="#1B4A8C" fontSize={11} fontFamily="Lato"
+                    <text x={x} y={y} dy={4} textAnchor="end" fill="#1B4A8C" fontSize={11} fontFamily="Inter"
                       style={{ cursor: 'pointer', textDecoration: 'underline' }}
                       onClick={() => navigate(`/company/${encodeURIComponent(payload.value)}`)}>
                       {name}
@@ -100,7 +100,7 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
               />
               <Tooltip
                 formatter={(v: number) => `$${v} Mn`}
-                contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }}
+                contentStyle={{ fontFamily: 'Inter', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }}
               />
               <Bar dataKey="amount" name="Funding Raised" radius={[0, 3, 3, 0]}>
                 {topFundedStartups.map((_, i) => (
@@ -114,7 +114,7 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
         {/* Waffle chart: Where Does Capital Come From? */}
         <div className="dash-card flex flex-col">
           <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#073763' }}>Where Does Capital Come From?</h3>
-          <p className="text-xs mb-4" style={{ color: '#6c6c6c', fontFamily: 'Lato' }}>
+          <p className="text-xs mb-4" style={{ color: '#6c6c6c', fontFamily: 'Inter' }}>
             Each square = 1% of total deals ({capitalSource.total} total)
           </p>
           <div className="flex-1 flex items-center justify-center">
@@ -142,13 +142,13 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
           <div className="flex items-center justify-center gap-6 mt-4">
             <div className="flex items-center gap-2">
               <div style={{ width: 14, height: 14, borderRadius: 3, background: GLOBAL_COLOR }} />
-              <span style={{ fontSize: 12, fontFamily: 'Lato', color: '#333' }}>
+              <span style={{ fontSize: 12, fontFamily: 'Inter', color: '#333' }}>
                 Global: {capitalSource.globalPct}% ({capitalSource.globalCount} deals)
               </span>
             </div>
             <div className="flex items-center gap-2">
               <div style={{ width: 14, height: 14, borderRadius: 3, background: LOCAL_COLOR }} />
-              <span style={{ fontSize: 12, fontFamily: 'Lato', color: '#333' }}>
+              <span style={{ fontSize: 12, fontFamily: 'Inter', color: '#333' }}>
                 Local: {capitalSource.localPct}% ({capitalSource.localCount} deals)
               </span>
             </div>

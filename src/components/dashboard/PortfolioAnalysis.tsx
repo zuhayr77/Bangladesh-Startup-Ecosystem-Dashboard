@@ -100,16 +100,16 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
               <XAxis
                 type="number"
                 scale="log"
-                domain={[1, 5000]}
-                ticks={[1, 10, 100, 1000, 5000]}
+                domain={[1, 1000]}
+                ticks={[1, 10, 100, 1000]}
                 allowDataOverflow
-                tickFormatter={(v) => `$${v}`}
-                tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }}
+                tickFormatter={(v) => `$${v} Mn`}
+                tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }}
                 tickLine={false}
                 axisLine={false}
               />
-              <YAxis dataKey="name" type="category" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#333' }} tickLine={false} axisLine={false} width={140} />
-              <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <YAxis dataKey="name" type="category" tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#333' }} tickLine={false} axisLine={false} width={140} />
+              <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Inter', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Bar dataKey="amount" radius={[0, 3, 3, 0]}>
                 {sectorFunding.map((_, i) => (
                   <Cell key={i} fill={BLUE_SHADES[i % BLUE_SHADES.length]} />
@@ -134,9 +134,23 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
                 axisLine={false}
                 height={0}
               />
-              <YAxis dataKey="name" type="category" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#333' }} tickLine={false} axisLine={false} width={110} />
-              <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-              <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
+              <YAxis dataKey="name" type="category" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#333' }} tickLine={false} axisLine={false} width={110} />
+              <Tooltip contentStyle={{ fontFamily: 'Inter', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <Legend
+                content={(props: any) => (
+                  <div style={{ display: 'flex', justifyContent: 'center', gap: 16, marginTop: 4, fontSize: 10, fontFamily: 'Inter' }}>
+                    {props.payload?.map((entry: any) => {
+                      const isLight = entry.value === 'Funding ($Mn)';
+                      return (
+                        <div key={entry.value} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                          <span style={{ display: 'inline-block', width: 12, height: 12, background: entry.color, border: isLight ? '1px solid #073763' : 'none', borderRadius: 2 }} />
+                          <span style={{ color: '#333' }}>{entry.value}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              />
               <Bar dataKey="count" name="Deal Count" fill="#073763" radius={[0, 3, 3, 0]} barSize={14} />
               <Bar dataKey="funding" name="Funding ($Mn)" fill="#bbf2ff" radius={[0, 3, 3, 0]} barSize={14} />
             </BarChart>
@@ -150,18 +164,19 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
         </h3>
         <ResponsiveContainer width="100%" height={450}>
           <ScatterChart margin={{ top: 50, right: 40, bottom: 20, left: 30 }}>
-            <XAxis type="number" dataKey="x" name="Deal Count" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} label={{ value: "Deal Count", position: "bottom", offset: 0, style: { fontSize: 12, fontFamily: 'Lato', fill: '#073763' } }} />
+            <XAxis type="number" dataKey="x" name="Deal Count" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} label={{ value: "Deal Count", position: "bottom", offset: 0, style: { fontSize: 12, fontFamily: 'Inter', fill: '#073763' } }} />
             <YAxis
               type="number"
               dataKey="y"
               name="Funding (Mn)"
               scale="log"
-              domain={[0.5, 800]}
-              ticks={[1, 5, 10, 50, 100, 200, 700]}
+              domain={[0.5, 1000]}
+              ticks={[1, 10, 100, 1000]}
               tickFormatter={(v: number) => `$${Math.round(v)} Mn`}
-              tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }}
+              tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }}
               tickLine={false}
               axisLine={false}
+              width={75}
             />
             <ZAxis type="number" dataKey="z" name="Unique Companies" range={[400, 5000]} />
             <Tooltip
@@ -169,7 +184,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
                 if (!payload?.length) return null;
                 const d = payload[0].payload;
                 return (
-                  <div style={{ background: '#fff', border: '1px solid #e0e8f0', borderRadius: 8, padding: 10, fontFamily: 'Lato', fontSize: 13 }}>
+                  <div style={{ background: '#fff', border: '1px solid #e0e8f0', borderRadius: 8, padding: 10, fontFamily: 'Inter', fontSize: 13 }}>
                     <p style={{ fontWeight: 700, color: '#073763', marginBottom: 4 }}>{d.name}</p>
                     <p style={{ color: '#6c6c6c' }}>Deals: {d.x}</p>
                     <p style={{ color: '#6c6c6c' }}>Funding: ${Math.round(d.y)} Mn</p>
@@ -198,7 +213,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
           {legendItems.map(item => (
             <div key={item.name} className="flex items-center gap-1.5">
               <div className="w-3 h-3 rounded-full flex-shrink-0" style={{ background: item.color }} />
-              <span style={{ fontSize: 11, fontFamily: 'Lato', color: '#333' }}>{item.name}</span>
+              <span style={{ fontSize: 11, fontFamily: 'Inter', color: '#333' }}>{item.name}</span>
             </div>
           ))}
         </div>

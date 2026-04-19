@@ -60,23 +60,23 @@ export function SegmentedStackedChart({ deals, showBkash }: SegmentedStackedChar
       <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#073763' }}>Funding by Stage</h3>
       <ResponsiveContainer width="100%" height={350}>
         <BarChart data={data} barCategoryGap="25%" margin={{ top: 20, right: 10, bottom: 0, left: 0 }}>
-          <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
+          <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} />
           <YAxis
             scale="log"
             domain={[1, 300]}
             ticks={[1, 5, 10, 50, 100, 300]}
             allowDataOverflow
-            tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }}
+            tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }}
             tickLine={false}
             axisLine={false}
             tickFormatter={(v) => `$${v} Mn`}
             width={60}
           />
-          <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+          <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Inter', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
           <Legend
-            wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }}
+            wrapperStyle={{ fontSize: 10, fontFamily: 'Inter' }}
             content={(props: any) => (
-              <div style={{ display: 'flex', justifyContent: 'center', gap: 16, marginTop: 4, fontSize: 10, fontFamily: 'Lato' }}>
+              <div style={{ display: 'flex', justifyContent: 'center', gap: 16, marginTop: 4, fontSize: 10, fontFamily: 'Inter' }}>
                 {props.payload?.map((entry: any) => {
                   const isLight = entry.value === 'Early Stage';
                   return (
@@ -99,7 +99,7 @@ export function SegmentedStackedChart({ deals, showBkash }: SegmentedStackedChar
           <Bar dataKey="Early Stage" stackId="a" fill={STAGE_COLORS['Early Stage']} radius={[3, 3, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
-      <p className="mt-3 text-xs italic" style={{ color: '#6c6c6c', fontFamily: 'Lato', lineHeight: 1.5 }}>
+      <p className="mt-3 text-xs italic" style={{ color: '#6c6c6c', fontFamily: 'Inter', lineHeight: 1.5 }}>
         <strong>Note:</strong> Early Stage includes Grant, Pre-Seed, and Seed rounds — typically first-time capital for validation and MVP development. 
         Growth Stage covers Pre-Series A and Series A — capital for scaling operations and market expansion. 
         Late Stage includes Series B+, M&A, Debt, and other rounds — capital for mature companies pursuing market dominance or exits.

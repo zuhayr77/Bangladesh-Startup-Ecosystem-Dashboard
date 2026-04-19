@@ -53,14 +53,14 @@ export function VCStagesPie({ data }: VCStagesPieProps) {
               ))}
             </Pie>
             <text x="50%" y="48%" textAnchor="middle" dominantBaseline="central"
-              style={{ fontSize: 18, fontFamily: 'Lato', fontWeight: 700, fill: '#073763' }}>
+              style={{ fontSize: 18, fontFamily: 'Inter', fontWeight: 700, fill: '#073763' }}>
               VC Focus
             </text>
             <text x="50%" y="56%" textAnchor="middle" dominantBaseline="central"
-              style={{ fontSize: 13, fontFamily: 'Lato', fill: '#6c6c6c' }}>
+              style={{ fontSize: 13, fontFamily: 'Inter', fill: '#6c6c6c' }}>
               {formatUSD(totalVC)}
             </text>
-            <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+            <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Inter', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
           </PieChart>
         </ResponsiveContainer>
         <div className="flex flex-col gap-2" style={{ minWidth: 140 }}>
@@ -71,7 +71,7 @@ export function VCStagesPie({ data }: VCStagesPieProps) {
             return (
               <div key={item.name} className="flex items-center gap-2">
                 <div className="w-3.5 h-3.5 rounded-sm flex-shrink-0" style={{ background: ROUND_COLORS[item.name] || '#1B4A8C', border: isLight ? '1px solid #073763' : 'none' }} />
-                <span style={{ fontSize: 12, fontFamily: 'Lato', color: '#333', lineHeight: 1.3 }}>
+                <span style={{ fontSize: 12, fontFamily: 'Inter', color: '#333', lineHeight: 1.3 }}>
                   {item.name} <span style={{ color: '#6c6c6c' }}>({pct}%)</span>
                 </span>
               </div>

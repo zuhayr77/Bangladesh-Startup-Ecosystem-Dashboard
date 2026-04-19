@@ -85,10 +85,10 @@ export function MarketStructureSection({ deals, showBkash }: MarketStructureProp
           <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Quarterly Funding</h3>
           <ResponsiveContainer width="100%" height={280}>
             <AreaChart data={quarterlyData} margin={{ top: 15, right: 10, bottom: 0, left: 0 }}>
-              <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
-              <YAxis tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-              <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-              <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
+              <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} />
+              <YAxis tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Inter', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Inter' }} />
               <Area type="monotone" dataKey="Q1" stackId="1" stroke={Q_COLORS.Q1} fill={Q_COLORS.Q1} fillOpacity={0.85} />
               <Area type="monotone" dataKey="Q2" stackId="1" stroke={Q_COLORS.Q2} fill={Q_COLORS.Q2} fillOpacity={0.75} />
               <Area type="monotone" dataKey="Q3" stackId="1" stroke={Q_COLORS.Q3} fill={Q_COLORS.Q3} fillOpacity={0.65} />
@@ -102,15 +102,15 @@ export function MarketStructureSection({ deals, showBkash }: MarketStructureProp
           <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#0c2a4b' }}>Annual Deals & Funding</h3>
           <ResponsiveContainer width="100%" height={280}>
             <ScatterChart margin={{ top: 15, right: 10, bottom: 10, left: 10 }}>
-              <XAxis type="number" dataKey="deals" name="Deals" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} label={{ value: "Deal Count", position: "bottom", offset: -2, style: { fontSize: 11, fontFamily: 'Lato', fill: '#0c2a4b' } }} />
-              <YAxis type="number" dataKey="funding" name="Funding" tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <XAxis type="number" dataKey="deals" name="Deals" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} label={{ value: "Deal Count", position: "bottom", offset: -2, style: { fontSize: 11, fontFamily: 'Inter', fill: '#0c2a4b' } }} />
+              <YAxis type="number" dataKey="funding" name="Funding" tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <ZAxis range={[200, 200]} />
               <Tooltip
                 content={({ payload }) => {
                   if (!payload?.length) return null;
                   const d = payload[0].payload;
                   return (
-                    <div style={{ background: '#fff', border: '1px solid #e0e8f0', borderRadius: 8, padding: 10, fontFamily: 'Lato', fontSize: 13 }}>
+                    <div style={{ background: '#fff', border: '1px solid #e0e8f0', borderRadius: 8, padding: 10, fontFamily: 'Inter', fontSize: 13 }}>
                       <p style={{ fontWeight: 700, color: '#0c2a4b' }}>{d.year}</p>
                       <p style={{ color: '#6c6c6c' }}>Deals: {d.deals}</p>
                       <p style={{ color: '#6c6c6c' }}>Funding: ${d.funding} Mn</p>

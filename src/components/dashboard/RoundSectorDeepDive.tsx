@@ -62,21 +62,21 @@ export function RoundSectorDeepDive({ deals, showBkash }: RoundSectorDeepDivePro
       <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#073763' }}>Round-Level Funding Over Time</h3>
       <ResponsiveContainer width="100%" height={300}>
         <BarChart data={roundByYear} barCategoryGap="20%" margin={{ top: 20, right: 10, left: 0, bottom: 5 }}>
-          <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
+          <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} />
           <YAxis
             domain={[0, 100]}
             ticks={[0, 25, 50, 75, 100]}
             tickFormatter={(v) => `${v}%`}
-            tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }}
+            tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }}
             tickLine={false}
             axisLine={false}
             width={45}
           />
-          <Tooltip formatter={(v: number) => `${v}%`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+          <Tooltip formatter={(v: number) => `${v}%`} contentStyle={{ fontFamily: 'Inter', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
           <Legend
-            wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }}
+            wrapperStyle={{ fontSize: 10, fontFamily: 'Inter' }}
             content={(props: any) => (
-              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12, marginTop: 4, fontSize: 10, fontFamily: 'Lato' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12, marginTop: 4, fontSize: 10, fontFamily: 'Inter' }}>
                 {props.payload?.map((entry: any) => {
                   const lightColors = ['#bbf2ff', '#90CAF9', '#aee8fb', '#b0d9f7', '#c8e6ff', '#d1e9ff'];
                   const isLight = lightColors.includes(entry.color);

@@ -73,8 +73,8 @@ export function KPICards({ deals, showBkash }: KPICardsProps) {
               onMouseEnter={() => setHoveredIndex(i)}
               onMouseLeave={() => setHoveredIndex(null)}
             >
-              <span className="dash-kpi-label text-xs leading-tight" style={{ color: isHovered ? '#bbf2ff' : undefined, transition: 'color 0.2s' }}>{kpi.label}</span>
-              <span className="dash-kpi-value whitespace-nowrap text-2xl" style={{ fontWeight: 700, color: isHovered ? '#bbf2ff' : undefined, transition: 'color 0.2s' }}>{kpi.value}</span>
+              <span className="dash-kpi-label leading-tight" style={{ fontSize: '0.95rem', color: isHovered ? '#bbf2ff' : undefined, transition: 'color 0.2s' }}>{kpi.label}</span>
+              <span className="dash-kpi-value whitespace-nowrap" style={{ fontSize: '1.875rem', fontWeight: 700, color: isHovered ? '#bbf2ff' : undefined, transition: 'color 0.2s' }}>{kpi.value}</span>
             </div>
           );
         })}
