@@ -69,10 +69,10 @@ export function Sheet17Charts({ deals }: Sheet17ChartsProps) {
           <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Deal Transparency</h3>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={disclosureData} barCategoryGap="25%">
-              <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
-              <YAxis tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-              <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-              <Legend wrapperStyle={{ fontSize: 11, fontFamily: 'Lato' }} />
+              <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} />
+              <YAxis tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <Tooltip contentStyle={{ fontFamily: 'Inter', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <Legend wrapperStyle={{ fontSize: 11, fontFamily: 'Inter' }} />
               <Bar dataKey="Disclosed" stackId="a" fill="#002D62" />
               <Bar dataKey="Undisclosed" stackId="a" fill="#7EC8F5" radius={[3, 3, 0, 0]} />
             </BarChart>
@@ -83,10 +83,10 @@ export function Sheet17Charts({ deals }: Sheet17ChartsProps) {
           <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Global vs Local Share Over Time</h3>
           <ResponsiveContainer width="100%" height={300}>
             <AreaChart data={sourceShare}>
-              <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
-              <YAxis tickFormatter={(v: number) => `${v}%`} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} domain={[0, 100]} />
-              <Tooltip formatter={(v: number) => `${v}%`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-              <Legend wrapperStyle={{ fontSize: 11, fontFamily: 'Lato' }} />
+              <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} />
+              <YAxis tickFormatter={(v: number) => `${v}%`} tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} domain={[0, 100]} />
+              <Tooltip formatter={(v: number) => `${v}%`} contentStyle={{ fontFamily: 'Inter', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <Legend wrapperStyle={{ fontSize: 11, fontFamily: 'Inter' }} />
               <Area type="monotone" dataKey="Global" stackId="1" stroke="#002D62" fill="#002D62" fillOpacity={0.85} />
               <Area type="monotone" dataKey="Local" stackId="1" stroke="#4A9BE8" fill="#4A9BE8" fillOpacity={0.7} />
             </AreaChart>
@@ -97,9 +97,9 @@ export function Sheet17Charts({ deals }: Sheet17ChartsProps) {
           <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Sector Concentration Over Time</h3>
           <ResponsiveContainer width="100%" height={300}>
             <ComposedChart data={sectorConcentration}>
-              <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
-              <YAxis tickFormatter={(v: number) => `${v}%`} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} domain={[0, 100]} />
-              <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} />
+              <YAxis tickFormatter={(v: number) => `${v}%`} tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} domain={[0, 100]} />
+              <Tooltip contentStyle={{ fontFamily: 'Inter', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
               <Bar dataKey="Top Sector Share" fill="#002D62" name="Top Sector Share" radius={[3, 3, 0, 0]} barSize={20}>
                 {sectorConcentration.map((_, i) => (
                   <Cell key={i} fill={BLUE_SHADES[i % BLUE_SHADES.length]} />

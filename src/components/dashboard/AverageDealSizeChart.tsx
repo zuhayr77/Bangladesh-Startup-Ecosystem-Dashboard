@@ -32,22 +32,22 @@ export function AverageDealSizeChart({ deals, showBkash }: AverageDealSizeChartP
       <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Average Deal Size & Deal Count</h3>
       <ResponsiveContainer width="100%" height={300}>
         <AreaChart data={data}>
-          <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
+          <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} />
           <YAxis
             yAxisId="left"
             tickFormatter={(v: number) => `$${v} Mn`}
-            tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }}
+            tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }}
             tickLine={false}
             axisLine={false}
           />
           <YAxis
             yAxisId="right"
             orientation="right"
-            tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#f4a261' }}
+            tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#f4a261' }}
             tickLine={false}
             axisLine={false}
           />
-          <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+          <Tooltip contentStyle={{ fontFamily: 'Inter', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
           <Area yAxisId="left" type="monotone" dataKey="Avg Deal Size" stroke="#002D62" fill="#002D62" fillOpacity={0.2} strokeWidth={2.5} name="Avg Deal Size ($Mn)" />
           <Area yAxisId="right" type="monotone" dataKey="Deal Count" stroke="#f4a261" fill="#f4a261" fillOpacity={0.15} strokeWidth={2} name="Deal Count" />
         </AreaChart>

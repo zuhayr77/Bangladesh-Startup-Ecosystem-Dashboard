@@ -43,9 +43,9 @@ export function SectorRoundSection({ deals, showBkash }: SectorRoundProps) {
       <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Funding by Investment Round</h3>
       <ResponsiveContainer width="100%" height={300}>
         <BarChart data={roundData} layout="vertical" barCategoryGap="18%" margin={{ left: 0, right: 10, top: 5, bottom: 5 }}>
-          <XAxis type="number" tickFormatter={(v) => `$${v}M`} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-          <YAxis dataKey="round" type="category" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#333' }} tickLine={false} axisLine={false} width={90} />
-          <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+          <XAxis type="number" tickFormatter={(v) => `$${v}M`} tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+          <YAxis dataKey="round" type="category" tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#333' }} tickLine={false} axisLine={false} width={90} />
+          <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Inter', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
           <Bar dataKey="amount" radius={[0, 3, 3, 0]}>
             {roundData.map((row, i) => (
               <Cell key={i} fill={ROUND_COLORS[row.round] || '#1B4A8C'} />
@@ -53,7 +53,7 @@ export function SectorRoundSection({ deals, showBkash }: SectorRoundProps) {
           </Bar>
         </BarChart>
       </ResponsiveContainer>
-      <p className="mt-2 text-xs italic" style={{ color: '#6c6c6c', fontFamily: 'Lato', lineHeight: 1.5 }}>
+      <p className="mt-2 text-xs italic" style={{ color: '#6c6c6c', fontFamily: 'Inter', lineHeight: 1.5 }}>
         <strong>Note:</strong> Rounds are ordered from earliest (Grant) to latest (Series B+). 
         M&A and Debt are non-equity transactions. "Unknown" covers deals with undisclosed round types.
       </p>
