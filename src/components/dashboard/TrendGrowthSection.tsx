@@ -48,9 +48,38 @@ export function TrendGrowthSection({ deals, showBkash }: TrendGrowthProps) {
       <ResponsiveContainer width="100%" height={300}>
         <BarChart data={sourceByYear} barCategoryGap="20%" margin={{ top: 20, right: 10, left: 0, bottom: 0 }}>
           <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
-          <YAxis tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} domain={[0, 500]} />
+          <YAxis
+            scale="log"
+            domain={[1, 1000]}
+            ticks={[1, 5, 10, 50, 100, 500, 1000]}
+            allowDataOverflow
+            tickFormatter={(v) => `$${v}`}
+            tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }}
+            tickLine={false}
+            axisLine={false}
+          />
           <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-          <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
+          <Legend
+            wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }}
+            content={(props: any) => (
+              <div style={{ display: 'flex', justifyContent: 'center', gap: 16, marginTop: 4, fontSize: 10, fontFamily: 'Lato' }}>
+                {props.payload?.map((entry: any) => {
+                  const isLocal = entry.value === 'Local';
+                  return (
+                    <div key={entry.value} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                      <span style={{
+                        display: 'inline-block', width: 12, height: 12,
+                        background: entry.color,
+                        border: isLocal ? '1px solid #073763' : 'none',
+                        borderRadius: 2,
+                      }} />
+                      <span style={{ color: '#333' }}>{entry.value}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          />
           <Bar dataKey="Global" stackId="a" fill={GLOBAL_COLOR} />
           <Bar dataKey="Local" stackId="a" fill={LOCAL_COLOR} radius={[3, 3, 0, 0]} />
         </BarChart>
