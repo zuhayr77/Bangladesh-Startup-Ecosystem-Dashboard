@@ -38,6 +38,24 @@ function RoundedTerminalBar(props: any) {
   return <path d={path} fill={fill} />;
 }
 
+function LocalBar(props: any) {
+  const { fill, x = 0, y = 0, width = 0, height = 0 } = props;
+  if (!width || !height) return null;
+  const radius = Math.min(3, height / 2, width / 2);
+  const right = x + width;
+  const bottom = y + height;
+  const path = [
+    `M${x},${y}`,
+    `H${right - radius}`,
+    `Q${right},${y} ${right},${y + radius}`,
+    `V${bottom - radius}`,
+    `Q${right},${bottom} ${right - radius},${bottom}`,
+    `H${x}`,
+    'Z',
+  ].join(' ');
+  return <path d={path} fill={fill} />;
+}
+
 export function InvestmentSourceSection({ deals, showBkash }: InvestmentSourceProps) {
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
 
