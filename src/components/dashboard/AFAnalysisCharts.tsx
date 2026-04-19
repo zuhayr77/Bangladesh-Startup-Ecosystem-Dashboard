@@ -66,7 +66,27 @@ export function AFAnalysisCharts({ data }: AFAnalysisChartsProps) {
               <XAxis type="number" tickFormatter={(v) => `${v}%`} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <YAxis dataKey="sector" type="category" tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#333' }} tickLine={false} axisLine={false} width={210} />
               <Tooltip formatter={(v: number) => `${v}%`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-              <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
+              <Legend
+                wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }}
+                content={(props: any) => (
+                  <div style={{ display: 'flex', justifyContent: 'center', gap: 16, marginTop: 4, fontSize: 10, fontFamily: 'Lato' }}>
+                    {props.payload?.map((entry: any) => {
+                      const isLight = entry.value === 'Other';
+                      return (
+                        <div key={entry.value} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                          <span style={{
+                            display: 'inline-block', width: 12, height: 12,
+                            background: entry.color,
+                            border: isLight ? '1px solid #073763' : 'none',
+                            borderRadius: 2,
+                          }} />
+                          <span style={{ color: '#333' }}>{entry.value}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              />
               <Bar dataKey="Venture Capital" fill="#073763" radius={[0, 3, 3, 0]} barSize={12} />
               <Bar dataKey="Other" fill="#bbf2ff" radius={[0, 3, 3, 0]} barSize={12} />
             </BarChart>

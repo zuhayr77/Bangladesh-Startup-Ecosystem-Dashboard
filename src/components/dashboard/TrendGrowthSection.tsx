@@ -53,7 +53,7 @@ export function TrendGrowthSection({ deals, showBkash }: TrendGrowthProps) {
             domain={[1, 1000]}
             ticks={[1, 5, 10, 50, 100, 500, 1000]}
             allowDataOverflow
-            tickFormatter={(v) => `$${v}`}
+            tickFormatter={(v) => `$${v} Mn`}
             tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }}
             tickLine={false}
             axisLine={false}

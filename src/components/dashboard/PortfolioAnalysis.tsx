@@ -129,9 +129,10 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
                 domain={[1, 5000]}
                 ticks={[1, 10, 100, 1000, 5000]}
                 allowDataOverflow
-                tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }}
+                tick={false}
                 tickLine={false}
                 axisLine={false}
+                height={0}
               />
               <YAxis dataKey="name" type="category" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#333' }} tickLine={false} axisLine={false} width={110} />
               <Tooltip contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
