@@ -42,8 +42,17 @@ export function RoundSectorDeepDive({ deals, showBkash }: RoundSectorDeepDivePro
 
     return grouped.map(({ label, years: yrs }) => {
       const yd = filtered.filter((d) => yrs.includes(d.year));
+      const totals: Record<string, number> = {};
+      let total = 0;
+      allRounds.forEach((r) => {
+        const v = yd.filter((d) => d.round === r).reduce((s, d) => s + d.amountUSD, 0);
+        totals[r] = v;
+        total += v;
+      });
       const row: Record<string, any> = { year: label };
-      allRounds.forEach((r) => { row[r] = Math.round(yd.filter((d) => d.round === r).reduce((s, d) => s + d.amountUSD, 0) / 1_000_000); });
+      allRounds.forEach((r) => {
+        row[r] = total > 0 ? Math.round((totals[r] / total) * 1000) / 10 : 0;
+      });
       return row;
     });
   }, [filtered, allRounds]);
@@ -52,19 +61,18 @@ export function RoundSectorDeepDive({ deals, showBkash }: RoundSectorDeepDivePro
     <div className="dash-card">
       <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#073763' }}>Round-Level Funding Over Time</h3>
       <ResponsiveContainer width="100%" height={300}>
-        <BarChart data={roundByYear} barCategoryGap="20%" margin={{ top: 20, right: 10, left: 10, bottom: 5 }}>
+        <BarChart data={roundByYear} barCategoryGap="20%" margin={{ top: 20, right: 10, left: 0, bottom: 5 }}>
           <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
           <YAxis
-            scale="log"
-            domain={[1, 1000]}
-            ticks={[1, 5, 10, 50, 100, 500, 1000]}
-            allowDataOverflow
-            tickFormatter={(v) => `$${v} Mn`}
+            domain={[0, 100]}
+            ticks={[0, 25, 50, 75, 100]}
+            tickFormatter={(v) => `${v}%`}
             tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }}
             tickLine={false}
             axisLine={false}
+            width={45}
           />
-          <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+          <Tooltip formatter={(v: number) => `${v}%`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
           <Legend
             wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }}
             content={(props: any) => (

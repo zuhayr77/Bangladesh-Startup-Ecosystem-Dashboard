@@ -22,24 +22,19 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
   
 
-  // Startups that raised multiple rounds
-  const multiRoundStartups = useMemo(() => {
-    const companyRounds: Record<string, Set<string>> = {};
+  // Top 15 startups by total funding raised
+  const topFundedStartups = useMemo(() => {
     const companyFunding: Record<string, number> = {};
     filtered.forEach((d) => {
-      if (!d.company || !d.round) return;
-      if (!companyRounds[d.company]) companyRounds[d.company] = new Set();
-      companyRounds[d.company].add(d.round);
+      if (!d.company) return;
       companyFunding[d.company] = (companyFunding[d.company] || 0) + d.amountUSD;
     });
-    return Object.entries(companyRounds)
-      .filter(([_, rounds]) => rounds.size >= 2)
-      .sort((a, b) => b[1].size - a[1].size || (companyFunding[b[0]] || 0) - (companyFunding[a[0]] || 0))
+    return Object.entries(companyFunding)
+      .sort((a, b) => b[1] - a[1])
       .slice(0, 15)
-      .map(([company, rounds]) => ({
+      .map(([company, amount]) => ({
         company,
-        amount: companyFunding[company],
-        rounds: rounds.size,
+        amount: Math.round(amount / 1_000_000),
       }));
   }, [filtered]);
 
@@ -68,12 +63,12 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
     <div id="company-investor-section">
       <h2 className="dash-section-title mb-4">Company & Investor Overview</h2>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        {/* Multi-round startups */}
+        {/* Top 15 startups by funding */}
         <div className="dash-card">
-          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#073763' }}>Startups with Multiple Funding Rounds</h3>
+          <h3 className="text-sm font-semibold mb-4 font-body" style={{ color: '#073763' }}>Top 15 Startups: Funding Raised</h3>
           <ResponsiveContainer width="100%" height={520}>
-            <BarChart data={multiRoundStartups} layout="vertical" barCategoryGap="14%" margin={{ left: -30, right: 10, top: 5, bottom: 5 }}>
-              <XAxis type="number" domain={[0, 'auto']} allowDecimals={false} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} label={{ value: 'Number of Rounds', position: 'insideBottom', offset: -2, fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} />
+            <BarChart data={topFundedStartups} layout="vertical" barCategoryGap="14%" margin={{ left: -30, right: 10, top: 5, bottom: 5 }}>
+              <XAxis type="number" tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 10, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <YAxis
                 dataKey="company"
                 type="category"
@@ -104,11 +99,11 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
                 tickLine={false} axisLine={false} width={120} mirror={false}
               />
               <Tooltip
-                formatter={(v: number, name: string) => name === 'rounds' ? `${v} rounds` : `${v} rounds`}
+                formatter={(v: number) => `$${v} Mn`}
                 contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }}
               />
-              <Bar dataKey="rounds" name="Funding Rounds" radius={[0, 3, 3, 0]}>
-                {multiRoundStartups.map((_, i) => (
+              <Bar dataKey="amount" name="Funding Raised" radius={[0, 3, 3, 0]}>
+                {topFundedStartups.map((_, i) => (
                   <Cell key={i} fill={BLUE_SHADES[i % BLUE_SHADES.length]} />
                 ))}
               </Bar>

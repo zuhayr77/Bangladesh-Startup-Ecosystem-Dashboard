@@ -5,12 +5,12 @@ import { useChartHover } from "@/hooks/useChartHover";
 import { FilterDropdown } from "@/components/dashboard/FilterDropdown";
 import { KPICards } from "@/components/dashboard/KPICards";
 import { FundingBarChart } from "@/components/dashboard/FundingBarChart";
-import { InvestmentSourceSection } from "@/components/dashboard/InvestmentSourceSection";
+import { InvestorTypeBreakdown } from "@/components/dashboard/InvestmentSourceSection";
 import { TrendGrowthSection } from "@/components/dashboard/TrendGrowthSection";
 import { PortfolioAnalysis } from "@/components/dashboard/PortfolioAnalysis";
 import { SegmentedStackedChart } from "@/components/dashboard/SegmentedStackedChart";
 import { SectorTreemap } from "@/components/dashboard/SectorTreemap";
-import { AFAnalysisCharts } from "@/components/dashboard/AFAnalysisCharts";
+import { VCStagesPie } from "@/components/dashboard/AFAnalysisCharts";
 import { CompanyInvestorSection } from "@/components/dashboard/CompanyInvestorSection";
 import { RoundSectorDeepDive } from "@/components/dashboard/RoundSectorDeepDive";
 import { FundingFlowChart } from "@/components/dashboard/FundingFlowChart";
@@ -27,7 +27,7 @@ const Index = () => {
   const [roundFilter, setRoundFilter] = useState<string[]>([]);
   const [sourceFilter, setSourceFilter] = useState<string[]>([]);
   const [investorTypeFilter, setInvestorTypeFilter] = useState<string[]>([]);
-  const [showBkash, setShowBkash] = useState(true);
+  const showBkash = true;
 
   useEffect(() => {
     const state = location.state as { scrollToSection?: string } | null;
@@ -108,52 +108,22 @@ const Index = () => {
 
         {/* Main Chart + KPIs */}
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-4 mb-4">
-          <FundingBarChart deals={filteredDeals} showBkash={showBkash} />
-          <div>
-            <KPICards deals={filteredDeals} showBkash={showBkash} />
-            <label
-              className="dash-bkash-btn mt-3 group"
-              style={{ background: '#bbf2ff', color: '#073763', border: 'none', transition: 'all 0.2s' }}
-              onMouseEnter={(e) => {
-                const label = e.currentTarget;
-                label.style.color = '#ffffff';
-                const checkbox = label.querySelector('input');
-                if (checkbox) { checkbox.style.outline = '1px solid white'; checkbox.style.outlineOffset = '0px'; }
-              }}
-              onMouseLeave={(e) => {
-                const label = e.currentTarget;
-                label.style.color = '#073763';
-                const checkbox = label.querySelector('input');
-                if (checkbox) { checkbox.style.outline = 'none'; }
-              }}
-            >
-              <input
-                type="checkbox"
-                checked={showBkash}
-                onChange={(e) => setShowBkash(e.target.checked)}
-                style={{ accentColor: '#073763' }}
-              />
-              <span>bKash-SoftBank Deal</span>
-            </label>
-          </div>
+          <FundingBarChart deals={filteredDeals} />
+          <KPICards deals={filteredDeals} showBkash={showBkash} />
         </div>
 
         {/* Sections */}
         <div className="space-y-8">
-          <InvestmentSourceSection deals={filteredDeals} showBkash={showBkash} />
-          <SectorTreemap deals={filteredDeals} showBkash={showBkash} />
-
-          {/* Venture Capital Overview */}
-          {afData && <AFAnalysisCharts data={afData} />}
-
-          {/* Trends & Growth */}
+          {/* Investor Type Breakdown + VC stages pie */}
           <div>
-            <h2 className="dash-section-title mb-4">Trends & Growth</h2>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
-              <TrendGrowthSection deals={filteredDeals} showBkash={showBkash} />
-              <RoundSectorDeepDive deals={filteredDeals} showBkash={showBkash} />
+            <h2 className="dash-section-title mb-4">Investment Source Analysis</h2>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              {afData && <VCStagesPie data={afData} />}
+              <InvestorTypeBreakdown deals={filteredDeals} showBkash={showBkash} />
             </div>
           </div>
+
+          <SectorTreemap deals={filteredDeals} showBkash={showBkash} />
 
           {/* Funding Composition — Funding by Stage */}
           <div>
@@ -164,22 +134,15 @@ const Index = () => {
           <CompanyInvestorSection deals={filteredDeals} showBkash={showBkash} />
           <FundingFlowChart deals={filteredDeals} showBkash={showBkash} />
           <PortfolioAnalysis deals={filteredDeals} showBkash={showBkash} />
-        </div>
 
-        {/* Data Source Note */}
-        <div className="mt-8 pt-4" style={{ borderTop: '1px solid #e0e8f0' }}>
-          <p className="text-xs text-center" style={{ color: '#6c6c6c', fontFamily: 'Lato' }}>
-            Data sourced from{' '}
-            <a
-              href="https://docs.google.com/spreadsheets/d/1GlU3H3Mj5cwzwsIAlN7pTfgcAEFw-_2gxb_s1gty9JM/edit"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: '#2E6EB5', textDecoration: 'underline' }}
-            >
-              LightCastle Partners Data
-            </a>
-            {' '}· Auto-refreshes every 5 minutes
-          </p>
+          {/* Trends & Growth — moved to bottom */}
+          <div>
+            <h2 className="dash-section-title mb-4">Trends & Growth</h2>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
+              <TrendGrowthSection deals={filteredDeals} showBkash={showBkash} />
+              <RoundSectorDeepDive deals={filteredDeals} showBkash={showBkash} />
+            </div>
+          </div>
         </div>
       </div>
     </div>

@@ -61,9 +61,39 @@ export function SegmentedStackedChart({ deals, showBkash }: SegmentedStackedChar
       <ResponsiveContainer width="100%" height={350}>
         <BarChart data={data} barCategoryGap="25%" margin={{ top: 20, right: 10, bottom: 0, left: 0 }}>
           <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} />
-          <YAxis tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }} tickLine={false} axisLine={false} tickFormatter={(v) => `$${v} Mn`} domain={[0, 500]} />
+          <YAxis
+            scale="log"
+            domain={[1, 300]}
+            ticks={[1, 5, 10, 50, 100, 300]}
+            allowDataOverflow
+            tick={{ fontSize: 11, fontFamily: 'Lato', fill: '#6c6c6c' }}
+            tickLine={false}
+            axisLine={false}
+            tickFormatter={(v) => `$${v} Mn`}
+            width={60}
+          />
           <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Lato', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
-          <Legend wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }} />
+          <Legend
+            wrapperStyle={{ fontSize: 10, fontFamily: 'Lato' }}
+            content={(props: any) => (
+              <div style={{ display: 'flex', justifyContent: 'center', gap: 16, marginTop: 4, fontSize: 10, fontFamily: 'Lato' }}>
+                {props.payload?.map((entry: any) => {
+                  const isLight = entry.value === 'Early Stage';
+                  return (
+                    <div key={entry.value} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                      <span style={{
+                        display: 'inline-block', width: 12, height: 12,
+                        background: entry.color,
+                        border: isLight ? '1px solid #073763' : 'none',
+                        borderRadius: 2,
+                      }} />
+                      <span style={{ color: '#333' }}>{entry.value}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          />
           <Bar dataKey="Late Stage" stackId="a" fill={STAGE_COLORS['Late Stage']} />
           <Bar dataKey="Growth Stage" stackId="a" fill={STAGE_COLORS['Growth Stage']} />
           <Bar dataKey="Early Stage" stackId="a" fill={STAGE_COLORS['Early Stage']} radius={[3, 3, 0, 0]} />
