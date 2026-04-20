@@ -61,7 +61,18 @@ export function VCStagesPie({ data }: VCStagesPieProps) {
                 style={{ fontSize: 13, fontFamily: 'Inter', fill: '#6c6c6c' }}>
                 {formatUSD(totalVC)}
               </text>
-              <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Inter', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <Tooltip
+                content={({ active, payload }: any) => {
+                  if (!active || !payload?.length) return null;
+                  const p = payload[0];
+                  return (
+                    <div style={{ background: '#fff', border: '1px solid #e0e8f0', borderRadius: 8, padding: 10, fontFamily: 'Inter', fontSize: 13 }}>
+                      <p style={{ fontWeight: 700, color: '#073763', margin: '0 0 4px 0' }}>{p.name}</p>
+                      <p style={{ color: '#073763', margin: 0 }}>{formatUSD(p.value as number)}</p>
+                    </div>
+                  );
+                }}
+              />
             </PieChart>
           </ResponsiveContainer>
         </div>

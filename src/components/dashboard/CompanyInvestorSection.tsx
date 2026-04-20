@@ -68,7 +68,7 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
           <h3 className="text-base font-semibold mb-4 font-body" style={{ color: '#073763' }}>Top 15 Startups: Funding Raised</h3>
           <ResponsiveContainer width="100%" height={520}>
             <BarChart data={topFundedStartups} layout="vertical" barCategoryGap="14%" margin={{ left: -30, right: 10, top: 5, bottom: 5 }}>
-              <XAxis type="number" scale="log" domain={[1, 1000]} ticks={[1, 10, 100, 1000]} allowDataOverflow tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+              <XAxis type="number" scale="log" domain={[1, 500]} ticks={[1, 10, 100, 500]} allowDataOverflow tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <YAxis
                 dataKey="company"
                 type="category"
@@ -99,8 +99,15 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
                 tickLine={false} axisLine={false} width={120} mirror={false}
               />
               <Tooltip
-                formatter={(v: number) => `$${v} Mn`}
-                contentStyle={{ fontFamily: 'Inter', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }}
+                content={({ active, payload, label }: any) => {
+                  if (!active || !payload?.length) return null;
+                  return (
+                    <div style={{ background: '#fff', border: '1px solid #e0e8f0', borderRadius: 8, padding: 10, fontFamily: 'Inter', fontSize: 13 }}>
+                      <p style={{ fontWeight: 700, color: '#073763', margin: '0 0 4px 0' }}>{label}</p>
+                      <p style={{ color: '#073763', margin: 0 }}>Funding : ${payload[0].value} Mn</p>
+                    </div>
+                  );
+                }}
               />
               <Bar dataKey="amount" name="Funding Raised" radius={[0, 3, 3, 0]}>
                 {topFundedStartups.map((_, i) => (

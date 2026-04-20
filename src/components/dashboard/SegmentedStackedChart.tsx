@@ -63,8 +63,8 @@ export function SegmentedStackedChart({ deals, showBkash }: SegmentedStackedChar
           <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} />
           <YAxis
             scale="log"
-            domain={[1, 300]}
-            ticks={[1, 5, 10, 50, 100, 300]}
+            domain={[0.5, 500]}
+            ticks={[1, 5, 10, 50, 100, 500]}
             allowDataOverflow
             tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }}
             tickLine={false}
@@ -72,7 +72,26 @@ export function SegmentedStackedChart({ deals, showBkash }: SegmentedStackedChar
             tickFormatter={(v) => `$${v} Mn`}
             width={60}
           />
-          <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Inter', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+          <Tooltip
+            content={({ active, payload, label }: any) => {
+              if (!active || !payload?.length) return null;
+              return (
+                <div style={{ background: '#fff', border: '1px solid #e0e8f0', borderRadius: 8, padding: 10, fontFamily: 'Inter', fontSize: 13 }}>
+                  <p style={{ fontWeight: 700, color: '#073763', margin: '0 0 4px 0' }}>{label}</p>
+                  {payload.map((p: any) => {
+                    const isLight = p.color === '#bbf2ff';
+                    return (
+                      <p key={p.dataKey} style={{
+                        color: p.color,
+                        margin: 0,
+                        ...(isLight ? { WebkitTextStroke: '0.4px #073763' } : {}),
+                      }}>{p.dataKey} : ${p.value} Mn</p>
+                    );
+                  })}
+                </div>
+              );
+            }}
+          />
           <Legend
             wrapperStyle={{ fontSize: 10, fontFamily: 'Inter' }}
             content={(props: any) => (
@@ -94,9 +113,9 @@ export function SegmentedStackedChart({ deals, showBkash }: SegmentedStackedChar
               </div>
             )}
           />
-          <Bar dataKey="Late Stage" stackId="a" fill={STAGE_COLORS['Late Stage']} />
-          <Bar dataKey="Growth Stage" stackId="a" fill={STAGE_COLORS['Growth Stage']} />
-          <Bar dataKey="Early Stage" stackId="a" fill={STAGE_COLORS['Early Stage']} radius={[3, 3, 0, 0]} />
+          <Bar dataKey="Late Stage" fill={STAGE_COLORS['Late Stage']} radius={[3, 3, 0, 0]} />
+          <Bar dataKey="Growth Stage" fill={STAGE_COLORS['Growth Stage']} radius={[3, 3, 0, 0]} />
+          <Bar dataKey="Early Stage" fill={STAGE_COLORS['Early Stage']} radius={[3, 3, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
       <p className="mt-3 text-xs italic" style={{ color: '#6c6c6c', fontFamily: 'Inter', lineHeight: 1.5 }}>

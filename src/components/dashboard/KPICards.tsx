@@ -18,7 +18,7 @@ export function KPICards({ deals, showBkash }: KPICardsProps) {
     const publiclyDisclosed = filtered.filter((d) => d.announcement?.toLowerCase() === "disclosed").length;
     const globalFunding = filtered.filter((d) => d.investmentSource === "Global").reduce((s, d) => s + d.amountUSD, 0);
     const localFunding = filtered.filter((d) => d.investmentSource === "Local").reduce((s, d) => s + d.amountUSD, 0);
-    const earlyStageRounds = ["Grant", "Pre-Seed", "Seed"];
+    const earlyStageRounds = ["Grant", "Pre-Seed", "Seed", "Pre-Series A"];
     const earlyDeals = filtered.filter((d) => earlyStageRounds.includes(d.round));
     const earlyStageFunding = earlyDeals.reduce((s, d) => s + d.amountUSD, 0);
     const earlyStageDeals = earlyDeals.length;
@@ -62,14 +62,16 @@ export function KPICards({ deals, showBkash }: KPICardsProps) {
           return (
             <div
               key={i}
-              className="dash-kpi flex flex-col items-center justify-center gap-1 p-3 text-center"
+              className="dash-kpi flex flex-col items-center justify-center gap-2.5 p-3 text-center"
               style={{
                 transition: 'transform 0.2s ease-out, color 0.2s ease-out, box-shadow 0.2s ease-out',
                 cursor: 'pointer',
                 transform: isHovered ? 'scale(1.05)' : 'scale(1)',
-                boxShadow: isHovered ? `inset 0 0 0 1px ${hoverColor}` : 'inset 0 0 0 1px rgba(187,242,255,0.55)',
+                boxShadow: isHovered
+                  ? `inset 0 0 0 2px ${hoverColor}`
+                  : 'inset 0 0 0 1px #073763',
                 borderRadius: 8,
-                minHeight: 80,
+                minHeight: 84,
               }}
               onMouseEnter={() => setHoveredIndex(i)}
               onMouseLeave={() => setHoveredIndex(null)}
@@ -80,7 +82,7 @@ export function KPICards({ deals, showBkash }: KPICardsProps) {
           );
         })}
       </div>
-      <p className="text-xs text-muted-foreground mt-2">*Grant, Pre-Seed, and Seed Rounds</p>
+      <p className="text-xs text-muted-foreground mt-2">*Grant, Pre-Seed, Seed, and Pre-Series A Rounds</p>
     </div>
   );
 }
