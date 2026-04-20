@@ -5,6 +5,8 @@ import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell,
   PieChart, Pie, AreaChart, Area, LineChart, Line,
 } from "recharts";
+import { DashboardFooter } from "@/components/dashboard/DashboardFooter";
+import { useChartHover } from "@/hooks/useChartHover";
 
 const BLUE_SHADES = [
   '#002D62', '#0c2a4b', '#1B4A8C', '#2E6EB5', '#4A9BE8',
@@ -55,6 +57,9 @@ const CompanyProfile = () => {
   const { data: allDeals, isLoading } = useSheetData();
   const { data: companyDBData } = useCompanyDB();
   const [activeSection, setActiveSection] = useState('overview');
+  const [hoveredPill, setHoveredPill] = useState<string | null>(null);
+  const [hoveredKpi, setHoveredKpi] = useState<number | null>(null);
+  useChartHover();
 
   // Scroll to top on mount
   useEffect(() => {
@@ -235,21 +240,31 @@ const CompanyProfile = () => {
               </div>
               {pills.length > 0 && (
                 <div className="flex flex-wrap gap-2 mt-3">
-                  {pills.map(p => (
-                    <span key={p} className="px-3 py-1 rounded-full text-xs" style={{ background: '#f0f6fb', color: '#0c2a4b', fontFamily: 'Inter', border: '1px solid #d1e9ff' }}>{p}</span>
-                  ))}
+                  {pills.map(p => {
+                    const isHover = hoveredPill === p;
+                    return (
+                      <span
+                        key={p}
+                        onMouseEnter={() => setHoveredPill(p)}
+                        onMouseLeave={() => setHoveredPill(null)}
+                        className="px-3 py-1 rounded-full text-xs"
+                        style={{
+                          background: isHover ? '#bbf2ff' : '#073763',
+                          color: isHover ? '#073763' : '#bbf2ff',
+                          fontFamily: 'Inter',
+                          fontWeight: 600,
+                          border: '1px solid #073763',
+                          cursor: 'pointer',
+                          transform: isHover ? 'scale(1.06)' : 'scale(1)',
+                          transition: 'transform 0.18s ease, background 0.18s, color 0.18s',
+                        }}
+                      >
+                        {p}
+                      </span>
+                    );
+                  })}
                 </div>
               )}
-            </div>
-            <div className="hidden lg:flex gap-6 flex-shrink-0 pt-2">
-              <div className="text-center">
-                <div className="text-2xl font-bold" style={{ color: '#002D62', fontFamily: 'Inter' }}>{formatUSD(profile.totalFunding)}</div>
-                <div className="text-xs" style={{ color: '#6c6c6c', fontFamily: 'Inter' }}>Total Funding</div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl font-bold" style={{ color: '#002D62', fontFamily: 'Inter' }}>{profile.dealCount}</div>
-                <div className="text-xs" style={{ color: '#6c6c6c', fontFamily: 'Inter' }}>Deals</div>
-              </div>
             </div>
           </div>
         </div>
