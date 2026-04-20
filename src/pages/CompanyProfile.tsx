@@ -482,16 +482,8 @@ const CompanyProfile = () => {
           </div>
         </div>
 
-        {/* Data Source Note */}
-        <div className="mt-8 pt-4" style={{ borderTop: '1px solid #e0e8f0' }}>
-          <p className="text-xs text-center" style={{ color: '#6c6c6c', fontFamily: 'Inter' }}>
-            Data sourced from{' '}
-            <a href="https://docs.google.com/spreadsheets/d/1GlU3H3Mj5cwzwsIAlN7pTfgcAEFw-_2gxb_s1gty9JM/edit" target="_blank" rel="noopener noreferrer" style={{ color: '#2E6EB5', textDecoration: 'underline' }}>
-              LightCastle Partners Data
-            </a>
-          </p>
-        </div>
       </div>
+      <DashboardFooter />
     </div>
   );
 };
