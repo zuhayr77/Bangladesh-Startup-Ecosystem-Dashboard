@@ -39,9 +39,35 @@ export function TrendGrowthSection({ deals, showBkash }: TrendGrowthProps) {
         year: label,
         Global: total > 0 ? Math.round((global / total) * 1000) / 10 : 0,
         Local: total > 0 ? Math.round((local / total) * 1000) / 10 : 0,
+        _globalAbs: global,
+        _localAbs: local,
       };
     });
   }, [filtered]);
+
+  const fmtMn = (v: number) => {
+    const mn = v / 1_000_000;
+    if (mn >= 1) return `$${Math.round(mn)} Mn`;
+    if (v >= 1000) return `$${Math.round(v / 1000)}K`;
+    return `$${Math.round(v)}`;
+  };
+
+  const renderTooltip = ({ active, payload, label }: any) => {
+    if (!active || !payload?.length) return null;
+    const row = payload[0].payload;
+    return (
+      <div style={{ background: '#fff', border: '1px solid #e0e8f0', borderRadius: 8, padding: 10, fontFamily: 'Inter', fontSize: 13 }}>
+        <p style={{ fontWeight: 700, color: '#073763', marginBottom: 4 }}>{label}</p>
+        <p style={{ color: '#073763', margin: 0 }}>Global : {row.Global}% ({fmtMn(row._globalAbs)})</p>
+        <p style={{
+          color: '#bbf2ff',
+          margin: 0,
+          textShadow: '0 0 1px #073763',
+          WebkitTextStroke: '0.4px #073763',
+        }}>Local : {row.Local}% ({fmtMn(row._localAbs)})</p>
+      </div>
+    );
+  };
 
   return (
     <div className="dash-card">
@@ -58,7 +84,7 @@ export function TrendGrowthSection({ deals, showBkash }: TrendGrowthProps) {
             axisLine={false}
             width={45}
           />
-          <Tooltip formatter={(v: number) => `${v}%`} contentStyle={{ fontFamily: 'Inter', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+          <Tooltip content={renderTooltip} />
           <Legend
             wrapperStyle={{ fontSize: 10, fontFamily: 'Inter' }}
             content={(props: any) => (
