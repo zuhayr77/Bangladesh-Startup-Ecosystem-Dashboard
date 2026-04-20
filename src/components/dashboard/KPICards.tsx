@@ -62,7 +62,7 @@ export function KPICards({ deals, showBkash }: KPICardsProps) {
           return (
             <div
               key={i}
-              className="dash-kpi flex flex-col items-center justify-center gap-2.5 p-3 text-center"
+              className="dash-kpi flex flex-col items-center justify-center gap-4 p-3 text-center"
               style={{
                 transition: 'transform 0.2s ease-out, color 0.2s ease-out, box-shadow 0.2s ease-out',
                 cursor: 'pointer',

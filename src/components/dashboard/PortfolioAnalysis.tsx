@@ -115,7 +115,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
                   return (
                     <div style={{ background: '#fff', border: '1px solid #e0e8f0', borderRadius: 8, padding: 10, fontFamily: 'Inter', fontSize: 13 }}>
                       <p style={{ fontWeight: 700, color: '#073763', margin: '0 0 4px 0' }}>{label}</p>
-                      <p style={{ color: '#1B4A8C', margin: 0 }}>Amount : ${payload[0].value} Mn</p>
+                      <p style={{ color: '#073763', margin: 0 }}>Amount : <span style={{ color: '#1B4A8C', fontWeight: 600 }}>${payload[0].value} Mn</span></p>
                     </div>
                   );
                 }}
@@ -215,24 +215,24 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
         <h3 className="text-base font-semibold mb-3 font-body" style={{ color: '#073763' }}>
           Sector Performance Overview
         </h3>
-        <ResponsiveContainer width="100%" height={450}>
-          <ScatterChart margin={{ top: 50, right: 40, bottom: 20, left: 30 }}>
+        <ResponsiveContainer width="100%" height={500}>
+          <ScatterChart margin={{ top: 70, right: 60, bottom: 30, left: 50 }}>
             <XAxis type="number" dataKey="x" name="Deal Count" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} label={{ value: "Deal Count", position: "bottom", offset: 0, style: { fontSize: 12, fontFamily: 'Inter', fill: '#073763' } }} />
             <YAxis
               type="number"
               dataKey="y"
               name="Funding (Mn)"
               scale="log"
-              domain={[0.5, 2000]}
+              domain={[0.5, 1000]}
               ticks={[1, 10, 100, 1000]}
               tickFormatter={(v: number) => `$${Math.round(v)} Mn`}
               tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }}
               tickLine={false}
               axisLine={false}
-              width={75}
+              width={85}
               allowDataOverflow
             />
-            <ZAxis type="number" dataKey="z" name="Unique Companies" range={[400, 5000]} />
+            <ZAxis type="number" dataKey="z" name="Unique Companies" range={[400, 4000]} />
             <Tooltip
               content={({ payload }) => {
                 if (!payload?.length) return null;
@@ -254,7 +254,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
               const minZ = Math.min(...bubbleData.map(b => b.z));
               const maxZ = Math.max(...bubbleData.map(b => b.z));
               const range = maxZ - minZ || 1;
-              const r = 18 + ((payload.z - minZ) / range) * 45;
+              const r = 16 + ((payload.z - minZ) / range) * 38;
               return (
                 <g className="chart-hover-target" style={{ cursor: 'pointer' }}>
                   <circle cx={cx} cy={cy} r={r} fill={color} fillOpacity={0.75} stroke="#fff" strokeWidth={1.5} />
