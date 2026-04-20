@@ -63,8 +63,8 @@ export function SegmentedStackedChart({ deals, showBkash }: SegmentedStackedChar
           <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} />
           <YAxis
             scale="log"
-            domain={[1, 300]}
-            ticks={[1, 5, 10, 50, 100, 300]}
+            domain={[0.5, 500]}
+            ticks={[1, 5, 10, 50, 100, 500]}
             allowDataOverflow
             tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }}
             tickLine={false}
