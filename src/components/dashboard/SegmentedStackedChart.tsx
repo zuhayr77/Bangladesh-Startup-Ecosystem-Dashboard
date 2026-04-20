@@ -72,7 +72,26 @@ export function SegmentedStackedChart({ deals, showBkash }: SegmentedStackedChar
             tickFormatter={(v) => `$${v} Mn`}
             width={60}
           />
-          <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Inter', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+          <Tooltip
+            content={({ active, payload, label }: any) => {
+              if (!active || !payload?.length) return null;
+              return (
+                <div style={{ background: '#fff', border: '1px solid #e0e8f0', borderRadius: 8, padding: 10, fontFamily: 'Inter', fontSize: 13 }}>
+                  <p style={{ fontWeight: 700, color: '#073763', margin: '0 0 4px 0' }}>{label}</p>
+                  {payload.map((p: any) => {
+                    const isLight = p.color === '#bbf2ff';
+                    return (
+                      <p key={p.dataKey} style={{
+                        color: p.color,
+                        margin: 0,
+                        ...(isLight ? { WebkitTextStroke: '0.4px #073763' } : {}),
+                      }}>{p.dataKey} : ${p.value} Mn</p>
+                    );
+                  })}
+                </div>
+              );
+            }}
+          />
           <Legend
             wrapperStyle={{ fontSize: 10, fontFamily: 'Inter' }}
             content={(props: any) => (
