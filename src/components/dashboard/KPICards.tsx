@@ -62,14 +62,16 @@ export function KPICards({ deals, showBkash }: KPICardsProps) {
           return (
             <div
               key={i}
-              className="dash-kpi flex flex-col items-center justify-center gap-1 p-3 text-center"
+              className="dash-kpi flex flex-col items-center justify-center gap-2.5 p-3 text-center"
               style={{
                 transition: 'transform 0.2s ease-out, color 0.2s ease-out, box-shadow 0.2s ease-out',
                 cursor: 'pointer',
                 transform: isHovered ? 'scale(1.05)' : 'scale(1)',
-                boxShadow: isHovered ? `inset 0 0 0 1px ${hoverColor}` : 'inset 0 0 0 1px rgba(187,242,255,0.55)',
+                boxShadow: isHovered
+                  ? `inset 0 0 0 2px ${hoverColor}`
+                  : 'inset 0 0 0 1px #073763',
                 borderRadius: 8,
-                minHeight: 80,
+                minHeight: 84,
               }}
               onMouseEnter={() => setHoveredIndex(i)}
               onMouseLeave={() => setHoveredIndex(null)}
@@ -80,7 +82,7 @@ export function KPICards({ deals, showBkash }: KPICardsProps) {
           );
         })}
       </div>
-      <p className="text-xs text-muted-foreground mt-2">*Grant, Pre-Seed, and Seed Rounds</p>
+      <p className="text-xs text-muted-foreground mt-2">*Grant, Pre-Seed, Seed, and Pre-Series A Rounds</p>
     </div>
   );
 }
