@@ -14,6 +14,7 @@ import { VCStagesPie } from "@/components/dashboard/AFAnalysisCharts";
 import { CompanyInvestorSection } from "@/components/dashboard/CompanyInvestorSection";
 import { RoundSectorDeepDive } from "@/components/dashboard/RoundSectorDeepDive";
 import { FundingFlowChart } from "@/components/dashboard/FundingFlowChart";
+import { DashboardFooter } from "@/components/dashboard/DashboardFooter";
 
 const Index = () => {
   const { data: allDeals, isLoading, error } = useSheetData();
@@ -89,10 +90,10 @@ const Index = () => {
         {/* Header */}
         <div className="text-center mb-6">
           <h1 className="text-3xl font-bold font-display text-foreground">
-            Bangladesh Startup Ecosystem: <em>Funding Landscape</em>
+            Bangladesh Startup Ecosystem: Funding Landscape
           </h1>
           <p className="text-xs text-muted-foreground mt-1.5 tracking-widest uppercase font-body">
-            Interactive Analysis · 2010 – 2025 · All figures in USD
+            Interactive Analysis · 2010 – 2026 · All figures in USD
           </p>
         </div>
 
@@ -125,6 +126,8 @@ const Index = () => {
 
           <SectorTreemap deals={filteredDeals} showBkash={showBkash} />
 
+          <FundingFlowChart deals={filteredDeals} showBkash={showBkash} />
+
           {/* Funding Composition — Funding by Stage */}
           <div>
             <h2 className="dash-section-title mb-4">Funding Composition</h2>
@@ -132,7 +135,6 @@ const Index = () => {
           </div>
 
           <CompanyInvestorSection deals={filteredDeals} showBkash={showBkash} />
-          <FundingFlowChart deals={filteredDeals} showBkash={showBkash} />
           <PortfolioAnalysis deals={filteredDeals} showBkash={showBkash} />
 
           {/* Trends & Growth — moved to bottom */}
@@ -145,6 +147,7 @@ const Index = () => {
           </div>
         </div>
       </div>
+      <DashboardFooter />
     </div>
   );
 };
