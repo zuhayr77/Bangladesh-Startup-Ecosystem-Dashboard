@@ -115,7 +115,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
                   return (
                     <div style={{ background: '#fff', border: '1px solid #e0e8f0', borderRadius: 8, padding: 10, fontFamily: 'Inter', fontSize: 13 }}>
                       <p style={{ fontWeight: 700, color: '#073763', margin: '0 0 4px 0' }}>{label}</p>
-                      <p style={{ color: '#1B4A8C', margin: 0 }}>Amount : ${payload[0].value} Mn</p>
+                      <p style={{ color: '#073763', margin: 0 }}>Amount : <span style={{ color: '#1B4A8C', fontWeight: 600 }}>${payload[0].value} Mn</span></p>
                     </div>
                   );
                 }}
