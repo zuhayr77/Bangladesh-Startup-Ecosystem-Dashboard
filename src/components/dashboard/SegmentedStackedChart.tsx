@@ -94,9 +94,9 @@ export function SegmentedStackedChart({ deals, showBkash }: SegmentedStackedChar
               </div>
             )}
           />
-          <Bar dataKey="Late Stage" stackId="a" fill={STAGE_COLORS['Late Stage']} />
-          <Bar dataKey="Growth Stage" stackId="a" fill={STAGE_COLORS['Growth Stage']} />
-          <Bar dataKey="Early Stage" stackId="a" fill={STAGE_COLORS['Early Stage']} radius={[3, 3, 0, 0]} />
+          <Bar dataKey="Late Stage" fill={STAGE_COLORS['Late Stage']} radius={[3, 3, 0, 0]} />
+          <Bar dataKey="Growth Stage" fill={STAGE_COLORS['Growth Stage']} radius={[3, 3, 0, 0]} />
+          <Bar dataKey="Early Stage" fill={STAGE_COLORS['Early Stage']} radius={[3, 3, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
       <p className="mt-3 text-xs italic" style={{ color: '#6c6c6c', fontFamily: 'Inter', lineHeight: 1.5 }}>
