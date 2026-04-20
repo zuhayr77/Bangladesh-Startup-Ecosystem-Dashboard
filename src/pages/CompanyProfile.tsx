@@ -379,7 +379,7 @@ const CompanyProfile = () => {
                     <BarChart data={fundingByRound} layout="vertical" barCategoryGap="20%">
                       <XAxis type="number" tickFormatter={(v) => formatUSD(v)} tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
                       <YAxis dataKey="round" type="category" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#333' }} tickLine={false} axisLine={false} width={90} />
-                      <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Inter', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+                      <Tooltip cursor={{ fill: 'rgba(7,55,99,0.06)' }} content={profileTooltip} />
                       <Bar dataKey="amount" radius={[0, 3, 3, 0]}>
                         {fundingByRound.map((_, i) => <Cell key={i} fill={BLUE_SHADES[i % BLUE_SHADES.length]} />)}
                       </Bar>
@@ -392,7 +392,7 @@ const CompanyProfile = () => {
                     <AreaChart data={cumulativeFunding}>
                       <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} />
                       <YAxis tickFormatter={(v) => formatUSD(v)} tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-                      <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Inter', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+                      <Tooltip cursor={{ fill: 'rgba(7,55,99,0.06)' }} content={profileTooltip} />
                       <Area type="monotone" dataKey="cumulative" stroke="#002D62" fill="#002D62" fillOpacity={0.15} strokeWidth={2.5} />
                     </AreaChart>
                   </ResponsiveContainer>
@@ -404,7 +404,7 @@ const CompanyProfile = () => {
                   <BarChart data={fundingTimeline} barCategoryGap="20%">
                     <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} />
                     <YAxis tickFormatter={(v) => formatUSD(v)} tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
-                    <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Inter', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+                    <Tooltip cursor={{ fill: 'rgba(7,55,99,0.06)' }} content={profileTooltip} />
                     <Bar dataKey="amount" radius={[3, 3, 0, 0]}>
                       {fundingTimeline.map((_, i) => <Cell key={i} fill={BLUE_SHADES[i % BLUE_SHADES.length]} />)}
                     </Bar>
@@ -425,7 +425,7 @@ const CompanyProfile = () => {
                         <Pie data={sourcePie} cx="50%" cy="50%" innerRadius={40} outerRadius={80} paddingAngle={2} dataKey="value" label={false}>
                           {sourcePie.map((_, i) => <Cell key={i} fill={BLUE_SHADES[i % BLUE_SHADES.length]} />)}
                         </Pie>
-                        <Tooltip formatter={(v: number) => formatUSD(v)} contentStyle={{ fontFamily: 'Inter', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+                        <Tooltip cursor={{ fill: 'rgba(7,55,99,0.06)' }} content={profileTooltip} />
                       </PieChart>
                     </ResponsiveContainer>
                     <div className="flex flex-col gap-2">
