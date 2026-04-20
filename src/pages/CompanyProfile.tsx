@@ -13,6 +13,20 @@ const BLUE_SHADES = [
   '#7EC8F5', '#aee8fb', '#b0d9f7', '#c8e6ff', '#d1e9ff',
 ];
 
+const profileTooltip = ({ active, payload, label }: any) => {
+  if (!active || !payload?.length) return null;
+  return (
+    <div style={{ background: '#fff', border: '1px solid #e0e8f0', borderRadius: 8, padding: 10, fontFamily: 'Inter', fontSize: 13 }}>
+      {label !== undefined && <p style={{ fontWeight: 700, color: '#073763', margin: '0 0 4px 0' }}>{label}</p>}
+      {payload.map((p: any, idx: number) => (
+        <p key={idx} style={{ color: '#073763', margin: 0 }}>
+          {p.name || p.dataKey} : <span style={{ color: '#1B4A8C', fontWeight: 600 }}>{typeof p.value === 'number' ? formatUSD(p.value) : p.value}</span>
+        </p>
+      ))}
+    </div>
+  );
+};
+
 const SECTIONS = [
   { id: 'overview', label: 'Overview' },
   { id: 'funding', label: 'Funding' },
