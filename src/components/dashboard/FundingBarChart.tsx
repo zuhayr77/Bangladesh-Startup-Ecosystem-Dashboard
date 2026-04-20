@@ -39,7 +39,7 @@ export function FundingBarChart({ deals }: FundingBarChartProps) {
       <ResponsiveContainer width="100%" height={340}>
         <BarChart data={data} barCategoryGap="20%" margin={{ top: 20, right: 5, bottom: 0, left: 0 }}>
           <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={{ stroke: '#e0e8f0' }} />
-          <YAxis tickFormatter={formatAxis} tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} scale="log" domain={[1_000_000, 1_000_000_000]} ticks={[1_000_000, 5_000_000, 10_000_000, 50_000_000, 100_000_000, 500_000_000, 1_000_000_000]} allowDataOverflow />
+          <YAxis tickFormatter={formatAxis} tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} scale="log" domain={[50_000, 1_000_000_000]} ticks={[100_000, 1_000_000, 10_000_000, 100_000_000, 1_000_000_000]} allowDataOverflow />
           <Bar dataKey="total" fill={DARK_BLUE} name="Funding" radius={[4, 4, 0, 0]}>
             <LabelList dataKey="total" position="top" formatter={formatLabel} style={{ fontSize: 9, fontFamily: 'Inter', fill: '#073763' }} />
           </Bar>

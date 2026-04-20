@@ -100,7 +100,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
               <XAxis
                 type="number"
                 scale="log"
-                domain={[1, 1000]}
+                domain={[1, 1500]}
                 ticks={[1, 10, 100, 1000]}
                 allowDataOverflow
                 tickFormatter={(v) => `$${v} Mn`}
@@ -109,7 +109,17 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
                 axisLine={false}
               />
               <YAxis dataKey="name" type="category" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#333' }} tickLine={false} axisLine={false} width={140} />
-              <Tooltip formatter={(v: number) => `$${v} Mn`} contentStyle={{ fontFamily: 'Inter', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <Tooltip
+                content={({ active, payload, label }: any) => {
+                  if (!active || !payload?.length) return null;
+                  return (
+                    <div style={{ background: '#fff', border: '1px solid #e0e8f0', borderRadius: 8, padding: 10, fontFamily: 'Inter', fontSize: 13 }}>
+                      <p style={{ fontWeight: 700, color: '#073763', margin: '0 0 4px 0' }}>{label}</p>
+                      <p style={{ color: '#1B4A8C', margin: 0 }}>Amount : ${payload[0].value} Mn</p>
+                    </div>
+                  );
+                }}
+              />
               <Bar dataKey="amount" radius={[0, 3, 3, 0]}>
                 {sectorFunding.map((_, i) => (
                   <Cell key={i} fill={BLUE_SHADES[i % BLUE_SHADES.length]} />
@@ -127,7 +137,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
               <XAxis
                 type="number"
                 scale="log"
-                domain={[1, 1000]}
+                domain={[1, 1500]}
                 ticks={[1, 10, 100, 1000]}
                 allowDataOverflow
                 tickFormatter={(v) => `$${v} Mn`}
@@ -158,7 +168,26 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
                 axisLine={false}
                 width={120}
               />
-              <Tooltip contentStyle={{ fontFamily: 'Inter', fontSize: 13, borderRadius: 8, border: '1px solid #e0e8f0' }} />
+              <Tooltip
+                content={({ active, payload, label }: any) => {
+                  if (!active || !payload?.length) return null;
+                  return (
+                    <div style={{ background: '#fff', border: '1px solid #e0e8f0', borderRadius: 8, padding: 10, fontFamily: 'Inter', fontSize: 13 }}>
+                      <p style={{ fontWeight: 700, color: '#073763', margin: '0 0 4px 0' }}>{label}</p>
+                      {payload.map((p: any) => {
+                        const isLight = p.color === '#bbf2ff';
+                        return (
+                          <p key={p.dataKey} style={{
+                            color: p.color,
+                            margin: 0,
+                            ...(isLight ? { WebkitTextStroke: '0.4px #073763' } : {}),
+                          }}>{p.name} : {p.value}</p>
+                        );
+                      })}
+                    </div>
+                  );
+                }}
+              />
               <Legend
                 content={(props: any) => (
                   <div style={{ display: 'flex', justifyContent: 'center', gap: 16, marginTop: 4, fontSize: 10, fontFamily: 'Inter' }}>
@@ -194,13 +223,14 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
               dataKey="y"
               name="Funding (Mn)"
               scale="log"
-              domain={[0.5, 1000]}
+              domain={[0.5, 2000]}
               ticks={[1, 10, 100, 1000]}
               tickFormatter={(v: number) => `$${Math.round(v)} Mn`}
               tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }}
               tickLine={false}
               axisLine={false}
               width={75}
+              allowDataOverflow
             />
             <ZAxis type="number" dataKey="z" name="Unique Companies" range={[400, 5000]} />
             <Tooltip
