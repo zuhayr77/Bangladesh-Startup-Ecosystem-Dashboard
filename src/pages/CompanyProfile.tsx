@@ -324,22 +324,34 @@ const CompanyProfile = () => {
                 </div>
               )}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                <div className="dash-card text-center">
-                  <div className="text-lg font-bold" style={{ color: '#002D62', fontFamily: 'Inter' }}>{formatUSD(profile.totalFunding)}</div>
-                  <div className="text-xs" style={{ color: '#6c6c6c', fontFamily: 'Inter' }}>Total Funding</div>
-                </div>
-                <div className="dash-card text-center">
-                  <div className="text-lg font-bold" style={{ color: '#002D62', fontFamily: 'Inter' }}>{profile.dealCount}</div>
-                  <div className="text-xs" style={{ color: '#6c6c6c', fontFamily: 'Inter' }}>Total Deals</div>
-                </div>
-                <div className="dash-card text-center">
-                  <div className="text-lg font-bold" style={{ color: '#002D62', fontFamily: 'Inter' }}>{profile.sectors.length}</div>
-                  <div className="text-xs" style={{ color: '#6c6c6c', fontFamily: 'Inter' }}>Sectors</div>
-                </div>
-                <div className="dash-card text-center">
-                  <div className="text-lg font-bold" style={{ color: '#002D62', fontFamily: 'Inter' }}>{profile.investors.length}</div>
-                  <div className="text-xs" style={{ color: '#6c6c6c', fontFamily: 'Inter' }}>Investors</div>
-                </div>
+                {[
+                  { label: 'Total Funding', value: formatUSD(profile.totalFunding) },
+                  { label: 'Total Deals', value: profile.dealCount.toLocaleString() },
+                  { label: 'Sectors', value: profile.sectors.length.toLocaleString() },
+                  { label: 'Investors', value: profile.investors.length.toLocaleString() },
+                ].map((box, i) => {
+                  const isHover = hoveredKpi === i;
+                  const hoverColor = '#bbf2ff';
+                  return (
+                    <div
+                      key={box.label}
+                      className="dash-kpi flex flex-col items-center justify-center gap-3 p-3 text-center"
+                      style={{
+                        transition: 'transform 0.2s ease-out, color 0.2s ease-out, box-shadow 0.2s ease-out',
+                        cursor: 'pointer',
+                        transform: isHover ? 'scale(1.05)' : 'scale(1)',
+                        boxShadow: isHover ? `inset 0 0 0 2px ${hoverColor}` : 'inset 0 0 0 1px #073763',
+                        borderRadius: 8,
+                        minHeight: 84,
+                      }}
+                      onMouseEnter={() => setHoveredKpi(i)}
+                      onMouseLeave={() => setHoveredKpi(null)}
+                    >
+                      <span className="dash-kpi-label leading-tight whitespace-nowrap" style={{ fontSize: '0.8rem', color: isHover ? hoverColor : undefined, transition: 'color 0.2s' }}>{box.label}</span>
+                      <span className="dash-kpi-value whitespace-nowrap" style={{ fontSize: '1.5rem', fontWeight: 700, color: isHover ? hoverColor : undefined, transition: 'color 0.2s' }}>{box.value}</span>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
