@@ -18,7 +18,7 @@ export function KPICards({ deals, showBkash }: KPICardsProps) {
     const publiclyDisclosed = filtered.filter((d) => d.announcement?.toLowerCase() === "disclosed").length;
     const globalFunding = filtered.filter((d) => d.investmentSource === "Global").reduce((s, d) => s + d.amountUSD, 0);
     const localFunding = filtered.filter((d) => d.investmentSource === "Local").reduce((s, d) => s + d.amountUSD, 0);
-    const earlyStageRounds = ["Grant", "Pre-Seed", "Seed"];
+    const earlyStageRounds = ["Grant", "Pre-Seed", "Seed", "Pre-Series A"];
     const earlyDeals = filtered.filter((d) => earlyStageRounds.includes(d.round));
     const earlyStageFunding = earlyDeals.reduce((s, d) => s + d.amountUSD, 0);
     const earlyStageDeals = earlyDeals.length;
