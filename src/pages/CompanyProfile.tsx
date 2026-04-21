@@ -191,6 +191,13 @@ const CompanyProfile = () => {
   };
 
   const handleBackToDashboard = () => {
+    window.parent.postMessage({ type: 'restoreScroll' }, '*');
+    setTimeout(() => {
+      window.parent.postMessage({
+        type: 'setHeight',
+        height: document.documentElement.scrollHeight
+      }, '*');
+    }, 300);
     navigate('/', { state: { scrollToSection: 'company-investor-section' } });
   };
 
