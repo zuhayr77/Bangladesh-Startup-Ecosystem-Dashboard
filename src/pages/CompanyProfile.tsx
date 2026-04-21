@@ -148,11 +148,11 @@ const CompanyProfile = () => {
     const sectors = [...new Set(companyDeals.map(d => d.sector).filter(Boolean))];
     const rounds = [...new Set(companyDeals.map(d => d.round).filter(Boolean))];
     const years = [...new Set(companyDeals.map(d => d.year).filter(Boolean))].sort();
-    const investors = [...new Set(companyDeals.flatMap(d => d.investors ? d.investors.split(',').map(s => s.trim()) : []).filter(Boolean))];
-    const leadInvestors = [...new Set(companyDeals.map(d => d.leadInvestor).filter(Boolean))];
+    const investors = [...new Set(disclosedDeals.flatMap(d => d.investors ? d.investors.split(',').map(s => s.trim()) : []).filter(Boolean))];
+    const leadInvestors = [...new Set(disclosedDeals.map(d => d.leadInvestor).filter(Boolean))];
     const focus = companyDeals[0]?.focus || '';
     return { name: companyName, totalFunding, dealCount: companyDeals.length, sectors, rounds, years, investors, leadInvestors, focus };
-  }, [companyDeals, companyName]);
+  }, [companyDeals, disclosedDeals, companyName]);
 
   const fundingByRound = useMemo(() => {
     const rounds: Record<string, number> = {};
