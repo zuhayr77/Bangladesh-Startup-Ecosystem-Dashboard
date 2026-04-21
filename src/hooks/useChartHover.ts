@@ -194,6 +194,8 @@ export function useChartHover() {
       '#bbf2ff', '#aee8fb', '#b0d9f7', '#c8e6ff', '#d1e9ff', '#bfefff',
       '#7ec8f5', '#90caf9', '#4a9be8', '#2e6eb5', '#1b4a8c', '#1a6bb5', '#0c4a87',
       '#3a8fd4',
+      // Top 15 Startups bottom 4 bars: gray + orange shades get dark outline too
+      '#374151', '#9ca3af', '#f4a261', '#ffb980',
     ].map(c => c.toLowerCase()));
 
     const getOutlineColor = (fill: string | null | undefined): string => {
