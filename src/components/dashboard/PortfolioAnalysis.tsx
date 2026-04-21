@@ -260,12 +260,14 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
             <XAxis type="number" dataKey="x" name="Deal Count" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} label={{ value: "Deal Count", position: "bottom", offset: 0, style: { fontSize: 12, fontFamily: 'Inter', fill: '#073763' } }} />
             <YAxis
               type="number"
-              dataKey="y"
+              dataKey="yT"
               name="Funding (Mn)"
-              scale="log"
-              domain={[0.5, 1500]}
-              ticks={[1, 10, 100, 1000]}
-              tickFormatter={(v: number) => `$${Math.round(v)} Mn`}
+              domain={[0, 4.2]}
+              ticks={[0, 1.4, 2.4, 3.1, 3.4]}
+              tickFormatter={(v: number) => {
+                const map: Record<string, string> = { '0': '$1 Mn', '1.4': '$10 Mn', '2.4': '$100 Mn', '3.1': '$500 Mn', '3.4': '$1000 Mn' };
+                return map[String(v)] || '';
+              }}
               tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }}
               tickLine={false}
               axisLine={false}
