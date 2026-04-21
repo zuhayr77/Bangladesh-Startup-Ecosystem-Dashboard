@@ -431,18 +431,32 @@ const CompanyProfile = () => {
                     <ResponsiveContainer width="55%" height={200}>
                       <PieChart>
                         <Pie data={sourcePie} cx="50%" cy="50%" innerRadius={40} outerRadius={80} paddingAngle={2} dataKey="value" label={false}>
-                          {sourcePie.map((_, i) => <Cell key={i} fill={BLUE_SHADES[i % BLUE_SHADES.length]} />)}
+                          {(() => {
+                            const sorted = [...sourcePie].sort((a, b) => b.value - a.value);
+                            const colorByName: Record<string, string> = {};
+                            sorted.forEach((item, i) => {
+                              colorByName[item.name] = i === sorted.length - 1 && sorted.length > 1 ? '#bbf2ff' : BLUE_SHADES[i % BLUE_SHADES.length];
+                            });
+                            return sourcePie.map((item) => <Cell key={item.name} fill={colorByName[item.name]} />);
+                          })()}
                         </Pie>
                         <Tooltip cursor={{ fill: 'rgba(7,55,99,0.06)' }} content={profileTooltip} />
                       </PieChart>
                     </ResponsiveContainer>
                     <div className="flex flex-col gap-2">
-                      {sourcePie.map((item, i) => (
-                        <div key={item.name} className="flex items-center gap-2">
-                          <div className="w-3 h-3 rounded-sm" style={{ background: BLUE_SHADES[i % BLUE_SHADES.length] }} />
-                          <span style={{ fontSize: 12, fontFamily: 'Inter', color: '#333' }}>{item.name}: {formatUSD(item.value)}</span>
-                        </div>
-                      ))}
+                      {(() => {
+                        const sorted = [...sourcePie].sort((a, b) => b.value - a.value);
+                        const colorByName: Record<string, string> = {};
+                        sorted.forEach((item, i) => {
+                          colorByName[item.name] = i === sorted.length - 1 && sorted.length > 1 ? '#bbf2ff' : BLUE_SHADES[i % BLUE_SHADES.length];
+                        });
+                        return sourcePie.map((item) => (
+                          <div key={item.name} className="flex items-center gap-2">
+                            <div className="w-3 h-3 rounded-sm" style={{ background: colorByName[item.name], border: colorByName[item.name] === '#bbf2ff' ? '1px solid #073763' : 'none' }} />
+                            <span style={{ fontSize: 12, fontFamily: 'Inter', color: '#333' }}>{item.name}: {formatUSD(item.value)}</span>
+                          </div>
+                        ));
+                      })()}
                     </div>
                   </div>
                 </div>
