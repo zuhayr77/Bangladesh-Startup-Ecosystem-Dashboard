@@ -108,7 +108,29 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
                 tickLine={false}
                 axisLine={false}
               />
-              <YAxis dataKey="name" type="category" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#333' }} tickLine={false} axisLine={false} width={140} />
+              <YAxis
+                dataKey="name"
+                type="category"
+                tick={({ x, y, payload }: any) => {
+                  const name = payload.value || '';
+                  if (name.length > 18) {
+                    const sp = name.lastIndexOf(' ', 18);
+                    const splitAt = sp > 4 ? sp : 18;
+                    const line1 = name.slice(0, splitAt);
+                    const line2 = name.slice(splitAt).trim();
+                    return (
+                      <text x={x} y={y} textAnchor="end" fill="#333" fontSize={11} fontFamily="Inter">
+                        <tspan x={x} dy={-3}>{line1}</tspan>
+                        <tspan x={x} dy={12}>{line2}</tspan>
+                      </text>
+                    );
+                  }
+                  return (
+                    <text x={x} y={y} dy={4} textAnchor="end" fill="#333" fontSize={11} fontFamily="Inter">{name}</text>
+                  );
+                }}
+                tickLine={false} axisLine={false} width={170}
+              />
               <Tooltip
                 content={({ active, payload, label }: any) => {
                   if (!active || !payload?.length) return null;
