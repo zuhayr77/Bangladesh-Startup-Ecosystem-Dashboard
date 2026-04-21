@@ -12,21 +12,25 @@ const queryClient = new QueryClient();
 
 const App = () => {
   useEffect(() => {
-    const sendHeight = () => {
+    const sendSize = () => {
       window.parent.postMessage({
         type: 'setHeight',
-        height: document.documentElement.scrollHeight
+        height: document.body.scrollHeight
+      }, '*');
+      window.parent.postMessage({
+        type: 'setWidth',
+        width: document.body.scrollWidth
       }, '*');
     };
 
-    sendHeight();
-    window.addEventListener('resize', sendHeight);
+    sendSize();
+    window.addEventListener('resize', sendSize);
 
-    const observer = new ResizeObserver(sendHeight);
-    observer.observe(document.documentElement);
+    const observer = new ResizeObserver(sendSize);
+    observer.observe(document.body);
 
     return () => {
-      window.removeEventListener('resize', sendHeight);
+      window.removeEventListener('resize', sendSize);
       observer.disconnect();
     };
   }, []);
