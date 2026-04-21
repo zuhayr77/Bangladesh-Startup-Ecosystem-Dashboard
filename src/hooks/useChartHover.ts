@@ -213,7 +213,7 @@ export function useChartHover() {
         const stroke = getOutlineColor(fill);
         // Light blue outline (around dark fills) gets thicker so it's noticeable.
         // Dark blue outline (around light fills) stays at 1.5.
-        const width = stroke === LIGHT ? '2.5' : '1.5';
+        const width = '1.5';
         s.setAttribute('data-prev-stroke', (s as SVGElement).getAttribute('stroke') || '');
         s.setAttribute('data-prev-stroke-width', (s as SVGElement).getAttribute('stroke-width') || '');
         s.setAttribute('stroke', stroke);
