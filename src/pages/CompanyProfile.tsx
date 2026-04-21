@@ -538,7 +538,7 @@ const CompanyProfile = () => {
                   </tbody>
                 </table>
                 <p className="mt-3 text-xs italic" style={{ color: '#6c6c6c', fontFamily: 'Inter' }}>
-                  Note: Deals with undisclosed amounts are not shown.
+                  Note: Undisclosed deals are not shown.
                 </p>
               </div>
             </div>
