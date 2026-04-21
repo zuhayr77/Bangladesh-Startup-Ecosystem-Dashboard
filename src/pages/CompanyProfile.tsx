@@ -437,9 +437,9 @@ const CompanyProfile = () => {
                     <YAxis
                       scale="log"
                       domain={[10_000, 1_000_000_000]}
-                      ticks={[10_000, 100_000, 1_000_000, 10_000_000, 100_000_000, 1_000_000_000]}
+                      ticks={[10_000, 100_000, 1_000_000, 10_000_000, 50_000_000, 100_000_000, 500_000_000, 1_000_000_000]}
                       allowDataOverflow
-                      tickFormatter={(v: number) => v >= 1_000_000 ? `$${Math.round(v/1_000_000)} Mn` : v >= 1_000 ? `$${Math.round(v/1_000)}k` : `$${v}`}
+                      tickFormatter={(v: number) => v >= 1_000_000_000 ? `$1000 Mn` : v >= 1_000_000 ? `$${Math.round(v/1_000_000)} Mn` : v >= 1_000 ? `$${Math.round(v/1_000)}k` : `$${v}`}
                       tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false}
                     />
                     <Tooltip cursor={{ fill: 'rgba(7,55,99,0.06)' }} content={profileTooltip} />
