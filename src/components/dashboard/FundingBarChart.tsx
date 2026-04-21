@@ -52,6 +52,8 @@ export function FundingBarChart({ deals }: FundingBarChartProps) {
               <Cell
                 key={i}
                 fill={hoveredIdx === i ? '#bbf2ff' : DARK_BLUE}
+                stroke={hoveredIdx === i ? DARK_BLUE : 'none'}
+                strokeWidth={hoveredIdx === i ? 1.5 : 0}
               />
             ))}
             <LabelList
@@ -66,7 +68,9 @@ export function FundingBarChart({ deals }: FundingBarChartProps) {
                     x={x + width / 2}
                     y={(y ?? 0) - (isHover ? 8 : 4)}
                     textAnchor="middle"
-                    style={{ fontSize: 9, fontFamily: 'Inter', fill: '#073763', stroke: 'none', pointerEvents: 'none' }}
+                    fill="#073763"
+                    stroke="none"
+                    style={{ fontSize: 9, fontFamily: 'Inter', pointerEvents: 'none' }}
                   >
                     {formatLabel(value)}
                   </text>
