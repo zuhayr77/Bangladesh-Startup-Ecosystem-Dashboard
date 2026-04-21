@@ -49,20 +49,35 @@ export function InvestorTypeBreakdown({ deals, showBkash }: InvestorTypeBreakdow
           </tr>
         </thead>
         <tbody>
-          {investorTypeBreakdown.map((row, i) => (
-            <tr key={row.type} className="transition-colors cursor-default" style={{ borderBottom: '1px solid #e0e8f0', background: i % 2 === 0 ? '#f0f6fb' : '#fff' }}>
-              <td className="py-1.5 font-medium" style={{ color: '#073763', fontSize: 12 }}>{row.type}</td>
-              <td className="py-1.5 font-medium" style={{ color: '#073763', fontSize: 12, paddingLeft: 4 }}>{formatUSD(row.volume)}</td>
-              <td className="py-1.5">
-                <div className="flex items-center gap-2">
-                  <span style={{ color: '#073763', fontSize: 12, fontWeight: 500, minWidth: 24 }}>{row.count}</span>
-                  <div className="h-2 rounded-full overflow-hidden flex-1" style={{ background: '#e6f8ff' }}>
-                    <div className="h-full rounded-full count-bar-mini" style={{ width: `${(row.count / maxCount) * 100}%`, background: getCountBarGradient(i) }} />
+          {investorTypeBreakdown.map((row, i) => {
+            const barColor = getCountBarGradient(i);
+            const lightFills = ['#bbf2ff', '#aee8fb', '#b0d9f7', '#c8e6ff', '#d1e9ff', '#bfefff', '#7EC8F5', '#90CAF9', '#4A9BE8', '#2E6EB5', '#1B4A8C', '#1a6bb5', '#0c4a87'].map(c => c.toLowerCase());
+            const outlineColor = lightFills.includes(barColor.toLowerCase()) ? '#073763' : '#bbf2ff';
+            return (
+              <tr key={row.type} className="transition-colors cursor-default" style={{ borderBottom: '1px solid #e0e8f0', background: i % 2 === 0 ? '#f0f6fb' : '#fff' }}>
+                <td className="py-1.5 font-medium" style={{ color: '#073763', fontSize: 12 }}>{row.type}</td>
+                <td className="py-1.5 font-medium" style={{ color: '#073763', fontSize: 12, paddingLeft: 6 }}>{formatUSD(row.volume)}</td>
+                <td className="py-1.5">
+                  <div className="flex items-center gap-2">
+                    <span style={{ color: '#073763', fontSize: 12, fontWeight: 500, minWidth: 24 }}>{row.count}</span>
+                    <div className="h-2 rounded-full overflow-hidden flex-1" style={{ background: '#e6f8ff' }}>
+                      <div
+                        className="h-full rounded-full count-bar-mini"
+                        style={{
+                          width: `${(row.count / maxCount) * 100}%`,
+                          background: barColor,
+                          border: `1px solid transparent`,
+                          transition: 'border-color 0.15s ease',
+                        } as React.CSSProperties}
+                        onMouseEnter={(e) => { (e.currentTarget as HTMLDivElement).style.borderColor = outlineColor; }}
+                        onMouseLeave={(e) => { (e.currentTarget as HTMLDivElement).style.borderColor = 'transparent'; }}
+                      />
+                    </div>
                   </div>
-                </div>
-              </td>
-            </tr>
-          ))}
+                </td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>
