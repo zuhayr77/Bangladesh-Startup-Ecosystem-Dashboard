@@ -87,6 +87,16 @@ const CompanyProfile = () => {
     return allDeals.filter(d => d.company === companyName);
   }, [allDeals, companyName]);
 
+  // Deals excluding undisclosed amounts/announcements — used for investor lists & deal history
+  const disclosedDeals = useMemo(() => {
+    return companyDeals.filter(d => {
+      const ann = (d.announcement || '').toString().toLowerCase();
+      if (ann.includes('undisclosed')) return false;
+      if (!d.amountUSD || d.amountUSD <= 0) return false;
+      return true;
+    });
+  }, [companyDeals]);
+
   const companyDBRecord = useMemo(() => {
     if (!companyDBData?.length) return null;
     return companyDBData.find(r => {
