@@ -193,7 +193,7 @@ export function useChartHover() {
     // standard orange) gets the LIGHT blue outline matching the KPI box hover.
     const LIGHT_FILLS = new Set([
       '#bbf2ff', '#aee8fb', '#b0d9f7', '#c8e6ff', '#d1e9ff', '#bfefff',
-      '#7ec8f5', '#90caf9', '#3a8fd4',
+      '#7ec8f5', '#90caf9', '#3a8fd4', '#4a9be8', '#2e6eb5',
       '#9ca3af', '#ffb980',
     ].map(c => c.toLowerCase()));
 

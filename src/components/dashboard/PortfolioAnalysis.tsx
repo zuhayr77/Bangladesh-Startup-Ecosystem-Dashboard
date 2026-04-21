@@ -75,7 +75,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
     // and reserves headroom above the largest bubble for the $1000 Mn label.
     // Anchors: 1→0, 10→1.4, 100→2.4, 500→3.1, 1000→3.4
     const anchors: Array<[number, number]> = [
-      [1, 0], [10, 1.4], [100, 2.4], [500, 3.1], [1000, 3.4],
+      [1, 0], [10, 1], [100, 2], [500, 3], [1000, 4],
     ];
     const transform = (vMn: number): number => {
       const v = Math.max(vMn, 1);
@@ -285,10 +285,10 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
               type="number"
               dataKey="yT"
               name="Funding (Mn)"
-              domain={[0, 4.2]}
-              ticks={[0, 1.4, 2.4, 3.1, 3.4]}
+              domain={[0, 4.3]}
+              ticks={[0, 1, 2, 3, 4]}
               tickFormatter={(v: number) => {
-                const map: Record<string, string> = { '0': '$1 Mn', '1.4': '$10 Mn', '2.4': '$100 Mn', '3.1': '$500 Mn', '3.4': '$1000 Mn' };
+                const map: Record<string, string> = { '0': '$1 Mn', '1': '$10 Mn', '2': '$100 Mn', '3': '$500 Mn', '4': '$1000 Mn' };
                 return map[String(v)] || '';
               }}
               tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }}
