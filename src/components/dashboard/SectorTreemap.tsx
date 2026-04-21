@@ -119,7 +119,7 @@ export function SectorTreemap({ deals, showBkash }: SectorTreemapProps) {
 
   return (
     <div className="dash-card">
-      <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>
+      <h3 className="text-base font-semibold mb-3 font-body" style={{ color: '#073763' }}>
         Sector Landscape
       </h3>
       <ResponsiveContainer width="100%" height={420}>
