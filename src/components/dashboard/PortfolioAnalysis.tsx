@@ -40,7 +40,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
       .sort((a, b) => b[1] - a[1])
       .slice(0, 10)
       .map(([name, amount]) => ({
-        name: name.length > 25 ? name.slice(0, 23) + '…' : name,
+        name,
         amount: Math.round(amount / 1_000_000),
       }));
   }, [filtered]);
@@ -114,14 +114,26 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
                 interval={0}
                 tick={({ x, y, payload }: any) => {
                   const name = payload.value || '';
-                  if (name.length > 18) {
-                    const sp = name.lastIndexOf(' ', 18);
-                    const splitAt = sp > 4 ? sp : 18;
-                    const line1 = name.slice(0, splitAt);
+                  // Wrap into 2 lines if longer than ~22 chars
+                  if (name.length > 22) {
+                    // Prefer break at a comma or '&', else last space before midpoint
+                    const mid = Math.floor(name.length / 2);
+                    let splitAt = -1;
+                    const commaIdx = name.indexOf(',');
+                    if (commaIdx > 4 && commaIdx < name.length - 4) splitAt = commaIdx + 1;
+                    if (splitAt < 0) {
+                      const ampIdx = name.indexOf('&', 4);
+                      if (ampIdx > 4 && ampIdx < name.length - 4) splitAt = ampIdx;
+                    }
+                    if (splitAt < 0) {
+                      const sp = name.lastIndexOf(' ', mid + 4);
+                      splitAt = sp > 4 ? sp : mid;
+                    }
+                    const line1 = name.slice(0, splitAt).trim();
                     const line2 = name.slice(splitAt).trim();
                     return (
                       <g>
-                        <text x={x} y={y} textAnchor="end" fill="#333" fontSize={11} fontFamily="Inter">
+                        <text x={x} y={y} textAnchor="end" fill="#333" fontSize={10} fontFamily="Inter">
                           <tspan x={x} dy={-3}>{line1}</tspan>
                           <tspan x={x} dy={12}>{line2}</tspan>
                         </text>
@@ -134,7 +146,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
                     </g>
                   );
                 }}
-                tickLine={false} axisLine={false} width={170}
+                tickLine={false} axisLine={false} width={195}
               />
               <Tooltip
                 content={({ active, payload, label }: any) => {
@@ -243,14 +255,14 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
           Sector Performance Overview
         </h3>
         <ResponsiveContainer width="100%" height={500}>
-          <ScatterChart margin={{ top: 30, right: 60, bottom: 30, left: 50 }}>
+          <ScatterChart margin={{ top: 5, right: 60, bottom: 30, left: 50 }}>
             <XAxis type="number" dataKey="x" name="Deal Count" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} label={{ value: "Deal Count", position: "bottom", offset: 0, style: { fontSize: 12, fontFamily: 'Inter', fill: '#073763' } }} />
             <YAxis
               type="number"
               dataKey="y"
               name="Funding (Mn)"
               scale="log"
-              domain={[0.5, 5000]}
+              domain={[0.5, 8000]}
               ticks={[1, 10, 100, 1000]}
               tickFormatter={(v: number) => `$${Math.round(v)} Mn`}
               tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }}

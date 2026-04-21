@@ -188,14 +188,13 @@ export function useChartHover() {
     const DARK = '#073763';
     const LIGHT = '#bbf2ff';
 
-    // Hex -> outline color: light fills get dark outline; everything else gets light outline
-    // Hex -> outline color: light/medium blue fills get dark outline; everything else (dark blue, gray, orange) gets light outline
+    // Outline rule: only very light fills (light blues, light gray, light orange)
+    // get the DARK outline. Everything else (medium-to-dark blues, dark gray Sheba,
+    // standard orange) gets the LIGHT blue outline matching the KPI box hover.
     const LIGHT_FILLS = new Set([
       '#bbf2ff', '#aee8fb', '#b0d9f7', '#c8e6ff', '#d1e9ff', '#bfefff',
-      '#7ec8f5', '#90caf9', '#4a9be8', '#2e6eb5', '#1b4a8c', '#1a6bb5', '#0c4a87',
-      '#3a8fd4',
-      // Top 15 Startups bottom bars: gray + orange shades get dark outline (Sheba #374151 excluded — gets light blue)
-      '#9ca3af', '#f4a261', '#ffb980',
+      '#7ec8f5', '#90caf9',
+      '#9ca3af', '#ffb980',
     ].map(c => c.toLowerCase()));
 
     const getOutlineColor = (fill: string | null | undefined): string => {
