@@ -1,6 +1,7 @@
 import { Deal, formatUSD } from "@/hooks/useSheetData";
 import { useMemo, useState } from "react";
 import { Sankey, Tooltip, ResponsiveContainer } from "recharts";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface FundingFlowChartProps {
   deals: Deal[];
@@ -18,6 +19,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
   const [hoveredLink, setHoveredLink] = useState<number | null>(null);
   const [tooltipInfo, setTooltipInfo] = useState<{ x: number; y: number; source: string; target: string; value: number } | null>(null);
+  const isMobile = useIsMobile();
 
   const sankeyData = useMemo(() => {
     const sources = ['Global', 'Local'];
@@ -112,15 +114,15 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
   return (
     <div>
       <h2 className="dash-section-title mb-4">How Capital Flows Through the Ecosystem</h2>
-      <div style={{ background: 'hsl(207, 50%, 97%)', borderRadius: 12, padding: '16px 16px 16px', position: 'relative', border: '1px solid #e0e8f0' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0 0 0 0', marginBottom: 4, marginLeft: 16, marginRight: 16 }}>
-        <span style={{ color: '#073763', fontSize: 12, fontFamily: 'Inter', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const, width: 160, textAlign: 'left' }}>
+      <div style={{ background: 'hsl(207, 50%, 97%)', borderRadius: 12, padding: isMobile ? '12px 10px' : '16px 16px 16px', position: 'relative', border: '1px solid #e0e8f0', overflow: 'hidden' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', padding: 0, marginBottom: 4, marginLeft: isMobile ? 6 : 16, marginRight: isMobile ? 6 : 16, gap: isMobile ? 8 : 0 }}>
+        <span style={{ color: '#073763', fontSize: isMobile ? 10 : 12, fontFamily: 'Inter', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const, width: isMobile ? 72 : 160, textAlign: 'left' }}>
           investment source
         </span>
-        <span style={{ color: '#073763', fontSize: 12, fontFamily: 'Inter', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const, textAlign: 'center', flex: 1 }}>
+        <span style={{ color: '#073763', fontSize: isMobile ? 10 : 12, fontFamily: 'Inter', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const, textAlign: 'center', flex: 1 }}>
           round
         </span>
-        <span style={{ color: '#073763', fontSize: 12, fontFamily: 'Inter', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const, width: 180, textAlign: 'left', paddingLeft: 20 }}>
+        <span style={{ color: '#073763', fontSize: isMobile ? 10 : 12, fontFamily: 'Inter', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const, width: isMobile ? 88 : 180, textAlign: 'left', paddingLeft: isMobile ? 4 : 20 }}>
           sector
         </span>
       </div>
@@ -134,12 +136,12 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
           <p style={{ color: '#1B4A8C', margin: '2px 0 0' }}>${tooltipInfo.value} Mn</p>
         </div>
       )}
-      <ResponsiveContainer width="100%" height={550}>
+      <ResponsiveContainer width="100%" height={isMobile ? 460 : 550}>
         <Sankey
           data={sankeyData}
-          nodePadding={44}
+          nodePadding={isMobile ? 28 : 44}
           nodeWidth={12}
-          margin={{ top: 10, right: 180, bottom: 30, left: 80 }}
+          margin={{ top: 10, right: isMobile ? 92 : 180, bottom: 30, left: isMobile ? 38 : 80 }}
           link={(props: any) => {
             const { sourceX, sourceY, sourceControlX, targetX, targetY, targetControlX, linkWidth, index } = props;
             const linkData = sankeyData.links[index];
@@ -174,7 +176,6 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
             const name = payload?.name || node?.name || '';
             const category = node?.category;
             const isLeft = category === 'source';
-            const isRight = category === 'sector';
             const nodeTotal = node?.totalValue || 0;
 
             let fillColor: string;
@@ -183,6 +184,8 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
             else fillColor = NODE_COLORS_SECTOR[(index - sourceCount - roundCount) % NODE_COLORS_SECTOR.length];
 
             const isRound = category === 'round';
+            const labelFontSize = isMobile ? 10 : 12;
+            const valueFontSize = isMobile ? 9 : 10;
 
             return (
               <g>
@@ -190,22 +193,22 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
                 {isRound && nodeTotal > 0 ? (
                   <>
                     <rect x={x + width + 6} y={y + height / 2 - 16}
-                      width={Math.max(name.length * 7.5 + 16, (`$${nodeTotal} Mn`).length * 6.5 + 16)}
+                      width={Math.max(name.length * (isMobile ? 6.2 : 7.5) + 14, (`$${nodeTotal} Mn`).length * (isMobile ? 5.6 : 6.5) + 14)}
                       height={32} rx={4} fill="white" stroke="#c8e6ff" strokeWidth={0.5} fillOpacity={0.95} />
                     <text x={x + width + 12} y={y + height / 2 - 5} textAnchor="start" dominantBaseline="central"
-                      style={{ fontSize: 11, fontFamily: 'Inter', fontWeight: 400 }} fill="#073763">{name}</text>
+                      style={{ fontSize: labelFontSize, fontFamily: 'Inter', fontWeight: 400 }} fill="#073763">{name}</text>
                     <text x={x + width + 12} y={y + height / 2 + 9} textAnchor="start" dominantBaseline="central"
-                      style={{ fontSize: 10, fontFamily: 'Inter', fontWeight: 400 }} fill="#1B4A8C">${nodeTotal} Mn</text>
+                      style={{ fontSize: valueFontSize, fontFamily: 'Inter', fontWeight: 400 }} fill="#1B4A8C">${nodeTotal} Mn</text>
                   </>
                 ) : (
                   <>
-                    <text x={isLeft ? x - 8 : x + width + 8} y={y + height / 2 - (nodeTotal > 0 ? 7 : 0)}
+                    <text x={isLeft ? x - 6 : x + width + 6} y={y + height / 2 - (nodeTotal > 0 ? 7 : 0)}
                       textAnchor={isLeft ? 'end' : 'start'} dominantBaseline="central"
-                      style={{ fontSize: 12, fontFamily: 'Inter', fontWeight: 400 }} fill="#073763">{name}</text>
+                      style={{ fontSize: labelFontSize, fontFamily: 'Inter', fontWeight: 400 }} fill="#073763">{name}</text>
                     {nodeTotal > 0 && (
-                      <text x={isLeft ? x - 8 : x + width + 8} y={y + height / 2 + 9}
+                      <text x={isLeft ? x - 6 : x + width + 6} y={y + height / 2 + 8}
                         textAnchor={isLeft ? 'end' : 'start'} dominantBaseline="central"
-                        style={{ fontSize: 10, fontFamily: 'Inter', fontWeight: 400 }} fill="#1B4A8C">${nodeTotal} Mn</text>
+                        style={{ fontSize: valueFontSize, fontFamily: 'Inter', fontWeight: 400 }} fill="#1B4A8C">${nodeTotal} Mn</text>
                     )}
                   </>
                 )}
@@ -220,3 +223,4 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
     </div>
   );
 }
+

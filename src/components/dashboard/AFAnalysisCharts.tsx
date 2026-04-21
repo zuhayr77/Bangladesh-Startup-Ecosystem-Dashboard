@@ -34,8 +34,8 @@ export function VCStagesPie({ data }: VCStagesPieProps) {
   return (
     <div className="dash-card">
       <h3 className="text-base font-semibold mb-3 font-body" style={{ color: '#073763' }}>Venture Capital Investments Across Various Stages</h3>
-      <div className="flex items-center gap-2">
-        <div style={{ width: '68%', height: 360, padding: '10px 0' }}>
+      <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-center sm:gap-2">
+        <div className="w-full sm:w-[68%]" style={{ height: 360, padding: '10px 0' }}>
           <ResponsiveContainer width="100%" height="100%">
             <PieChart margin={{ top: 10, right: 10, bottom: 10, left: 10 }}>
               <Pie
@@ -76,15 +76,15 @@ export function VCStagesPie({ data }: VCStagesPieProps) {
             </PieChart>
           </ResponsiveContainer>
         </div>
-        <div className="flex flex-col gap-2" style={{ width: '32%', minWidth: 130 }}>
+        <div className="grid w-full grid-cols-2 gap-x-3 gap-y-2 sm:flex sm:w-[32%] sm:min-w-[130px] sm:flex-col sm:gap-2">
           {vcByRound.map((item) => {
             const pct = totalVC > 0 ? Math.round((item.value / totalVC) * 100) : 0;
             const lightColors = ['#bbf2ff', '#d1e9ff'];
             const isLight = lightColors.includes(ROUND_COLORS[item.name] || '');
             return (
-              <div key={item.name} className="flex items-center gap-2">
+              <div key={item.name} className="flex items-center gap-2 min-w-0">
                 <div className="w-3.5 h-3.5 rounded-sm flex-shrink-0" style={{ background: ROUND_COLORS[item.name] || '#1B4A8C', border: isLight ? '1px solid #073763' : 'none' }} />
-                <span style={{ fontSize: 12, fontFamily: 'Inter', color: '#333', lineHeight: 1.3 }}>
+                <span className="min-w-0" style={{ fontSize: 12, fontFamily: 'Inter', color: '#333', lineHeight: 1.3, overflowWrap: 'anywhere' }}>
                   {item.name} <span style={{ color: '#6c6c6c' }}>({pct}%)</span>
                 </span>
               </div>
