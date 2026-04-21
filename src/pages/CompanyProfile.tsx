@@ -400,16 +400,24 @@ const CompanyProfile = () => {
               </div>
               <div className="dash-card mt-4">
                 <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Annual Funding</h3>
-                <ResponsiveContainer width="100%" height={250}>
-                  <BarChart data={fundingTimeline} barCategoryGap="20%">
+                <ResponsiveContainer width="100%" height={260}>
+                  <BarChart data={fundingTimeline} barCategoryGap="20%" margin={{ top: 20, right: 10, bottom: 0, left: 0 }}>
                     <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} />
-                    <YAxis tickFormatter={(v) => formatUSD(v)} tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+                    <YAxis
+                      scale="log"
+                      domain={[10_000, 1_000_000_000]}
+                      ticks={[10_000, 100_000, 1_000_000, 10_000_000, 100_000_000, 1_000_000_000]}
+                      allowDataOverflow
+                      tickFormatter={(v: number) => v >= 1_000_000 ? `$${Math.round(v/1_000_000)} Mn` : v >= 1_000 ? `$${Math.round(v/1_000)}k` : `$${v}`}
+                      tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false}
+                    />
                     <Tooltip cursor={{ fill: 'rgba(7,55,99,0.06)' }} content={profileTooltip} />
                     <Bar dataKey="amount" radius={[3, 3, 0, 0]}>
                       {fundingTimeline.map((_, i) => <Cell key={i} fill={BLUE_SHADES[i % BLUE_SHADES.length]} />)}
                     </Bar>
                   </BarChart>
                 </ResponsiveContainer>
+                <p className="mt-2 text-xs italic" style={{ color: '#6c6c6c', fontFamily: 'Inter' }}>Note: Funding axis uses a logarithmic scale</p>
               </div>
             </div>
 
