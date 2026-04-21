@@ -56,7 +56,25 @@ export function FundingBarChart({ deals }: FundingBarChartProps) {
                 strokeWidth={hoveredIdx === i ? 1.2 : 0}
               />
             ))}
-            <LabelList dataKey="total" position="top" formatter={formatLabel} style={{ fontSize: 9, fontFamily: 'Inter', fill: '#073763' }} />
+            <LabelList
+              dataKey="total"
+              position="top"
+              formatter={formatLabel}
+              content={(props: any) => {
+                const { x, y, width, value, index } = props;
+                const isHover = hoveredIdx === index;
+                return (
+                  <text
+                    x={x + width / 2}
+                    y={(y ?? 0) - (isHover ? 5 : 4)}
+                    textAnchor="middle"
+                    style={{ fontSize: 9, fontFamily: 'Inter', fill: '#073763', stroke: 'none', pointerEvents: 'none' }}
+                  >
+                    {formatLabel(value)}
+                  </text>
+                );
+              }}
+            />
           </Bar>
         </BarChart>
       </ResponsiveContainer>
