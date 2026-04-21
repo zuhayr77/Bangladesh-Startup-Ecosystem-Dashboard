@@ -75,18 +75,15 @@ const CompanyProfile = () => {
   const [hoveredKpi, setHoveredKpi] = useState<number | null>(null);
   useChartHover();
 
-  // Scroll to top on mount — also notify parent (e.g. WordPress iframe embed)
   useEffect(() => {
-    window.scrollTo(0, 0);
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
-    try {
-      window.parent?.postMessage({ type: 'lovable:scroll-to-top' }, '*');
-      if (window.parent && window.parent !== window) {
-        window.parent.scrollTo?.(0, 0);
-      }
-    } catch {}
-  }, [name]);
+    window.parent.postMessage({ type: 'scrollToTop' }, '*');
+    setTimeout(() => {
+      window.parent.postMessage({
+        type: 'setHeight',
+        height: document.documentElement.scrollHeight
+      }, '*');
+    }, 300);
+  }, []);
 
   const companyName = name ? decodeURIComponent(name) : '';
 
