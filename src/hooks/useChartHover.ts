@@ -189,9 +189,10 @@ export function useChartHover() {
     const LIGHT = '#bbf2ff';
 
     // Hex -> outline color: light fills get dark outline; everything else gets light outline
+    // Hex -> outline color: light/medium blue fills get dark outline; everything else (dark blue, gray, orange) gets light outline
     const LIGHT_FILLS = new Set([
       '#bbf2ff', '#aee8fb', '#b0d9f7', '#c8e6ff', '#d1e9ff', '#bfefff',
-      '#7EC8F5', '#90CAF9', '#4A9BE8',
+      '#7ec8f5', '#90caf9', '#4a9be8', '#2e6eb5', '#1b4a8c', '#1a6bb5', '#0c4a87',
     ].map(c => c.toLowerCase()));
 
     const getOutlineColor = (fill: string | null | undefined): string => {
@@ -210,7 +211,7 @@ export function useChartHover() {
         s.setAttribute('data-prev-stroke', (s as SVGElement).getAttribute('stroke') || '');
         s.setAttribute('data-prev-stroke-width', (s as SVGElement).getAttribute('stroke-width') || '');
         s.setAttribute('stroke', stroke);
-        s.setAttribute('stroke-width', '1.2');
+        s.setAttribute('stroke-width', '1.5');
       });
     };
 
