@@ -3,11 +3,10 @@ import anchorlessLogo from "@/assets/partners/anchorless.png";
 import exitstackLogo from "@/assets/partners/exitstack.jpeg";
 import lcpLogo from "@/assets/partners/lcp.png";
 
-const PARTNERS = [
-  { name: 'Startup Bangladesh Limited', logo: sblLogo, href: 'https://drive.google.com/file/d/1NjaRz1LdXXC_NTnoO0NfGiG9ctZbE2q9/view?usp=sharing' },
-  { name: 'Anchorless Bangladesh', logo: anchorlessLogo, href: 'https://drive.google.com/file/d/1CwGSqlIJ-wVAdiQ7hjt6ggCP11BH9P1e/view?usp=drive_link' },
-  { name: 'ExitStack', logo: exitstackLogo, href: 'https://drive.google.com/file/d/1UB9rLb2iyobdZN63PT7kBprzx3DNf0ew/view?usp=drive_link' },
-  { name: 'LightCastle Partners', logo: lcpLogo, href: 'https://drive.google.com/file/d/1Odq5WJZGIxNsdpw3ryaA2qmCaZyP5GA4/view?usp=drive_link' },
+const LEFT_PARTNERS = [
+  { name: 'Startup Bangladesh Limited', logo: sblLogo },
+  { name: 'Anchorless Bangladesh', logo: anchorlessLogo },
+  { name: 'ExitStack', logo: exitstackLogo },
 ];
 
 export function DashboardFooter() {
@@ -16,43 +15,34 @@ export function DashboardFooter() {
       className="mt-10 py-6 px-6 border-t"
       style={{ borderColor: '#e0e8f0', background: '#fff' }}
     >
-      <div className="max-w-[1400px] mx-auto flex flex-col gap-4">
-        <div className="flex flex-col gap-3">
-          <span
-            style={{ color: '#073763', fontFamily: 'Inter', fontSize: 13, fontWeight: 700, letterSpacing: 0.4 }}
-          >
-            Sources & Contributors
-          </span>
+      <div className="max-w-[1400px] mx-auto flex flex-col gap-3">
+        <span
+          style={{ color: '#073763', fontFamily: 'Inter', fontSize: 13, fontWeight: 700, letterSpacing: 0.4 }}
+        >
+          Sources & Contributors:
+        </span>
+        <div className="flex items-center justify-between gap-6 flex-wrap">
           <div className="flex flex-wrap items-center gap-x-10 gap-y-4">
-            {PARTNERS.map((p) => (
-              <a
-                key={p.name}
-                href={p.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center transition-transform hover:scale-105"
-                style={{ height: 42 }}
-                aria-label={p.name}
-              >
+            {LEFT_PARTNERS.map((p) => (
+              <div key={p.name} className="flex items-center" style={{ height: 42 }}>
                 <img
                   src={p.logo}
                   alt={p.name}
                   style={{ maxHeight: 42, maxWidth: 180, objectFit: 'contain' }}
                 />
-              </a>
+              </div>
             ))}
+          </div>
+          <div className="flex items-center" style={{ height: 52 }}>
+            <img
+              src={lcpLogo}
+              alt="LightCastle Partners"
+              style={{ maxHeight: 52, maxWidth: 220, objectFit: 'contain' }}
+            />
           </div>
         </div>
         <p style={{ color: '#073763', fontFamily: 'Inter', fontSize: 12, marginTop: 4 }}>
-          Check out reports, webinars, articles, and more on the startup ecosystem in Bangladesh @{' '}
-          <a
-            href="https://www.lightcastlepartners.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ color: '#073763', textDecoration: 'underline', fontWeight: 600 }}
-          >
-            www.lightcastlepartners.com
-          </a>
+          Check out reports, webinars, articles, and more on the startup ecosystem in Bangladesh @ www.lightcastlepartners.com
         </p>
       </div>
     </footer>
