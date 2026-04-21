@@ -157,6 +157,7 @@ export function useChartHover() {
         const group = getBarGroupAtIndex(barTarget);
         applyGroupBarScale(group, BAR_SCALE);
         currentBarTargets = group;
+        group.forEach(g => applyOutline(g));
         return;
       }
 
@@ -166,6 +167,7 @@ export function useChartHover() {
         clearScale();
         currentScaleTargets = [scaleTarget];
         applyCenterScale(scaleTarget, SCALE);
+        applyOutline(scaleTarget);
       }
     };
 
@@ -173,29 +175,78 @@ export function useChartHover() {
       const el = e.target as Element;
       const barTarget = getBarTarget(el);
       if (barTarget && currentBarTargets.includes(barTarget)) {
+        currentBarTargets.forEach(g => removeOutline(g));
         clearBars();
       }
       const scaleTarget = getScaleTarget(el);
       if (scaleTarget && currentScaleTargets.includes(scaleTarget)) {
+        currentScaleTargets.forEach(g => removeOutline(g));
         clearScale();
       }
     };
 
-    // Remove any outline/stroke on bar paths during hover via CSS
+    const DARK = '#073763';
+    const LIGHT = '#bbf2ff';
+
+    // Hex -> outline color: light fills get dark outline; everything else gets light outline
+    const LIGHT_FILLS = new Set([
+      '#bbf2ff', '#aee8fb', '#b0d9f7', '#c8e6ff', '#d1e9ff', '#bfefff',
+      '#7EC8F5', '#90CAF9', '#4A9BE8',
+    ].map(c => c.toLowerCase()));
+
+    const getOutlineColor = (fill: string | null | undefined): string => {
+      if (!fill) return DARK;
+      const f = fill.trim().toLowerCase();
+      return LIGHT_FILLS.has(f) ? DARK : LIGHT;
+    };
+
+    const applyOutline = (target: Element) => {
+      // Skip if inside a no-outline container
+      if (target.closest('.no-hover-outline')) return;
+      const shapes = target.querySelectorAll('path, rect, circle');
+      shapes.forEach(s => {
+        const fill = (s as SVGElement).getAttribute('fill');
+        const stroke = getOutlineColor(fill);
+        s.setAttribute('data-prev-stroke', (s as SVGElement).getAttribute('stroke') || '');
+        s.setAttribute('data-prev-stroke-width', (s as SVGElement).getAttribute('stroke-width') || '');
+        s.setAttribute('stroke', stroke);
+        s.setAttribute('stroke-width', '1.2');
+      });
+    };
+
+    const removeOutline = (target: Element) => {
+      const shapes = target.querySelectorAll('path, rect, circle');
+      shapes.forEach(s => {
+        const prev = s.getAttribute('data-prev-stroke');
+        const prevW = s.getAttribute('data-prev-stroke-width');
+        if (prev !== null) {
+          if (prev) s.setAttribute('stroke', prev); else s.removeAttribute('stroke');
+        }
+        if (prevW !== null) {
+          if (prevW) s.setAttribute('stroke-width', prevW); else s.removeAttribute('stroke-width');
+        }
+        s.removeAttribute('data-prev-stroke');
+        s.removeAttribute('data-prev-stroke-width');
+      });
+    };
+
+    // Patch existing scale handlers to also apply/remove outlines
+    const _origApplyGroupBarScale = applyGroupBarScale;
+    const _origApplyCenterScale = applyCenterScale;
+    (window as any).__noop = () => {}; // placeholder
+
     const style = document.createElement('style');
     style.id = 'chart-hover-style';
     style.textContent = `
-      .recharts-bar-rectangle path,
-      .recharts-bar-rectangle rect {
-        stroke: none !important;
-        stroke-width: 0 !important;
-        outline: none !important;
-        shape-rendering: geometricPrecision;
-        vector-effect: non-scaling-stroke;
-      }
       .recharts-bar-rectangle {
         transition: transform 0.15s ease;
         will-change: transform;
+      }
+      .recharts-bar-rectangle path,
+      .recharts-bar-rectangle rect,
+      .recharts-pie-sector path,
+      .chart-hover-target circle {
+        transition: stroke 0.15s ease, stroke-width 0.15s ease;
       }
     `;
     if (!document.getElementById('chart-hover-style')) {

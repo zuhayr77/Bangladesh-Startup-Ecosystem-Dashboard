@@ -138,7 +138,7 @@ const Index = () => {
           <PortfolioAnalysis deals={filteredDeals} showBkash={showBkash} />
 
           {/* Trends & Growth — moved to bottom */}
-          <div>
+          <div className="no-hover-outline">
             <h2 className="dash-section-title mb-4">Trends & Growth</h2>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
               <TrendGrowthSection deals={filteredDeals} showBkash={showBkash} />
