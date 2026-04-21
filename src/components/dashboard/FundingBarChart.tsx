@@ -52,8 +52,6 @@ export function FundingBarChart({ deals }: FundingBarChartProps) {
               <Cell
                 key={i}
                 fill={hoveredIdx === i ? '#bbf2ff' : DARK_BLUE}
-                stroke={hoveredIdx === i ? DARK_BLUE : 'none'}
-                strokeWidth={hoveredIdx === i ? 1.2 : 0}
               />
             ))}
             <LabelList
