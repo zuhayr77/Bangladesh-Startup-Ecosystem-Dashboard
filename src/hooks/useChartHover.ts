@@ -193,6 +193,7 @@ export function useChartHover() {
     const LIGHT_FILLS = new Set([
       '#bbf2ff', '#aee8fb', '#b0d9f7', '#c8e6ff', '#d1e9ff', '#bfefff',
       '#7ec8f5', '#90caf9', '#4a9be8', '#2e6eb5', '#1b4a8c', '#1a6bb5', '#0c4a87',
+      '#3a8fd4',
     ].map(c => c.toLowerCase()));
 
     const getOutlineColor = (fill: string | null | undefined): string => {
@@ -212,7 +213,7 @@ export function useChartHover() {
         const stroke = getOutlineColor(fill);
         // Light blue outline (around dark fills) gets thicker so it's noticeable.
         // Dark blue outline (around light fills) stays at 1.5.
-        const width = stroke === LIGHT ? '2.5' : '1.5';
+        const width = '1.5';
         s.setAttribute('data-prev-stroke', (s as SVGElement).getAttribute('stroke') || '');
         s.setAttribute('data-prev-stroke-width', (s as SVGElement).getAttribute('stroke-width') || '');
         s.setAttribute('stroke', stroke);
