@@ -66,7 +66,7 @@ export function FundingBarChart({ deals }: FundingBarChartProps) {
                 return (
                   <text
                     x={x + width / 2}
-                    y={(y ?? 0) - (isHover ? 5 : 4)}
+                    y={(y ?? 0) - (isHover ? 8 : 4)}
                     textAnchor="middle"
                     style={{ fontSize: 9, fontFamily: 'Inter', fill: '#073763', stroke: 'none', pointerEvents: 'none' }}
                   >
