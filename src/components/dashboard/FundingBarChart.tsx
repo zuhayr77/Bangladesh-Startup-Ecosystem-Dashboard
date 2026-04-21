@@ -49,7 +49,12 @@ export function FundingBarChart({ deals }: FundingBarChartProps) {
             onMouseLeave={() => setHoveredIdx(null)}
           >
             {data.map((_, i) => (
-              <Cell key={i} fill={hoveredIdx === i ? '#bbf2ff' : DARK_BLUE} />
+              <Cell
+                key={i}
+                fill={hoveredIdx === i ? '#bbf2ff' : DARK_BLUE}
+                stroke={hoveredIdx === i ? DARK_BLUE : 'none'}
+                strokeWidth={hoveredIdx === i ? 1.2 : 0}
+              />
             ))}
             <LabelList dataKey="total" position="top" formatter={formatLabel} style={{ fontSize: 9, fontFamily: 'Inter', fill: '#073763' }} />
           </Bar>

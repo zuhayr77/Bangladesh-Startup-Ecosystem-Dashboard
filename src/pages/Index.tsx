@@ -124,7 +124,9 @@ const Index = () => {
             </div>
           </div>
 
-          <SectorTreemap deals={filteredDeals} showBkash={showBkash} />
+          <div className="no-hover-outline">
+            <SectorTreemap deals={filteredDeals} showBkash={showBkash} />
+          </div>
 
           <FundingFlowChart deals={filteredDeals} showBkash={showBkash} />
 

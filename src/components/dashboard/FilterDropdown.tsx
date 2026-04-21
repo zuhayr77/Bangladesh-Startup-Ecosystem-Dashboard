@@ -34,14 +34,17 @@ export function FilterDropdown({ label, options, selected, onChange, multi = tru
     return `${label} (${selected.length})`;
   }, [label, selected]);
 
+  const isActive = selected.length > 0;
+
   return (
     <div className="relative">
       <button
         className="dash-filter-btn"
         onClick={() => setOpen(!open)}
+        style={isActive ? { background: '#bbf2ff', color: '#073763', borderColor: '#073763' } : undefined}
       >
-        <span className="truncate max-w-[120px]">{displayText}</span>
-        <ChevronDown className="w-3.5 h-3.5 opacity-60" />
+        <span className="truncate max-w-[120px]" style={isActive ? { color: '#073763' } : undefined}>{displayText}</span>
+        <ChevronDown className="w-3.5 h-3.5 opacity-60" style={isActive ? { color: '#073763' } : undefined} />
       </button>
 
       {open && (
