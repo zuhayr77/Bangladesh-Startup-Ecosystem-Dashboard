@@ -157,6 +157,7 @@ export function useChartHover() {
         const group = getBarGroupAtIndex(barTarget);
         applyGroupBarScale(group, BAR_SCALE);
         currentBarTargets = group;
+        group.forEach(g => applyOutline(g));
         return;
       }
 
@@ -166,6 +167,7 @@ export function useChartHover() {
         clearScale();
         currentScaleTargets = [scaleTarget];
         applyCenterScale(scaleTarget, SCALE);
+        applyOutline(scaleTarget);
       }
     };
 
@@ -173,10 +175,12 @@ export function useChartHover() {
       const el = e.target as Element;
       const barTarget = getBarTarget(el);
       if (barTarget && currentBarTargets.includes(barTarget)) {
+        currentBarTargets.forEach(g => removeOutline(g));
         clearBars();
       }
       const scaleTarget = getScaleTarget(el);
       if (scaleTarget && currentScaleTargets.includes(scaleTarget)) {
+        currentScaleTargets.forEach(g => removeOutline(g));
         clearScale();
       }
     };
