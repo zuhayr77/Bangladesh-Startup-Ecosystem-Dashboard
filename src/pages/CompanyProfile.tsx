@@ -501,6 +501,9 @@ const CompanyProfile = () => {
                       </div>
                     ))}
                   </div>
+                  <p className="mt-3 text-xs italic" style={{ color: '#6c6c6c', fontFamily: 'Inter' }}>
+                    Note: Undisclosed deals are not shown.
+                  </p>
                 </div>
               </div>
             </div>
