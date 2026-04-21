@@ -71,13 +71,36 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
       sectors[d.sector].funding += d.amountUSD;
       sectors[d.sector].companies.add(d.company);
     });
+    // Piecewise transform that compresses 1→10 and 10→100 spacing,
+    // and reserves headroom above the largest bubble for the $1000 Mn label.
+    // Anchors: 1→0, 10→1.4, 100→2.4, 500→3.1, 1000→3.4
+    const anchors: Array<[number, number]> = [
+      [1, 0], [10, 1.4], [100, 2.4], [500, 3.1], [1000, 3.4],
+    ];
+    const transform = (vMn: number): number => {
+      const v = Math.max(vMn, 1);
+      for (let i = 0; i < anchors.length - 1; i++) {
+        const [v0, t0] = anchors[i];
+        const [v1, t1] = anchors[i + 1];
+        if (v <= v1) {
+          const frac = (Math.log10(v) - Math.log10(v0)) / (Math.log10(v1) - Math.log10(v0));
+          return t0 + frac * (t1 - t0);
+        }
+      }
+      const [vL, tL] = anchors[anchors.length - 1];
+      return tL + (Math.log10(v) - Math.log10(vL)) * 0.5;
+    };
     return Object.entries(sectors)
-      .map(([sector, data]) => ({
-        name: sector,
-        x: data.count,
-        y: Math.max(data.funding / 1_000_000, 0.1),
-        z: data.companies.size,
-      }))
+      .map(([sector, data]) => {
+        const fundingMn = Math.max(data.funding / 1_000_000, 0.1);
+        return {
+          name: sector,
+          x: data.count,
+          y: fundingMn,
+          yT: transform(fundingMn),
+          z: data.companies.size,
+        };
+      })
       .sort((a, b) => b.y - a.y);
   }, [filtered]);
 
