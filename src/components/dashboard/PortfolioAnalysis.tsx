@@ -116,16 +116,17 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
                   const name = payload.value || '';
                   // Wrap into 2 lines if longer than ~22 chars
                   if (name.length > 22) {
-                    // Prefer break at a comma or '&', else last space before midpoint
-                    const mid = Math.floor(name.length / 2);
                     let splitAt = -1;
-                    const commaIdx = name.indexOf(',');
-                    if (commaIdx > 4 && commaIdx < name.length - 4) splitAt = commaIdx + 1;
-                    if (splitAt < 0) {
-                      const ampIdx = name.indexOf('&', 4);
-                      if (ampIdx > 4 && ampIdx < name.length - 4) splitAt = ampIdx;
+                    // Special-case: split after '&' for "Software, Technology & Enterprise Solutions"
+                    const ampIdx = name.indexOf('&');
+                    if (ampIdx > 4 && ampIdx < name.length - 4) {
+                      splitAt = ampIdx + 1; // include '&' on first line
+                    } else {
+                      const commaIdx = name.indexOf(',');
+                      if (commaIdx > 4 && commaIdx < name.length - 4) splitAt = commaIdx + 1;
                     }
                     if (splitAt < 0) {
+                      const mid = Math.floor(name.length / 2);
                       const sp = name.lastIndexOf(' ', mid + 4);
                       splitAt = sp > 4 ? sp : mid;
                     }
@@ -262,7 +263,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
               dataKey="y"
               name="Funding (Mn)"
               scale="log"
-              domain={[0.5, 8000]}
+              domain={[0.5, 1500]}
               ticks={[1, 10, 100, 1000]}
               tickFormatter={(v: number) => `$${Math.round(v)} Mn`}
               tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }}
