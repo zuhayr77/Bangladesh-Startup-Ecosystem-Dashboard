@@ -56,7 +56,7 @@ export function InvestorTypeBreakdown({ deals, showBkash }: InvestorTypeBreakdow
             return (
               <tr key={row.type} className="transition-colors cursor-default" style={{ borderBottom: '1px solid #e0e8f0', background: i % 2 === 0 ? '#f0f6fb' : '#fff' }}>
                 <td className="py-1.5 font-medium" style={{ color: '#073763', fontSize: 12 }}>{row.type}</td>
-                <td className="py-1.5 font-medium" style={{ color: '#073763', fontSize: 12, paddingLeft: 6 }}>{formatUSD(row.volume)}</td>
+                <td className="py-1.5 font-medium" style={{ color: '#073763', fontSize: 12, paddingLeft: 7 }}>{formatUSD(row.volume)}</td>
                 <td className="py-1.5">
                   <div className="flex items-center gap-2">
                     <span style={{ color: '#073763', fontSize: 12, fontWeight: 500, minWidth: 24 }}>{row.count}</span>
@@ -66,7 +66,8 @@ export function InvestorTypeBreakdown({ deals, showBkash }: InvestorTypeBreakdow
                         style={{
                           width: `${(row.count / maxCount) * 100}%`,
                           background: barColor,
-                          border: `1px solid transparent`,
+                          border: `2px solid transparent`,
+                          boxSizing: 'border-box',
                           transition: 'border-color 0.15s ease',
                         } as React.CSSProperties}
                         onMouseEnter={(e) => { (e.currentTarget as HTMLDivElement).style.borderColor = outlineColor; }}

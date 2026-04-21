@@ -204,14 +204,19 @@ export function useChartHover() {
     const applyOutline = (target: Element) => {
       // Skip if inside a no-outline container
       if (target.closest('.no-hover-outline')) return;
-      const shapes = target.querySelectorAll('path, rect, circle');
+      const shapes = target.querySelectorAll('path, rect, circle, text') ;
       shapes.forEach(s => {
+        // Never outline text labels
+        if (s.tagName.toLowerCase() === 'text') return;
         const fill = (s as SVGElement).getAttribute('fill');
         const stroke = getOutlineColor(fill);
+        // Light blue outline (around dark fills) gets thicker so it's noticeable.
+        // Dark blue outline (around light fills) stays at 1.5.
+        const width = stroke === LIGHT ? '2.5' : '1.5';
         s.setAttribute('data-prev-stroke', (s as SVGElement).getAttribute('stroke') || '');
         s.setAttribute('data-prev-stroke-width', (s as SVGElement).getAttribute('stroke-width') || '');
         s.setAttribute('stroke', stroke);
-        s.setAttribute('stroke-width', '1.5');
+        s.setAttribute('stroke-width', width);
       });
     };
 

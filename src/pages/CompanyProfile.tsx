@@ -87,6 +87,16 @@ const CompanyProfile = () => {
     return allDeals.filter(d => d.company === companyName);
   }, [allDeals, companyName]);
 
+  // Deals excluding undisclosed amounts/announcements — used for investor lists & deal history
+  const disclosedDeals = useMemo(() => {
+    return companyDeals.filter(d => {
+      const ann = (d.announcement || '').toString().toLowerCase();
+      if (ann.includes('undisclosed')) return false;
+      if (!d.amountUSD || d.amountUSD <= 0) return false;
+      return true;
+    });
+  }, [companyDeals]);
+
   const companyDBRecord = useMemo(() => {
     if (!companyDBData?.length) return null;
     return companyDBData.find(r => {
@@ -138,11 +148,11 @@ const CompanyProfile = () => {
     const sectors = [...new Set(companyDeals.map(d => d.sector).filter(Boolean))];
     const rounds = [...new Set(companyDeals.map(d => d.round).filter(Boolean))];
     const years = [...new Set(companyDeals.map(d => d.year).filter(Boolean))].sort();
-    const investors = [...new Set(companyDeals.flatMap(d => d.investors ? d.investors.split(',').map(s => s.trim()) : []).filter(Boolean))];
-    const leadInvestors = [...new Set(companyDeals.map(d => d.leadInvestor).filter(Boolean))];
+    const investors = [...new Set(disclosedDeals.flatMap(d => d.investors ? d.investors.split(',').map(s => s.trim()) : []).filter(Boolean))];
+    const leadInvestors = [...new Set(disclosedDeals.map(d => d.leadInvestor).filter(Boolean))];
     const focus = companyDeals[0]?.focus || '';
     return { name: companyName, totalFunding, dealCount: companyDeals.length, sectors, rounds, years, investors, leadInvestors, focus };
-  }, [companyDeals, companyName]);
+  }, [companyDeals, disclosedDeals, companyName]);
 
   const fundingByRound = useMemo(() => {
     const rounds: Record<string, number> = {};
@@ -376,8 +386,18 @@ const CompanyProfile = () => {
                 <div className="dash-card">
                   <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Funding by Round</h3>
                   <ResponsiveContainer width="100%" height={250}>
-                    <BarChart data={fundingByRound} layout="vertical" barCategoryGap="20%">
-                      <XAxis type="number" tickFormatter={(v) => formatUSD(v)} tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+                    <BarChart data={fundingByRound} layout="vertical" barCategoryGap="20%" margin={{ top: 5, right: 15, left: 0, bottom: 5 }}>
+                      <XAxis
+                        type="number"
+                        scale="log"
+                        domain={[10_000, 1_000_000_000]}
+                        ticks={[10_000, 100_000, 1_000_000, 10_000_000, 100_000_000, 1_000_000_000]}
+                        allowDataOverflow
+                        tickFormatter={(v: number) => v >= 1_000_000 ? `$${Math.round(v/1_000_000)} Mn` : v >= 1_000 ? `$${Math.round(v/1_000)}k` : `$${v}`}
+                        tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }}
+                        tickLine={false}
+                        axisLine={false}
+                      />
                       <YAxis dataKey="round" type="category" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#333' }} tickLine={false} axisLine={false} width={90} />
                       <Tooltip cursor={{ fill: 'rgba(7,55,99,0.06)' }} content={profileTooltip} />
                       <Bar dataKey="amount" radius={[0, 3, 3, 0]}>
@@ -385,17 +405,28 @@ const CompanyProfile = () => {
                       </Bar>
                     </BarChart>
                   </ResponsiveContainer>
+                  <p className="mt-2 text-xs italic" style={{ color: '#6c6c6c', fontFamily: 'Inter' }}>Note: Funding axis uses a logarithmic scale</p>
                 </div>
                 <div className="dash-card">
                   <h3 className="text-sm font-semibold mb-3 font-body" style={{ color: '#0c2a4b' }}>Cumulative Funding</h3>
                   <ResponsiveContainer width="100%" height={250}>
-                    <AreaChart data={cumulativeFunding}>
+                    <AreaChart data={cumulativeFunding} margin={{ top: 10, right: 10, left: 0, bottom: 5 }}>
                       <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} />
-                      <YAxis tickFormatter={(v) => formatUSD(v)} tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+                      <YAxis
+                        scale="log"
+                        domain={[10_000, 10_000_000_000]}
+                        ticks={[10_000, 100_000, 1_000_000, 10_000_000, 100_000_000, 1_000_000_000, 10_000_000_000]}
+                        allowDataOverflow
+                        tickFormatter={(v: number) => v >= 1_000_000_000 ? `$${Math.round(v/1_000_000_000)} Bn` : v >= 1_000_000 ? `$${Math.round(v/1_000_000)} Mn` : v >= 1_000 ? `$${Math.round(v/1_000)}k` : `$${v}`}
+                        tick={{ fontSize: 10, fontFamily: 'Inter', fill: '#6c6c6c' }}
+                        tickLine={false}
+                        axisLine={false}
+                      />
                       <Tooltip cursor={{ fill: 'rgba(7,55,99,0.06)' }} content={profileTooltip} />
                       <Area type="monotone" dataKey="cumulative" stroke="#002D62" fill="#002D62" fillOpacity={0.15} strokeWidth={2.5} />
                     </AreaChart>
                   </ResponsiveContainer>
+                  <p className="mt-2 text-xs italic" style={{ color: '#6c6c6c', fontFamily: 'Inter' }}>Note: Funding axis uses a logarithmic scale</p>
                 </div>
               </div>
               <div className="dash-card mt-4">
@@ -482,22 +513,22 @@ const CompanyProfile = () => {
                   <thead>
                     <tr style={{ borderBottom: '2px solid #e0e8f0' }}>
                       {['Year', 'Quarter', 'Round', 'Amount', 'Source', 'Lead Investor'].map(h => (
-                        <th key={h} className="text-left py-2 px-2 text-xs font-semibold uppercase tracking-wide" style={{ color: '#6c6c6c' }}>{h}</th>
+                        <th
+                          key={h}
+                          className={`py-2 px-2 text-xs font-semibold uppercase tracking-wide ${h === 'Quarter' ? 'text-center' : 'text-left'}`}
+                          style={{ color: '#6c6c6c' }}
+                        >
+                          {h}
+                        </th>
                       ))}
                     </tr>
                   </thead>
                   <tbody>
-                    {companyDeals
-                      .filter((deal) => {
-                        const ann = (deal.announcement || '').toString().toLowerCase();
-                        if (ann.includes('undisclosed')) return false;
-                        if (!deal.amountUSD || deal.amountUSD <= 0) return false;
-                        return true;
-                      })
+                    {disclosedDeals
                       .map((deal, i) => (
                         <tr key={deal.dealId || i} className="dash-hoverable" style={{ borderBottom: '1px solid #f0f6fb', background: i % 2 === 0 ? '#fafcfe' : '#fff' }}>
                           <td className="py-2 px-2" style={{ color: '#333' }}>{deal.year}</td>
-                          <td className="py-2 px-2" style={{ color: '#333' }}>{deal.quarter}</td>
+                          <td className="py-2 px-2 text-center" style={{ color: '#333' }}>{deal.quarter}</td>
                           <td className="py-2 px-2" style={{ color: '#333' }}>{deal.round}</td>
                           <td className="py-2 px-2 font-medium" style={{ color: '#0c2a4b' }}>{formatUSD(deal.amountUSD)}</td>
                           <td className="py-2 px-2" style={{ color: '#333' }}>{deal.investmentSource}</td>
