@@ -38,9 +38,9 @@ export function FundingBarChart({ deals }: FundingBarChartProps) {
     <div className="dash-card overflow-hidden">
       <h3 className="text-base font-semibold mb-4 font-body" style={{ color: '#073763' }}>Annual Startup Funding Raised</h3>
       <ResponsiveContainer width="100%" height={isMobile ? 380 : 340}>
-        <BarChart data={data} barCategoryGap={isMobile ? '10%' : '20%'} margin={{ top: 20, right: 5, bottom: 0, left: isMobile ? -20 : 0 }}>
-          <XAxis dataKey="year" tick={{ fontSize: isMobile ? 10 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={{ stroke: '#e0e8f0' }} interval={0} angle={isMobile ? -35 : 0} textAnchor={isMobile ? 'end' : 'middle'} height={isMobile ? 52 : 30} />
-          <YAxis tickFormatter={formatAxis} width={isMobile ? 54 : 60} tick={{ fontSize: isMobile ? 10 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} scale="log" domain={[50_000, 1_000_000_000]} ticks={[100_000, 1_000_000, 10_000_000, 100_000_000, 1_000_000_000]} allowDataOverflow />
+        <BarChart data={data} barCategoryGap={isMobile ? '10%' : '20%'} margin={{ top: 20, right: isMobile ? 14 : 5, bottom: 0, left: isMobile ? -22 : 0 }}>
+          <XAxis dataKey="year" tick={{ fontSize: isMobile ? 9 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={{ stroke: '#e0e8f0' }} interval={0} angle={isMobile ? -45 : 0} textAnchor={isMobile ? 'end' : 'middle'} height={isMobile ? 56 : 30} />
+          <YAxis tickFormatter={formatAxis} width={isMobile ? 46 : 60} tick={{ fontSize: isMobile ? 9 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} scale="log" domain={[50_000, 1_000_000_000]} ticks={[100_000, 1_000_000, 10_000_000, 100_000_000, 1_000_000_000]} allowDataOverflow />
           <Bar
             dataKey="total"
             name="Funding"
