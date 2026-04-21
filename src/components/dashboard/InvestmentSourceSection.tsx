@@ -44,7 +44,7 @@ export function InvestorTypeBreakdown({ deals, showBkash }: InvestorTypeBreakdow
         <thead>
           <tr style={{ borderBottom: '1px solid #e0e8f0' }}>
             <th className="text-left py-1.5 text-xs font-semibold uppercase tracking-wide" style={{ color: '#6c6c6c' }}>Type</th>
-            <th className="text-center py-1.5 text-xs font-semibold uppercase tracking-wide" style={{ color: '#6c6c6c', paddingLeft: 4 }}>Volume</th>
+            <th className="text-center py-1.5 text-xs font-semibold uppercase tracking-wide" style={{ color: '#6c6c6c', paddingRight: 4 }}>Volume</th>
             <th className="text-left py-1.5 text-xs font-semibold uppercase tracking-wide" style={{ color: '#6c6c6c' }}>Count</th>
           </tr>
         </thead>
