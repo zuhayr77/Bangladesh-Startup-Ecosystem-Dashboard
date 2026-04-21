@@ -127,6 +127,25 @@
       max-width: 100vw !important;
       overflow-x: hidden;
     }
+    /* Mobile-only: tighten card padding and shrink content slightly so charts don't get cut off */
+    .dash-card {
+      padding: 0.75rem !important;
+      max-width: 100% !important;
+      overflow: hidden !important;
+      box-sizing: border-box !important;
+    }
+    /* Constrain Recharts responsive container so SVG never overflows the card */
+    .dash-card .recharts-responsive-container,
+    .dash-card .recharts-wrapper,
+    .dash-card svg.recharts-surface {
+      max-width: 100% !important;
+    }
+    /* Slightly scale down chart contents to guarantee fit without distortion */
+    .dash-card .recharts-wrapper {
+      transform: scale(0.96);
+      transform-origin: top left;
+      width: 100% !important;
+    }
   }
 
   body {
