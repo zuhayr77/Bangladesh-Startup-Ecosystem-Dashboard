@@ -513,22 +513,22 @@ const CompanyProfile = () => {
                   <thead>
                     <tr style={{ borderBottom: '2px solid #e0e8f0' }}>
                       {['Year', 'Quarter', 'Round', 'Amount', 'Source', 'Lead Investor'].map(h => (
-                        <th key={h} className="text-left py-2 px-2 text-xs font-semibold uppercase tracking-wide" style={{ color: '#6c6c6c' }}>{h}</th>
+                        <th
+                          key={h}
+                          className={`py-2 px-2 text-xs font-semibold uppercase tracking-wide ${h === 'Quarter' ? 'text-center' : 'text-left'}`}
+                          style={{ color: '#6c6c6c' }}
+                        >
+                          {h}
+                        </th>
                       ))}
                     </tr>
                   </thead>
                   <tbody>
-                    {companyDeals
-                      .filter((deal) => {
-                        const ann = (deal.announcement || '').toString().toLowerCase();
-                        if (ann.includes('undisclosed')) return false;
-                        if (!deal.amountUSD || deal.amountUSD <= 0) return false;
-                        return true;
-                      })
+                    {disclosedDeals
                       .map((deal, i) => (
                         <tr key={deal.dealId || i} className="dash-hoverable" style={{ borderBottom: '1px solid #f0f6fb', background: i % 2 === 0 ? '#fafcfe' : '#fff' }}>
                           <td className="py-2 px-2" style={{ color: '#333' }}>{deal.year}</td>
-                          <td className="py-2 px-2" style={{ color: '#333' }}>{deal.quarter}</td>
+                          <td className="py-2 px-2 text-center" style={{ color: '#333' }}>{deal.quarter}</td>
                           <td className="py-2 px-2" style={{ color: '#333' }}>{deal.round}</td>
                           <td className="py-2 px-2 font-medium" style={{ color: '#0c2a4b' }}>{formatUSD(deal.amountUSD)}</td>
                           <td className="py-2 px-2" style={{ color: '#333' }}>{deal.investmentSource}</td>
