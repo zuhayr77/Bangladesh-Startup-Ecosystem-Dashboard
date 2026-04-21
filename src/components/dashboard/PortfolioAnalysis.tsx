@@ -111,6 +111,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
               <YAxis
                 dataKey="name"
                 type="category"
+                interval={0}
                 tick={({ x, y, payload }: any) => {
                   const name = payload.value || '';
                   if (name.length > 18) {
@@ -119,14 +120,18 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
                     const line1 = name.slice(0, splitAt);
                     const line2 = name.slice(splitAt).trim();
                     return (
-                      <text x={x} y={y} textAnchor="end" fill="#333" fontSize={11} fontFamily="Inter">
-                        <tspan x={x} dy={-3}>{line1}</tspan>
-                        <tspan x={x} dy={12}>{line2}</tspan>
-                      </text>
+                      <g>
+                        <text x={x} y={y} textAnchor="end" fill="#333" fontSize={11} fontFamily="Inter">
+                          <tspan x={x} dy={-3}>{line1}</tspan>
+                          <tspan x={x} dy={12}>{line2}</tspan>
+                        </text>
+                      </g>
                     );
                   }
                   return (
-                    <text x={x} y={y} dy={4} textAnchor="end" fill="#333" fontSize={11} fontFamily="Inter">{name}</text>
+                    <g>
+                      <text x={x} y={y} dy={4} textAnchor="end" fill="#333" fontSize={11} fontFamily="Inter">{name}</text>
+                    </g>
                   );
                 }}
                 tickLine={false} axisLine={false} width={170}
