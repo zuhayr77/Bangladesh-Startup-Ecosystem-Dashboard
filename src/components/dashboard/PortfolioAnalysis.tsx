@@ -255,14 +255,14 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
           Sector Performance Overview
         </h3>
         <ResponsiveContainer width="100%" height={500}>
-          <ScatterChart margin={{ top: 30, right: 60, bottom: 30, left: 50 }}>
+          <ScatterChart margin={{ top: 5, right: 60, bottom: 30, left: 50 }}>
             <XAxis type="number" dataKey="x" name="Deal Count" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} label={{ value: "Deal Count", position: "bottom", offset: 0, style: { fontSize: 12, fontFamily: 'Inter', fill: '#073763' } }} />
             <YAxis
               type="number"
               dataKey="y"
               name="Funding (Mn)"
               scale="log"
-              domain={[0.5, 5000]}
+              domain={[0.5, 8000]}
               ticks={[1, 10, 100, 1000]}
               tickFormatter={(v: number) => `$${Math.round(v)} Mn`}
               tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }}
