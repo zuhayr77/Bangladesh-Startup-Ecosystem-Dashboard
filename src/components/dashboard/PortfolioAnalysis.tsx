@@ -40,7 +40,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
       .sort((a, b) => b[1] - a[1])
       .slice(0, 10)
       .map(([name, amount]) => ({
-        name: name.length > 25 ? name.slice(0, 23) + '…' : name,
+        name,
         amount: Math.round(amount / 1_000_000),
       }));
   }, [filtered]);
