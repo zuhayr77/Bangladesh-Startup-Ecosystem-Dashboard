@@ -19,7 +19,7 @@ const App = () => {
       }, '*');
       window.parent.postMessage({
         type: 'setWidth',
-        width: document.body.scrollWidth
+        width: document.documentElement.clientWidth
       }, '*');
     };
 
