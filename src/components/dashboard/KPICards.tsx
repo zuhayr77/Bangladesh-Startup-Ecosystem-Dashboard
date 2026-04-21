@@ -55,7 +55,7 @@ export function KPICards({ deals, showBkash }: KPICardsProps) {
 
   return (
     <div className="h-full flex flex-col">
-      <div className="grid grid-cols-2 gap-2 flex-1">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 flex-1">
         {kpis.map((kpi, i) => {
           const isHovered = hoveredIndex === i;
           const hoverColor = '#bbf2ff';

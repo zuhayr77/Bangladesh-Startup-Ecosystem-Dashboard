@@ -1,8 +1,7 @@
 import { Deal } from "@/hooks/useSheetData";
 import { useMemo, useState } from "react";
-import {
-  BarChart, Bar, XAxis, YAxis, ResponsiveContainer, LabelList, Cell,
-} from "recharts";
+import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, LabelList, Cell } from "recharts";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface FundingBarChartProps {
   deals: Deal[];
@@ -25,6 +24,7 @@ const formatLabel = (val: number) => {
 
 export function FundingBarChart({ deals }: FundingBarChartProps) {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const isMobile = useIsMobile();
   const data = useMemo(() => {
     const years = [...new Set(deals.map((d) => d.year))].filter(Boolean).sort();
     return years.map((year) => {
@@ -35,16 +35,17 @@ export function FundingBarChart({ deals }: FundingBarChartProps) {
   }, [deals]);
 
   return (
-    <div className="dash-card">
+    <div className="dash-card overflow-hidden">
       <h3 className="text-base font-semibold mb-4 font-body" style={{ color: '#073763' }}>Annual Startup Funding Raised</h3>
-      <ResponsiveContainer width="100%" height={340}>
-        <BarChart data={data} barCategoryGap="20%" margin={{ top: 20, right: 5, bottom: 0, left: 0 }}>
-          <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={{ stroke: '#e0e8f0' }} />
-          <YAxis tickFormatter={formatAxis} tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} scale="log" domain={[50_000, 1_000_000_000]} ticks={[100_000, 1_000_000, 10_000_000, 100_000_000, 1_000_000_000]} allowDataOverflow />
+      <ResponsiveContainer width="100%" height={isMobile ? 380 : 340}>
+        <BarChart data={data} barCategoryGap={isMobile ? '10%' : '20%'} margin={{ top: 20, right: 5, bottom: 0, left: isMobile ? -20 : 0 }}>
+          <XAxis dataKey="year" tick={{ fontSize: isMobile ? 10 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={{ stroke: '#e0e8f0' }} interval={0} angle={isMobile ? -35 : 0} textAnchor={isMobile ? 'end' : 'middle'} height={isMobile ? 52 : 30} />
+          <YAxis tickFormatter={formatAxis} width={isMobile ? 54 : 60} tick={{ fontSize: isMobile ? 10 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} scale="log" domain={[50_000, 1_000_000_000]} ticks={[100_000, 1_000_000, 10_000_000, 100_000_000, 1_000_000_000]} allowDataOverflow />
           <Bar
             dataKey="total"
             name="Funding"
             radius={[4, 4, 0, 0]}
+            maxBarSize={isMobile ? 20 : 32}
             onMouseEnter={(_, idx) => setHoveredIdx(idx)}
             onMouseLeave={() => setHoveredIdx(null)}
           >
@@ -70,7 +71,7 @@ export function FundingBarChart({ deals }: FundingBarChartProps) {
                     textAnchor="middle"
                     fill="#073763"
                     stroke="none"
-                    style={{ fontSize: 9, fontFamily: 'Inter', pointerEvents: 'none' }}
+                    style={{ fontSize: isMobile ? 8 : 9, fontFamily: 'Inter', pointerEvents: 'none' }}
                   >
                     {formatLabel(value)}
                   </text>

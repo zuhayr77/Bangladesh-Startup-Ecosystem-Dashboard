@@ -1,6 +1,7 @@
 import { Deal, formatUSD } from "@/hooks/useSheetData";
 import { useMemo } from "react";
 import { Treemap, ResponsiveContainer, Tooltip } from "recharts";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface SectorTreemapProps {
   deals: Deal[];
@@ -17,8 +18,8 @@ const CustomTreemapContent = (props: any) => {
   const { x, y, width, height, name, funding, count, index } = props;
   if (!width || !height || width < 2 || height < 2) return null;
   const color = COLORS[index % COLORS.length];
-  const showText = width > 40 && height > 28;
-  const showCount = width > 55 && height > 45;
+  const showText = width > 48 && height > 32;
+  const showCount = width > 70 && height > 56;
 
   const area = width * height;
   let fontSize = 8;
@@ -96,6 +97,7 @@ const CustomTreemapContent = (props: any) => {
 
 export function SectorTreemap({ deals, showBkash }: SectorTreemapProps) {
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
+  const isMobile = useIsMobile();
 
   const treemapData = useMemo(() => {
     const sectors: Record<string, { funding: number; count: number }> = {};
@@ -118,15 +120,15 @@ export function SectorTreemap({ deals, showBkash }: SectorTreemapProps) {
   const totalFunding = useMemo(() => filtered.reduce((s, d) => s + d.amountUSD, 0), [filtered]);
 
   return (
-    <div className="dash-card">
+    <div className="dash-card overflow-hidden">
       <h3 className="text-base font-semibold mb-3 font-body" style={{ color: '#073763' }}>
         Sector Landscape
       </h3>
-      <ResponsiveContainer width="100%" height={420}>
+      <ResponsiveContainer width="100%" height={isMobile ? 520 : 420}>
         <Treemap
           data={treemapData}
           dataKey="size"
-          aspectRatio={4 / 3}
+          aspectRatio={isMobile ? 1 : 4 / 3}
           stroke="#fff"
           content={<CustomTreemapContent />}
         >

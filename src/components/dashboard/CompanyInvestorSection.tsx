@@ -2,6 +2,7 @@ import { Deal, formatUSD } from "@/hooks/useSheetData";
 import { useMemo } from "react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from "recharts";
 import { useNavigate } from "react-router-dom";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface CompanyInvestorProps {
   deals: Deal[];
@@ -20,9 +21,8 @@ const LOCAL_COLOR = '#bbf2ff';
 export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProps) {
   const navigate = useNavigate();
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
-  
+  const isMobile = useIsMobile();
 
-  // Top 15 startups by total funding raised
   const topFundedStartups = useMemo(() => {
     const companyFunding: Record<string, number> = {};
     filtered.forEach((d) => {
@@ -38,7 +38,6 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
       }));
   }, [filtered]);
 
-  // Waffle chart: Where Does Capital Come From?
   const capitalSource = useMemo(() => {
     let globalCount = 0;
     let localCount = 0;
@@ -63,40 +62,39 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
     <div id="company-investor-section">
       <h2 className="dash-section-title mb-4">Company & Investor Overview</h2>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        {/* Top 15 startups by funding */}
-        <div className="dash-card">
+        <div className="dash-card overflow-hidden">
           <h3 className="text-base font-semibold mb-4 font-body" style={{ color: '#073763' }}>Top 15 Startups: Funding Raised</h3>
-          <ResponsiveContainer width="100%" height={520}>
-            <BarChart data={topFundedStartups} layout="vertical" barCategoryGap="14%" margin={{ left: -30, right: 10, top: 5, bottom: 5 }}>
-              <XAxis type="number" scale="log" domain={[1, 500]} ticks={[1, 10, 100, 500]} allowDataOverflow tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+          <ResponsiveContainer width="100%" height={isMobile ? 580 : 520}>
+            <BarChart data={topFundedStartups} layout="vertical" barCategoryGap="14%" margin={{ left: isMobile ? -10 : -30, right: 10, top: 5, bottom: 5 }}>
+              <XAxis type="number" scale="log" domain={[1, 500]} ticks={[1, 10, 100, 500]} allowDataOverflow tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: isMobile ? 10 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <YAxis
                 dataKey="company"
                 type="category"
                 tick={({ x, y, payload }: any) => {
                   const name = payload.value || '';
                   if (name.length > 10) {
-                    const mid = name.lastIndexOf(' ', 12);
-                    const splitAt = mid > 4 ? mid : 10;
+                    const mid = name.lastIndexOf(' ', isMobile ? 14 : 12);
+                    const splitAt = mid > 4 ? mid : (isMobile ? 14 : 10);
                     const line1 = name.slice(0, splitAt);
                     const line2 = name.slice(splitAt).trim();
                     return (
-                      <text x={x} y={y} textAnchor="end" fill="#1B4A8C" fontSize={11} fontFamily="Inter"
+                      <text x={x} y={y} textAnchor="end" fill="#1B4A8C" fontSize={isMobile ? 10 : 11} fontFamily="Inter"
                         style={{ cursor: 'pointer', textDecoration: 'underline' }}
                         onClick={() => navigate(`/company/${encodeURIComponent(payload.value)}`)}>
                         <tspan x={x} dy={-3}>{line1}</tspan>
-                        <tspan x={x} dy={12}>{line2.length > 20 ? line2.slice(0, 18) + '…' : line2}</tspan>
+                        <tspan x={x} dy={12}>{line2.length > (isMobile ? 24 : 20) ? line2.slice(0, isMobile ? 22 : 18) + '…' : line2}</tspan>
                       </text>
                     );
                   }
                   return (
-                    <text x={x} y={y} dy={4} textAnchor="end" fill="#1B4A8C" fontSize={11} fontFamily="Inter"
+                    <text x={x} y={y} dy={4} textAnchor="end" fill="#1B4A8C" fontSize={isMobile ? 10 : 11} fontFamily="Inter"
                       style={{ cursor: 'pointer', textDecoration: 'underline' }}
                       onClick={() => navigate(`/company/${encodeURIComponent(payload.value)}`)}>
                       {name}
                     </text>
                   );
                 }}
-                tickLine={false} axisLine={false} width={120} mirror={false}
+                tickLine={false} axisLine={false} width={isMobile ? 132 : 120} mirror={false}
               />
               <Tooltip
                 content={({ active, payload, label }: any) => {
@@ -119,14 +117,13 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
           <p className="mt-2 text-xs italic" style={{ color: '#6c6c6c', fontFamily: 'Inter' }}>Note: Funding axis uses a logarithmic scale</p>
         </div>
 
-        {/* Waffle chart: Where Does Capital Come From? */}
-        <div className="dash-card flex flex-col">
+        <div className="dash-card flex flex-col overflow-hidden">
           <h3 className="text-base font-semibold mb-4 font-body" style={{ color: '#073763' }}>Where Does Capital Come From?</h3>
           <p className="text-xs mb-4" style={{ color: '#6c6c6c', fontFamily: 'Inter' }}>
             Each square = 1% of total deals ({capitalSource.total} total)
           </p>
-          <div className="flex-1 flex items-center justify-center">
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(10, 1fr)', gap: 3, width: 'fit-content' }}>
+          <div className="flex-1 flex items-center justify-center overflow-hidden">
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(10, 1fr)', gap: isMobile ? 2 : 3, width: 'fit-content', maxWidth: '100%' }}>
               {waffleSquares.map((type, i) => {
                 const isGlobal = type === 'global';
                 return (
@@ -135,8 +132,8 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
                     className="waffle-square"
                     title={`${isGlobal ? 'Global' : 'Local'} — ${isGlobal ? capitalSource.globalPct : capitalSource.localPct}% of deals`}
                     style={{
-                      width: 28,
-                      height: 28,
+                      width: isMobile ? 22 : 28,
+                      height: isMobile ? 22 : 28,
                       borderRadius: 3,
                       background: isGlobal ? GLOBAL_COLOR : LOCAL_COLOR,
                       cursor: 'pointer',
@@ -147,7 +144,7 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
               })}
             </div>
           </div>
-          <div className="flex items-center justify-center gap-6 mt-4">
+          <div className="flex flex-wrap items-center justify-center gap-4 mt-4">
             <div className="flex items-center gap-2">
               <div style={{ width: 14, height: 14, borderRadius: 3, background: GLOBAL_COLOR }} />
               <span style={{ fontSize: 12, fontFamily: 'Inter', color: '#333' }}>

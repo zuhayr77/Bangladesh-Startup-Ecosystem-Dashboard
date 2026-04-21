@@ -88,7 +88,7 @@ export function TrendGrowthSection({ deals, showBkash }: TrendGrowthProps) {
           <Legend
             wrapperStyle={{ fontSize: 10, fontFamily: 'Inter' }}
             content={(props: any) => (
-              <div style={{ display: 'flex', justifyContent: 'center', gap: 16, marginTop: 4, fontSize: 10, fontFamily: 'Inter' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 16, marginTop: 4, fontSize: 10, fontFamily: 'Inter' }}>
                 {props.payload?.map((entry: any) => {
                   const isLocal = entry.value === 'Local';
                   return (
