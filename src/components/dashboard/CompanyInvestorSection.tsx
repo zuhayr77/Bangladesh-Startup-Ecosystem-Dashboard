@@ -61,7 +61,7 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
   return (
     <div id="company-investor-section">
       <h2 className="dash-section-title mb-4">Company & Investor Overview</h2>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="dashboard-grid grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="dash-card overflow-hidden">
           <h3 className="text-base font-semibold mb-4 font-body" style={{ color: '#073763' }}>Top 15 Startups: Funding Raised</h3>
           <ResponsiveContainer width="99%" height={isMobile ? 400 : 520}>
