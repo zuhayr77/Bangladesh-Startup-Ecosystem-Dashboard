@@ -146,8 +146,7 @@
       padding-right: 0.375rem !important;
       box-sizing: border-box !important;
     }
-    .dashboard-grid,
-    .dashboard-shell .grid:not(.dashboard-filter-bar) {
+    .dashboard-grid {
       grid-template-columns: 1fr !important;
     }
     .dashboard-kpi-grid {
