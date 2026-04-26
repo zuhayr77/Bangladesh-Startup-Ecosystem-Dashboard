@@ -192,12 +192,12 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
                 <rect x={x} y={y} width={width} height={height} fill={fillColor} rx={3} stroke="none" />
                 {isRound && nodeTotal > 0 ? (
                   <>
-                    <rect x={x + width + 6} y={y + height / 2 - 16}
-                      width={Math.max(name.length * (isMobile ? 6.2 : 7.5) + 14, (`$${nodeTotal} Mn`).length * (isMobile ? 5.6 : 6.5) + 14)}
-                      height={32} rx={4} fill="white" stroke="#c8e6ff" strokeWidth={0.5} fillOpacity={0.95} />
-                    <text x={x + width + 12} y={y + height / 2 - 5} textAnchor="start" dominantBaseline="central"
+                    <rect x={x + width + (isMobile ? 3 : 6)} y={y + height / 2 - (isMobile ? 12 : 16)}
+                      width={Math.max(name.length * (isMobile ? 4.8 : 7.5) + (isMobile ? 8 : 14), (`$${nodeTotal} Mn`).length * (isMobile ? 4.3 : 6.5) + (isMobile ? 8 : 14))}
+                      height={isMobile ? 24 : 32} rx={4} fill="white" stroke="#c8e6ff" strokeWidth={0.5} fillOpacity={0.95} />
+                    <text x={x + width + (isMobile ? 7 : 12)} y={y + height / 2 - (isMobile ? 4 : 5)} textAnchor="start" dominantBaseline="central"
                       style={{ fontSize: labelFontSize, fontFamily: 'Inter', fontWeight: 400 }} fill="#073763">{name}</text>
-                    <text x={x + width + 12} y={y + height / 2 + 9} textAnchor="start" dominantBaseline="central"
+                    <text x={x + width + (isMobile ? 7 : 12)} y={y + height / 2 + (isMobile ? 6 : 9)} textAnchor="start" dominantBaseline="central"
                       style={{ fontSize: valueFontSize, fontFamily: 'Inter', fontWeight: 400 }} fill="#1B4A8C">${nodeTotal} Mn</text>
                   </>
                 ) : (
