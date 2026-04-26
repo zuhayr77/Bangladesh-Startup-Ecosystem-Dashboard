@@ -74,7 +74,7 @@ export function TrendGrowthSection({ deals, showBkash }: TrendGrowthProps) {
   return (
     <div className="dash-card">
       <h3 className="text-base font-semibold mb-4 font-body" style={{ color: '#073763' }}>Funding by Investment Source Over Time</h3>
-      <ResponsiveContainer width="99%" height={isMobile ? 250 : 300}>
+      <ResponsiveContainer width={isMobile ? "100%" : "99%"} height={isMobile ? 250 : 300}>
         <BarChart data={sourceByYear} barCategoryGap={isMobile ? "14%" : "20%"} margin={{ top: 18, right: isMobile ? 14 : 10, left: isMobile ? -12 : 0, bottom: 0 }}>
           <XAxis dataKey="year" tick={{ fontSize: isMobile ? 8 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} />
           <YAxis
