@@ -55,14 +55,14 @@ export function KPICards({ deals, showBkash }: KPICardsProps) {
 
   return (
     <div className="h-full flex flex-col">
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 flex-1">
+      <div className="grid grid-cols-2 gap-1.5 sm:gap-2 flex-1">
         {kpis.map((kpi, i) => {
           const isHovered = hoveredIndex === i;
           const hoverColor = '#bbf2ff';
           return (
             <div
               key={i}
-              className="dash-kpi flex flex-col items-center justify-center gap-4 p-3 text-center"
+              className="dash-kpi flex flex-col items-center justify-center gap-2 p-2 sm:gap-4 sm:p-3 text-center"
               style={{
                 transition: 'transform 0.2s ease-out, color 0.2s ease-out, box-shadow 0.2s ease-out',
                 cursor: 'pointer',
@@ -71,13 +71,13 @@ export function KPICards({ deals, showBkash }: KPICardsProps) {
                   ? `inset 0 0 0 2px ${hoverColor}`
                   : 'inset 0 0 0 1px #073763',
                 borderRadius: 8,
-                minHeight: 84,
+                minHeight: 68,
               }}
               onMouseEnter={() => setHoveredIndex(i)}
               onMouseLeave={() => setHoveredIndex(null)}
             >
-              <span className="dash-kpi-label leading-tight whitespace-nowrap" style={{ fontSize: '0.8rem', color: isHovered ? hoverColor : undefined, transition: 'color 0.2s' }}>{kpi.label}</span>
-              <span className="dash-kpi-value whitespace-nowrap" style={{ fontSize: '1.625rem', fontWeight: 700, color: isHovered ? hoverColor : undefined, transition: 'color 0.2s' }}>{kpi.value}</span>
+              <span className="dash-kpi-label leading-tight" style={{ fontSize: 'clamp(0.58rem, 2.15vw, 0.8rem)', color: isHovered ? hoverColor : undefined, transition: 'color 0.2s' }}>{kpi.label}</span>
+              <span className="dash-kpi-value whitespace-nowrap" style={{ fontSize: 'clamp(1rem, 4.7vw, 1.625rem)', fontWeight: 700, color: isHovered ? hoverColor : undefined, transition: 'color 0.2s' }}>{kpi.value}</span>
             </div>
           );
         })}
