@@ -112,7 +112,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
     <div>
       <h2 className="dash-section-title mb-4">Portfolio Analysis</h2>
       
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
+      <div className="dashboard-grid grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
         <div className="dash-card overflow-hidden">
           <h3 className="text-base font-semibold mb-3 font-body" style={{ color: '#073763' }}>Top Sectors by Total Funding</h3>
           <ResponsiveContainer width="99%" height={isMobile ? 300 : 300}>
