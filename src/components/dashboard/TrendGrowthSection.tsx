@@ -1,6 +1,7 @@
 import { Deal } from "@/hooks/useSheetData";
 import { useMemo } from "react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend } from "recharts";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface TrendGrowthProps {
   deals: Deal[];
@@ -12,6 +13,7 @@ const LOCAL_COLOR = '#bbf2ff';
 
 export function TrendGrowthSection({ deals, showBkash }: TrendGrowthProps) {
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
+  const isMobile = useIsMobile();
 
   const sourceByYear = useMemo(() => {
     const years = [...new Set(filtered.map(d => d.year))].filter(Boolean).sort();
@@ -72,17 +74,17 @@ export function TrendGrowthSection({ deals, showBkash }: TrendGrowthProps) {
   return (
     <div className="dash-card">
       <h3 className="text-base font-semibold mb-4 font-body" style={{ color: '#073763' }}>Funding by Investment Source Over Time</h3>
-      <ResponsiveContainer width="100%" height={300}>
-        <BarChart data={sourceByYear} barCategoryGap="20%" margin={{ top: 20, right: 10, left: 0, bottom: 0 }}>
-          <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} />
+      <ResponsiveContainer width="99%" height={isMobile ? 250 : 300}>
+        <BarChart data={sourceByYear} barCategoryGap={isMobile ? "14%" : "20%"} margin={{ top: 18, right: isMobile ? 14 : 10, left: isMobile ? -12 : 0, bottom: 0 }}>
+          <XAxis dataKey="year" tick={{ fontSize: isMobile ? 8 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} />
           <YAxis
             domain={[0, 100]}
             ticks={[0, 25, 50, 75, 100]}
             tickFormatter={(v) => `${v}%`}
-            tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }}
+            tick={{ fontSize: isMobile ? 8 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }}
             tickLine={false}
             axisLine={false}
-            width={45}
+            width={isMobile ? 34 : 45}
           />
           <Tooltip content={renderTooltip} />
           <Legend
