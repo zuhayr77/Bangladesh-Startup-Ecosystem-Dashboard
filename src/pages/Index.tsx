@@ -98,7 +98,7 @@ const Index = () => {
         </div>
 
         {/* Filters */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
+        <div className="dashboard-filter-bar flex flex-wrap items-center justify-center gap-2 mb-6">
           <FilterDropdown label="Year" options={filterOptions.years} selected={yearFilter} onChange={setYearFilter} />
           <FilterDropdown label="Quarter" options={filterOptions.quarters} selected={quarterFilter} onChange={setQuarterFilter} />
           <FilterDropdown label="Sector" options={filterOptions.sectors} selected={sectorFilter} onChange={setSectorFilter} />
@@ -108,7 +108,7 @@ const Index = () => {
         </div>
 
         {/* Main Chart + KPIs */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-4 mb-4">
+        <div className="dashboard-grid grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-4 mb-4">
           <FundingBarChart deals={filteredDeals} />
           <KPICards deals={filteredDeals} showBkash={showBkash} />
         </div>
@@ -118,7 +118,7 @@ const Index = () => {
           {/* Investor Type Breakdown + VC stages pie */}
           <div>
             <h2 className="dash-section-title mb-4">Investment Source Analysis</h2>
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <div className="dashboard-grid grid grid-cols-1 gap-4 lg:grid-cols-2">
               <InvestorTypeBreakdown deals={filteredDeals} showBkash={showBkash} />
               {afData && <VCStagesPie data={afData} />}
             </div>
@@ -142,7 +142,7 @@ const Index = () => {
           {/* Trends & Growth — moved to bottom */}
           <div className="no-hover-outline">
             <h2 className="dash-section-title mb-4">Trends & Growth</h2>
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 mb-4">
+             <div className="dashboard-grid grid grid-cols-1 gap-4 lg:grid-cols-2 mb-4">
               <TrendGrowthSection deals={filteredDeals} showBkash={showBkash} />
               <RoundSectorDeepDive deals={filteredDeals} showBkash={showBkash} />
             </div>

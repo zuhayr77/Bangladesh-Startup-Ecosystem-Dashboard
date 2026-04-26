@@ -112,10 +112,10 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
     <div>
       <h2 className="dash-section-title mb-4">Portfolio Analysis</h2>
       
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
+      <div className="dashboard-grid grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
         <div className="dash-card overflow-hidden">
           <h3 className="text-base font-semibold mb-3 font-body" style={{ color: '#073763' }}>Top Sectors by Total Funding</h3>
-          <ResponsiveContainer width="99%" height={isMobile ? 300 : 300}>
+          <ResponsiveContainer width={isMobile ? "100%" : "99%"} height={300}>
             <BarChart data={sectorFunding} layout="vertical" barCategoryGap={isMobile ? "12%" : "18%"} margin={{ left: isMobile ? -42 : 0, right: isMobile ? 18 : 8, top: 0, bottom: 0 }}>
               <XAxis
                 type="number"
@@ -189,7 +189,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
 
         <div className="dash-card overflow-hidden">
           <h3 className="text-base font-semibold mb-3 font-body" style={{ color: '#073763' }}>Investor Type: Deal Count and Funding</h3>
-          <ResponsiveContainer width="99%" height={isMobile ? 300 : 300}>
+          <ResponsiveContainer width={isMobile ? "100%" : "99%"} height={300}>
             <BarChart data={investorTypeDeals} layout="vertical" barCategoryGap={isMobile ? "12%" : "20%"} margin={{ left: isMobile ? -36 : 0, right: isMobile ? 18 : 4, top: 0, bottom: 0 }}>
               <XAxis
                 type="number"
@@ -268,7 +268,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
         <h3 className="text-base font-semibold mb-3 font-body" style={{ color: '#073763' }}>
           Sector Performance Overview
         </h3>
-        <ResponsiveContainer width="99%" height={isMobile ? 430 : 500}>
+        <ResponsiveContainer width={isMobile ? "100%" : "99%"} height={isMobile ? 430 : 500}>
           <ScatterChart margin={{ top: isMobile ? 12 : 5, right: isMobile ? 20 : 60, bottom: 24, left: isMobile ? -4 : 50 }}>
             <XAxis type="number" dataKey="x" name="Deal Count" tick={{ fontSize: isMobile ? 8 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} label={{ value: 'Deal Count', position: 'bottom', offset: 0, style: { fontSize: isMobile ? 9 : 12, fontFamily: 'Inter', fill: '#073763' } }} />
             <YAxis

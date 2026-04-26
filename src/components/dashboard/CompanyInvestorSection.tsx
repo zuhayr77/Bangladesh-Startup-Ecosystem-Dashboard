@@ -61,10 +61,10 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
   return (
     <div id="company-investor-section">
       <h2 className="dash-section-title mb-4">Company & Investor Overview</h2>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="dashboard-grid grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="dash-card overflow-hidden">
           <h3 className="text-base font-semibold mb-4 font-body" style={{ color: '#073763' }}>Top 15 Startups: Funding Raised</h3>
-          <ResponsiveContainer width="99%" height={isMobile ? 400 : 520}>
+          <ResponsiveContainer width={isMobile ? "100%" : "99%"} height={isMobile ? 400 : 520}>
             <BarChart data={topFundedStartups} layout="vertical" barCategoryGap={isMobile ? "9%" : "14%"} margin={{ left: isMobile ? -24 : -30, right: isMobile ? 18 : 10, top: 5, bottom: 5 }}>
               <XAxis type="number" scale="log" domain={[1, 500]} ticks={[1, 10, 100, 500]} allowDataOverflow tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: isMobile ? 8 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <YAxis

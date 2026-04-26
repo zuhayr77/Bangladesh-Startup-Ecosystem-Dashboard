@@ -37,7 +37,7 @@ export function FundingBarChart({ deals }: FundingBarChartProps) {
   return (
     <div className="dash-card overflow-hidden">
       <h3 className="text-base font-semibold mb-4 font-body" style={{ color: '#073763' }}>Annual Startup Funding Raised</h3>
-      <ResponsiveContainer width="99%" height={isMobile ? 310 : 340}>
+      <ResponsiveContainer width={isMobile ? "100%" : "99%"} height={isMobile ? 310 : 340}>
         <BarChart data={data} barCategoryGap={isMobile ? '16%' : '20%'} margin={{ top: 18, right: isMobile ? 22 : 5, bottom: 0, left: isMobile ? -18 : 0 }}>
           <XAxis dataKey="year" tick={{ fontSize: isMobile ? 8 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={{ stroke: '#e0e8f0' }} interval={0} angle={0} textAnchor="middle" height={isMobile ? 34 : 30} />
           <YAxis tickFormatter={formatAxis} width={isMobile ? 38 : 60} tick={{ fontSize: isMobile ? 8 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} scale="log" domain={[50_000, 1_000_000_000]} ticks={[100_000, 1_000_000, 10_000_000, 100_000_000, 1_000_000_000]} allowDataOverflow />

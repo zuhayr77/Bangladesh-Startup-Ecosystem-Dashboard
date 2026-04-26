@@ -124,7 +124,7 @@ export function SectorTreemap({ deals, showBkash }: SectorTreemapProps) {
       <h3 className="text-base font-semibold mb-3 font-body" style={{ color: '#073763' }}>
         Sector Landscape
       </h3>
-      <ResponsiveContainer width="99%" height={isMobile ? 330 : 420}>
+      <ResponsiveContainer width={isMobile ? "100%" : "99%"} height={isMobile ? 330 : 420}>
         <Treemap
           data={treemapData}
           dataKey="size"

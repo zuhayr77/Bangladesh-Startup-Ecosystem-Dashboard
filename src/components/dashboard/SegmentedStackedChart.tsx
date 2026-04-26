@@ -60,7 +60,7 @@ export function SegmentedStackedChart({ deals, showBkash }: SegmentedStackedChar
   return (
     <div className="dash-card">
       <h3 className="text-base font-semibold mb-3 font-body" style={{ color: '#073763' }}>Funding by Stage</h3>
-      <ResponsiveContainer width="99%" height={isMobile ? 300 : 350}>
+      <ResponsiveContainer width={isMobile ? "100%" : "99%"} height={isMobile ? 300 : 350}>
         <BarChart data={data} barCategoryGap={isMobile ? "14%" : "25%"} margin={{ top: 18, right: isMobile ? 16 : 10, bottom: 8, left: isMobile ? -12 : 0 }}>
           <XAxis dataKey="year" tick={{ fontSize: isMobile ? 8 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={{ stroke: '#e0e8f0' }} padding={{ left: 4, right: 4 }} />
           <YAxis

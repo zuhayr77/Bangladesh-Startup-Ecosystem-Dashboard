@@ -138,7 +138,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
           <p style={{ color: '#1B4A8C', margin: '2px 0 0' }}>${tooltipInfo.value} Mn</p>
         </div>
       )}
-      <ResponsiveContainer width="99%" height={isMobile ? 360 : 550}>
+      <ResponsiveContainer width={isMobile ? "100%" : "99%"} height={isMobile ? 360 : 550}>
         <Sankey
           data={sankeyData}
           nodePadding={isMobile ? 18 : 44}

@@ -62,7 +62,7 @@ export function RoundSectorDeepDive({ deals, showBkash }: RoundSectorDeepDivePro
   return (
     <div className="dash-card">
       <h3 className="text-base font-semibold mb-4 font-body" style={{ color: '#073763' }}>Round-Level Funding Over Time</h3>
-      <ResponsiveContainer width="99%" height={isMobile ? 260 : 310}>
+      <ResponsiveContainer width={isMobile ? "100%" : "99%"} height={isMobile ? 260 : 310}>
         <BarChart data={roundByYear} barCategoryGap={isMobile ? "14%" : "20%"} margin={{ top: 18, right: isMobile ? 14 : 10, left: isMobile ? -12 : 0, bottom: 12 }}>
           <XAxis dataKey="year" tick={{ fontSize: isMobile ? 8 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={{ stroke: '#e0e8f0' }} padding={{ left: 4, right: 4 }} />
           <YAxis
