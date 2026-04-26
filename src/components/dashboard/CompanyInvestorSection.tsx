@@ -132,8 +132,8 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
                     className="waffle-square"
                     title={`${isGlobal ? 'Global' : 'Local'} — ${isGlobal ? capitalSource.globalPct : capitalSource.localPct}% of deals`}
                     style={{
-                      width: isMobile ? 22 : 28,
-                      height: isMobile ? 22 : 28,
+                      width: isMobile ? 18 : 28,
+                      height: isMobile ? 18 : 28,
                       borderRadius: 3,
                       background: isGlobal ? GLOBAL_COLOR : LOCAL_COLOR,
                       cursor: 'pointer',
@@ -144,16 +144,16 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
               })}
             </div>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-4 mt-4">
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 mt-4">
             <div className="flex items-center gap-2">
               <div style={{ width: 14, height: 14, borderRadius: 3, background: GLOBAL_COLOR }} />
-              <span style={{ fontSize: 12, fontFamily: 'Inter', color: '#333' }}>
+              <span style={{ fontSize: isMobile ? 10 : 12, fontFamily: 'Inter', color: '#333' }}>
                 Global: {capitalSource.globalPct}% ({capitalSource.globalCount} deals)
               </span>
             </div>
             <div className="flex items-center gap-2">
               <div style={{ width: 14, height: 14, borderRadius: 3, background: LOCAL_COLOR }} />
-              <span style={{ fontSize: 12, fontFamily: 'Inter', color: '#333' }}>
+              <span style={{ fontSize: isMobile ? 10 : 12, fontFamily: 'Inter', color: '#333' }}>
                 Local: {capitalSource.localPct}% ({capitalSource.localCount} deals)
               </span>
             </div>
