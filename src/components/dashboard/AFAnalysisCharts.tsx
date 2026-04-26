@@ -1,6 +1,7 @@
 import { AFAnalysisData, formatUSD } from "@/hooks/useSheetData";
 import { useMemo } from "react";
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface VCStagesPieProps {
   data: AFAnalysisData;
@@ -18,6 +19,7 @@ const ROUND_COLORS: Record<string, string> = {
 const ROUND_ORDER = ['Series B+', 'Series A', 'Pre-Series A', 'Seed', 'Pre-Seed', 'Grant'];
 
 export function VCStagesPie({ data }: VCStagesPieProps) {
+  const isMobile = useIsMobile();
   const vcByRound = useMemo(() => {
     return data.rounds
       .filter(r => r.vcInvestments > 0)
@@ -35,15 +37,15 @@ export function VCStagesPie({ data }: VCStagesPieProps) {
     <div className="dash-card">
       <h3 className="text-base font-semibold mb-3 font-body" style={{ color: '#073763' }}>Venture Capital Investments Across Various Stages</h3>
       <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-center sm:gap-2">
-        <div className="w-full sm:w-[68%]" style={{ height: 360, padding: '10px 0' }}>
+        <div className="w-full sm:w-[68%]" style={{ height: isMobile ? 250 : 360, padding: isMobile ? '4px 0' : '10px 0' }}>
           <ResponsiveContainer width="100%" height="100%">
             <PieChart margin={{ top: 10, right: 10, bottom: 10, left: 10 }}>
               <Pie
                 data={vcByRound}
                 cx="50%"
                 cy="50%"
-                innerRadius={62}
-                outerRadius={125}
+                  innerRadius={isMobile ? 45 : 62}
+                  outerRadius={isMobile ? 92 : 125}
                 paddingAngle={1}
                 dataKey="value"
                 label={false}
@@ -54,11 +56,11 @@ export function VCStagesPie({ data }: VCStagesPieProps) {
                 ))}
               </Pie>
               <text x="50%" y="48%" textAnchor="middle" dominantBaseline="central"
-                style={{ fontSize: 18, fontFamily: 'Inter', fontWeight: 700, fill: '#073763' }}>
+                style={{ fontSize: isMobile ? 13 : 18, fontFamily: 'Inter', fontWeight: 700, fill: '#073763' }}>
                 VC Focus
               </text>
               <text x="50%" y="56%" textAnchor="middle" dominantBaseline="central"
-                style={{ fontSize: 13, fontFamily: 'Inter', fill: '#6c6c6c' }}>
+                style={{ fontSize: isMobile ? 10 : 13, fontFamily: 'Inter', fill: '#6c6c6c' }}>
                 {formatUSD(totalVC)}
               </text>
               <Tooltip
@@ -83,8 +85,8 @@ export function VCStagesPie({ data }: VCStagesPieProps) {
             const isLight = lightColors.includes(ROUND_COLORS[item.name] || '');
             return (
               <div key={item.name} className="flex items-center gap-2 min-w-0">
-                <div className="w-3.5 h-3.5 rounded-sm flex-shrink-0" style={{ background: ROUND_COLORS[item.name] || '#1B4A8C', border: isLight ? '1px solid #073763' : 'none' }} />
-                <span className="min-w-0" style={{ fontSize: 12, fontFamily: 'Inter', color: '#333', lineHeight: 1.3, overflowWrap: 'anywhere' }}>
+                <div className="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-sm flex-shrink-0" style={{ background: ROUND_COLORS[item.name] || '#1B4A8C', border: isLight ? '1px solid #073763' : 'none' }} />
+                <span className="min-w-0" style={{ fontSize: isMobile ? 10 : 12, fontFamily: 'Inter', color: '#333', lineHeight: 1.3, overflowWrap: 'anywhere' }}>
                   {item.name} <span style={{ color: '#6c6c6c' }}>({pct}%)</span>
                 </span>
               </div>
