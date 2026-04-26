@@ -36,7 +36,8 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
     sources.forEach(s => { nodeIndex[`src_${s}`] = nodes.length; nodes.push({ name: s, category: 'source' }); });
     rounds.forEach(r => { nodeIndex[`rnd_${r}`] = nodes.length; nodes.push({ name: r, category: 'round' }); });
     topSectors.forEach(s => {
-      const label = s.length > 22 ? s.slice(0, 20) + '…' : s;
+      const labelLimit = isMobile ? 13 : 22;
+      const label = s.length > labelLimit ? s.slice(0, labelLimit - 2) + '…' : s;
       nodeIndex[`sec_${s}`] = nodes.length;
       nodes.push({ name: label, category: 'sector' });
     });
@@ -85,7 +86,8 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
       if (ri !== undefined && si !== undefined && value > 0) {
         const w = roundSourceWeight[rnd];
         const isGlobal = w ? w.global >= w.local : true;
-        const secLabel = sec.length > 22 ? sec.slice(0, 20) + '…' : sec;
+        const secLabelLimit = isMobile ? 13 : 22;
+        const secLabel = sec.length > secLabelLimit ? sec.slice(0, secLabelLimit - 2) + '…' : sec;
         links.push({
           source: ri, target: si,
           value: Math.round(value / 1_000_000) || 1,
@@ -104,7 +106,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
     nodes.forEach((n, i) => { n.totalValue = nodeValues[i] || 0; });
 
     return { nodes, links };
-  }, [filtered]);
+  }, [filtered, isMobile]);
 
   if (!sankeyData.links.length) return null;
 
@@ -114,7 +116,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
   return (
     <div>
       <h2 className="dash-section-title mb-4">How Capital Flows Through the Ecosystem</h2>
-      <div style={{ background: 'hsl(207, 50%, 97%)', borderRadius: 12, padding: isMobile ? '12px 10px' : '16px 16px 16px', position: 'relative', border: '1px solid #e0e8f0', overflow: 'hidden' }}>
+      <div className="dash-card" style={{ background: 'hsl(207, 50%, 97%)', borderRadius: 12, padding: isMobile ? '10px 6px' : '16px 16px 16px', position: 'relative', border: '1px solid #e0e8f0', overflow: 'hidden' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', padding: 0, marginBottom: 4, marginLeft: isMobile ? 6 : 16, marginRight: isMobile ? 6 : 16, gap: isMobile ? 8 : 0 }}>
         <span style={{ color: '#073763', fontSize: isMobile ? 10 : 12, fontFamily: 'Inter', fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' as const, width: isMobile ? 72 : 160, textAlign: 'left' }}>
           investment source
@@ -136,12 +138,12 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
           <p style={{ color: '#1B4A8C', margin: '2px 0 0' }}>${tooltipInfo.value} Mn</p>
         </div>
       )}
-      <ResponsiveContainer width="100%" height={isMobile ? 460 : 550}>
+      <ResponsiveContainer width="99%" height={isMobile ? 360 : 550}>
         <Sankey
           data={sankeyData}
-          nodePadding={isMobile ? 28 : 44}
-          nodeWidth={12}
-          margin={{ top: 10, right: isMobile ? 92 : 180, bottom: 30, left: isMobile ? 38 : 80 }}
+          nodePadding={isMobile ? 18 : 44}
+          nodeWidth={isMobile ? 8 : 12}
+          margin={{ top: 8, right: isMobile ? 70 : 180, bottom: 18, left: isMobile ? 34 : 80 }}
           link={(props: any) => {
             const { sourceX, sourceY, sourceControlX, targetX, targetY, targetControlX, linkWidth, index } = props;
             const linkData = sankeyData.links[index];
@@ -184,20 +186,20 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
             else fillColor = NODE_COLORS_SECTOR[(index - sourceCount - roundCount) % NODE_COLORS_SECTOR.length];
 
             const isRound = category === 'round';
-            const labelFontSize = isMobile ? 10 : 12;
-            const valueFontSize = isMobile ? 9 : 10;
+            const labelFontSize = isMobile ? 8 : 12;
+            const valueFontSize = isMobile ? 7 : 10;
 
             return (
               <g>
                 <rect x={x} y={y} width={width} height={height} fill={fillColor} rx={3} stroke="none" />
                 {isRound && nodeTotal > 0 ? (
                   <>
-                    <rect x={x + width + 6} y={y + height / 2 - 16}
-                      width={Math.max(name.length * (isMobile ? 6.2 : 7.5) + 14, (`$${nodeTotal} Mn`).length * (isMobile ? 5.6 : 6.5) + 14)}
-                      height={32} rx={4} fill="white" stroke="#c8e6ff" strokeWidth={0.5} fillOpacity={0.95} />
-                    <text x={x + width + 12} y={y + height / 2 - 5} textAnchor="start" dominantBaseline="central"
+                    <rect x={x + width + (isMobile ? 3 : 6)} y={y + height / 2 - (isMobile ? 12 : 16)}
+                      width={Math.max(name.length * (isMobile ? 4.8 : 7.5) + (isMobile ? 8 : 14), (`$${nodeTotal} Mn`).length * (isMobile ? 4.3 : 6.5) + (isMobile ? 8 : 14))}
+                      height={isMobile ? 24 : 32} rx={4} fill="white" stroke="#c8e6ff" strokeWidth={0.5} fillOpacity={0.95} />
+                    <text x={x + width + (isMobile ? 7 : 12)} y={y + height / 2 - (isMobile ? 4 : 5)} textAnchor="start" dominantBaseline="central"
                       style={{ fontSize: labelFontSize, fontFamily: 'Inter', fontWeight: 400 }} fill="#073763">{name}</text>
-                    <text x={x + width + 12} y={y + height / 2 + 9} textAnchor="start" dominantBaseline="central"
+                    <text x={x + width + (isMobile ? 7 : 12)} y={y + height / 2 + (isMobile ? 6 : 9)} textAnchor="start" dominantBaseline="central"
                       style={{ fontSize: valueFontSize, fontFamily: 'Inter', fontWeight: 400 }} fill="#1B4A8C">${nodeTotal} Mn</text>
                   </>
                 ) : (

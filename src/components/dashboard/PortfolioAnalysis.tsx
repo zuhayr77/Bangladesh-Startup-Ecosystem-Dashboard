@@ -115,8 +115,8 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
         <div className="dash-card overflow-hidden">
           <h3 className="text-base font-semibold mb-3 font-body" style={{ color: '#073763' }}>Top Sectors by Total Funding</h3>
-          <ResponsiveContainer width="100%" height={isMobile ? 380 : 300}>
-            <BarChart data={sectorFunding} layout="vertical" barCategoryGap="18%" margin={{ left: isMobile ? -18 : 0, right: 8, top: 0, bottom: 0 }}>
+          <ResponsiveContainer width="99%" height={isMobile ? 300 : 300}>
+            <BarChart data={sectorFunding} layout="vertical" barCategoryGap={isMobile ? "12%" : "18%"} margin={{ left: isMobile ? -42 : 0, right: isMobile ? 18 : 8, top: 0, bottom: 0 }}>
               <XAxis
                 type="number"
                 scale="log"
@@ -124,7 +124,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
                 ticks={[1, 10, 100, 1000]}
                 allowDataOverflow
                 tickFormatter={(v) => `$${v} Mn`}
-                tick={{ fontSize: isMobile ? 10 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }}
+                tick={{ fontSize: isMobile ? 8 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }}
                 tickLine={false}
                 axisLine={false}
               />
@@ -151,20 +151,20 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
                     const line2 = name.slice(splitAt).trim();
                     return (
                       <g>
-                        <text x={x} y={y} textAnchor="end" fill="#333" fontSize={isMobile ? 9 : 10} fontFamily="Inter">
+                        <text x={x} y={y} textAnchor="end" fill="#333" fontSize={isMobile ? 7 : 10} fontFamily="Inter">
                           <tspan x={x} dy={-3}>{line1}</tspan>
-                          <tspan x={x} dy={12}>{line2}</tspan>
+                          <tspan x={x} dy={9}>{isMobile && line2.length > 20 ? line2.slice(0, 18) + '…' : line2}</tspan>
                         </text>
                       </g>
                     );
                   }
                   return (
                     <g>
-                      <text x={x} y={y} dy={4} textAnchor="end" fill="#333" fontSize={isMobile ? 10 : 11} fontFamily="Inter">{name}</text>
+                      <text x={x} y={y} dy={4} textAnchor="end" fill="#333" fontSize={isMobile ? 8 : 11} fontFamily="Inter">{isMobile && name.length > 18 ? name.slice(0, 16) + '…' : name}</text>
                     </g>
                   );
                 }}
-                tickLine={false} axisLine={false} width={isMobile ? 148 : 195}
+                tickLine={false} axisLine={false} width={isMobile ? 110 : 195}
               />
               <Tooltip
                 content={({ active, payload, label }: any) => {
@@ -189,8 +189,8 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
 
         <div className="dash-card overflow-hidden">
           <h3 className="text-base font-semibold mb-3 font-body" style={{ color: '#073763' }}>Investor Type: Deal Count and Funding</h3>
-          <ResponsiveContainer width="100%" height={isMobile ? 360 : 300}>
-            <BarChart data={investorTypeDeals} layout="vertical" barCategoryGap="20%" margin={{ left: isMobile ? -8 : 0, right: 4, top: 0, bottom: 0 }}>
+          <ResponsiveContainer width="99%" height={isMobile ? 300 : 300}>
+            <BarChart data={investorTypeDeals} layout="vertical" barCategoryGap={isMobile ? "12%" : "20%"} margin={{ left: isMobile ? -36 : 0, right: isMobile ? 18 : 4, top: 0, bottom: 0 }}>
               <XAxis
                 type="number"
                 scale="log"
@@ -198,7 +198,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
                 ticks={[1, 10, 100, 1000]}
                 allowDataOverflow
                 tickFormatter={(v) => `$${v} Mn`}
-                tick={{ fontSize: isMobile ? 10 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }}
+                tick={{ fontSize: isMobile ? 8 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }}
                 tickLine={false}
                 axisLine={false}
               />
@@ -213,17 +213,17 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
                     const line1 = name.slice(0, splitAt);
                     const line2 = name.slice(splitAt).trim();
                     return (
-                      <text x={x} y={y} textAnchor="end" fill="#333" fontSize={isMobile ? 10 : 11} fontFamily="Inter">
+                      <text x={x} y={y} textAnchor="end" fill="#333" fontSize={isMobile ? 8 : 11} fontFamily="Inter">
                         <tspan x={x} dy={-3}>{line1}</tspan>
-                        <tspan x={x} dy={12}>{line2}</tspan>
+                        <tspan x={x} dy={10}>{line2}</tspan>
                       </text>
                     );
                   }
-                  return <text x={x} y={y} dy={4} textAnchor="end" fill="#333" fontSize={isMobile ? 10 : 11} fontFamily="Inter">{name}</text>;
+                  return <text x={x} y={y} dy={4} textAnchor="end" fill="#333" fontSize={isMobile ? 8 : 11} fontFamily="Inter">{name}</text>;
                 }}
                 tickLine={false}
                 axisLine={false}
-                width={isMobile ? 132 : 120}
+                width={isMobile ? 92 : 120}
               />
               <Tooltip
                 content={({ active, payload, label }: any) => {
@@ -268,9 +268,9 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
         <h3 className="text-base font-semibold mb-3 font-body" style={{ color: '#073763' }}>
           Sector Performance Overview
         </h3>
-        <ResponsiveContainer width="100%" height={isMobile ? 620 : 500}>
-          <ScatterChart margin={{ top: isMobile ? 12 : 5, right: isMobile ? 16 : 60, bottom: 30, left: isMobile ? 12 : 50 }}>
-            <XAxis type="number" dataKey="x" name="Deal Count" tick={{ fontSize: isMobile ? 10 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} label={{ value: 'Deal Count', position: 'bottom', offset: 0, style: { fontSize: 12, fontFamily: 'Inter', fill: '#073763' } }} />
+        <ResponsiveContainer width="99%" height={isMobile ? 430 : 500}>
+          <ScatterChart margin={{ top: isMobile ? 12 : 5, right: isMobile ? 20 : 60, bottom: 24, left: isMobile ? -4 : 50 }}>
+            <XAxis type="number" dataKey="x" name="Deal Count" tick={{ fontSize: isMobile ? 8 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} label={{ value: 'Deal Count', position: 'bottom', offset: 0, style: { fontSize: isMobile ? 9 : 12, fontFamily: 'Inter', fill: '#073763' } }} />
             <YAxis
               type="number"
               dataKey="yT"
@@ -278,13 +278,13 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
               domain={[0, 4.3]}
               ticks={[0, 1, 2, 3, 4]}
               tickFormatter={(v: number) => ({ '0': '$1 Mn', '1': '$10 Mn', '2': '$100 Mn', '3': '$500 Mn', '4': '$1000 Mn' }[String(v)] || '')}
-              tick={{ fontSize: isMobile ? 10 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }}
+              tick={{ fontSize: isMobile ? 8 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }}
               tickLine={false}
               axisLine={false}
-              width={isMobile ? 70 : 85}
+              width={isMobile ? 52 : 85}
               allowDataOverflow
             />
-            <ZAxis type="number" dataKey="z" name="Unique Companies" range={isMobile ? [280, 2600] : [400, 4000]} />
+            <ZAxis type="number" dataKey="z" name="Unique Companies" range={isMobile ? [180, 1500] : [400, 4000]} />
             <Tooltip
               content={({ payload }) => {
                 if (!payload?.length) return null;
@@ -306,7 +306,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
               const minZ = Math.min(...bubbleData.map(b => b.z));
               const maxZ = Math.max(...bubbleData.map(b => b.z));
               const range = maxZ - minZ || 1;
-              const r = (isMobile ? 10 : 16) + ((payload.z - minZ) / range) * (isMobile ? 24 : 38);
+              const r = (isMobile ? 8 : 16) + ((payload.z - minZ) / range) * (isMobile ? 18 : 38);
               return (
                 <g className="chart-hover-target" style={{ cursor: 'pointer' }}>
                   <circle cx={cx} cy={cy} r={r} fill={color} fillOpacity={0.75} stroke="#fff" strokeWidth={1.5} />
@@ -319,7 +319,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
           {legendItems.map(item => (
             <div key={item.name} className="flex items-center gap-1.5 max-w-full">
               <div className="w-3 h-3 rounded-full flex-shrink-0" style={{ background: item.color }} />
-              <span style={{ fontSize: isMobile ? 10 : 11, fontFamily: 'Inter', color: '#333', overflowWrap: 'anywhere' }}>{item.name}</span>
+              <span style={{ fontSize: isMobile ? 8 : 11, fontFamily: 'Inter', color: '#333', overflowWrap: 'anywhere' }}>{item.name}</span>
             </div>
           ))}
         </div>

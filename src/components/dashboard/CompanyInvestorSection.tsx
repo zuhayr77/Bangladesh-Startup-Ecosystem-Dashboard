@@ -64,37 +64,37 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="dash-card overflow-hidden">
           <h3 className="text-base font-semibold mb-4 font-body" style={{ color: '#073763' }}>Top 15 Startups: Funding Raised</h3>
-          <ResponsiveContainer width="100%" height={isMobile ? 580 : 520}>
-            <BarChart data={topFundedStartups} layout="vertical" barCategoryGap="14%" margin={{ left: isMobile ? -10 : -30, right: 10, top: 5, bottom: 5 }}>
-              <XAxis type="number" scale="log" domain={[1, 500]} ticks={[1, 10, 100, 500]} allowDataOverflow tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: isMobile ? 10 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
+          <ResponsiveContainer width="99%" height={isMobile ? 400 : 520}>
+            <BarChart data={topFundedStartups} layout="vertical" barCategoryGap={isMobile ? "9%" : "14%"} margin={{ left: isMobile ? -24 : -30, right: isMobile ? 18 : 10, top: 5, bottom: 5 }}>
+              <XAxis type="number" scale="log" domain={[1, 500]} ticks={[1, 10, 100, 500]} allowDataOverflow tickFormatter={(v) => `$${v} Mn`} tick={{ fontSize: isMobile ? 8 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={false} />
               <YAxis
                 dataKey="company"
                 type="category"
                 tick={({ x, y, payload }: any) => {
                   const name = payload.value || '';
                   if (name.length > 10) {
-                    const mid = name.lastIndexOf(' ', isMobile ? 14 : 12);
-                    const splitAt = mid > 4 ? mid : (isMobile ? 14 : 10);
+                    const mid = name.lastIndexOf(' ', isMobile ? 11 : 12);
+                    const splitAt = mid > 4 ? mid : (isMobile ? 11 : 10);
                     const line1 = name.slice(0, splitAt);
                     const line2 = name.slice(splitAt).trim();
                     return (
-                      <text x={x} y={y} textAnchor="end" fill="#1B4A8C" fontSize={isMobile ? 10 : 11} fontFamily="Inter"
+                      <text x={x} y={y} textAnchor="end" fill="#1B4A8C" fontSize={isMobile ? 8 : 11} fontFamily="Inter"
                         style={{ cursor: 'pointer', textDecoration: 'underline' }}
                         onClick={() => navigate(`/company/${encodeURIComponent(payload.value)}`)}>
                         <tspan x={x} dy={-3}>{line1}</tspan>
-                        <tspan x={x} dy={12}>{line2.length > (isMobile ? 24 : 20) ? line2.slice(0, isMobile ? 22 : 18) + '…' : line2}</tspan>
+                        <tspan x={x} dy={10}>{line2.length > (isMobile ? 16 : 20) ? line2.slice(0, isMobile ? 14 : 18) + '…' : line2}</tspan>
                       </text>
                     );
                   }
                   return (
-                    <text x={x} y={y} dy={4} textAnchor="end" fill="#1B4A8C" fontSize={isMobile ? 10 : 11} fontFamily="Inter"
+                    <text x={x} y={y} dy={4} textAnchor="end" fill="#1B4A8C" fontSize={isMobile ? 8 : 11} fontFamily="Inter"
                       style={{ cursor: 'pointer', textDecoration: 'underline' }}
                       onClick={() => navigate(`/company/${encodeURIComponent(payload.value)}`)}>
                       {name}
                     </text>
                   );
                 }}
-                tickLine={false} axisLine={false} width={isMobile ? 132 : 120} mirror={false}
+                tickLine={false} axisLine={false} width={isMobile ? 88 : 120} mirror={false}
               />
               <Tooltip
                 content={({ active, payload, label }: any) => {
@@ -132,8 +132,8 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
                     className="waffle-square"
                     title={`${isGlobal ? 'Global' : 'Local'} — ${isGlobal ? capitalSource.globalPct : capitalSource.localPct}% of deals`}
                     style={{
-                      width: isMobile ? 22 : 28,
-                      height: isMobile ? 22 : 28,
+                      width: isMobile ? 18 : 28,
+                      height: isMobile ? 18 : 28,
                       borderRadius: 3,
                       background: isGlobal ? GLOBAL_COLOR : LOCAL_COLOR,
                       cursor: 'pointer',
@@ -144,16 +144,16 @@ export function CompanyInvestorSection({ deals, showBkash }: CompanyInvestorProp
               })}
             </div>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-4 mt-4">
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 mt-4">
             <div className="flex items-center gap-2">
               <div style={{ width: 14, height: 14, borderRadius: 3, background: GLOBAL_COLOR }} />
-              <span style={{ fontSize: 12, fontFamily: 'Inter', color: '#333' }}>
+              <span style={{ fontSize: isMobile ? 10 : 12, fontFamily: 'Inter', color: '#333' }}>
                 Global: {capitalSource.globalPct}% ({capitalSource.globalCount} deals)
               </span>
             </div>
             <div className="flex items-center gap-2">
               <div style={{ width: 14, height: 14, borderRadius: 3, background: LOCAL_COLOR }} />
-              <span style={{ fontSize: 12, fontFamily: 'Inter', color: '#333' }}>
+              <span style={{ fontSize: isMobile ? 10 : 12, fontFamily: 'Inter', color: '#333' }}>
                 Local: {capitalSource.localPct}% ({capitalSource.localCount} deals)
               </span>
             </div>

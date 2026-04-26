@@ -18,17 +18,17 @@ const CustomTreemapContent = (props: any) => {
   const { x, y, width, height, name, funding, count, index } = props;
   if (!width || !height || width < 2 || height < 2) return null;
   const color = COLORS[index % COLORS.length];
-  const showText = width > 48 && height > 32;
-  const showCount = width > 70 && height > 56;
+  const showText = width > 34 && height > 26;
+  const showCount = width > 58 && height > 48;
 
   const area = width * height;
-  let fontSize = 8;
+  let fontSize = 7;
   if (area > 40000) fontSize = 16;
   else if (area > 25000) fontSize = 14;
   else if (area > 15000) fontSize = 12;
   else if (area > 8000) fontSize = 11;
   else if (area > 4000) fontSize = 10;
-  else if (area > 2000) fontSize = 9;
+  else if (area > 2000) fontSize = 8;
 
   const maxChars = Math.floor(width / (fontSize * 0.55));
 
@@ -124,11 +124,11 @@ export function SectorTreemap({ deals, showBkash }: SectorTreemapProps) {
       <h3 className="text-base font-semibold mb-3 font-body" style={{ color: '#073763' }}>
         Sector Landscape
       </h3>
-      <ResponsiveContainer width="100%" height={isMobile ? 520 : 420}>
+      <ResponsiveContainer width="99%" height={isMobile ? 330 : 420}>
         <Treemap
           data={treemapData}
           dataKey="size"
-          aspectRatio={isMobile ? 1 : 4 / 3}
+          aspectRatio={isMobile ? 1.42 : 4 / 3}
           stroke="#fff"
           content={<CustomTreemapContent />}
         >

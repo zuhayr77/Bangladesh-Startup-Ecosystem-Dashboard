@@ -3,6 +3,7 @@ import { useMemo } from "react";
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend,
 } from "recharts";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface SegmentedStackedChartProps {
   deals: Deal[];
@@ -17,6 +18,7 @@ const STAGE_COLORS: Record<string, string> = {
 
 export function SegmentedStackedChart({ deals, showBkash }: SegmentedStackedChartProps) {
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
+  const isMobile = useIsMobile();
 
   const data = useMemo(() => {
     const years = [...new Set(filtered.map((d) => d.year))].filter(Boolean).sort();
@@ -58,19 +60,19 @@ export function SegmentedStackedChart({ deals, showBkash }: SegmentedStackedChar
   return (
     <div className="dash-card">
       <h3 className="text-base font-semibold mb-3 font-body" style={{ color: '#073763' }}>Funding by Stage</h3>
-      <ResponsiveContainer width="100%" height={350}>
-        <BarChart data={data} barCategoryGap="25%" margin={{ top: 20, right: 10, bottom: 8, left: 0 }}>
-          <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={{ stroke: '#e0e8f0' }} padding={{ left: 6, right: 6 }} />
+      <ResponsiveContainer width="99%" height={isMobile ? 300 : 350}>
+        <BarChart data={data} barCategoryGap={isMobile ? "14%" : "25%"} margin={{ top: 18, right: isMobile ? 16 : 10, bottom: 8, left: isMobile ? -12 : 0 }}>
+          <XAxis dataKey="year" tick={{ fontSize: isMobile ? 8 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={{ stroke: '#e0e8f0' }} padding={{ left: 4, right: 4 }} />
           <YAxis
             scale="log"
             domain={[0.3, 600]}
             ticks={[1, 5, 10, 50, 100, 500]}
             allowDataOverflow
-            tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }}
+            tick={{ fontSize: isMobile ? 8 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }}
             tickLine={false}
             axisLine={false}
             tickFormatter={(v) => `$${v} Mn`}
-            width={60}
+            width={isMobile ? 42 : 60}
           />
           <Tooltip
             content={({ active, payload, label }: any) => {
