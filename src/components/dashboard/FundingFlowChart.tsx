@@ -36,7 +36,8 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
     sources.forEach(s => { nodeIndex[`src_${s}`] = nodes.length; nodes.push({ name: s, category: 'source' }); });
     rounds.forEach(r => { nodeIndex[`rnd_${r}`] = nodes.length; nodes.push({ name: r, category: 'round' }); });
     topSectors.forEach(s => {
-      const label = s.length > 22 ? s.slice(0, 20) + '…' : s;
+      const labelLimit = isMobile ? 13 : 22;
+      const label = s.length > labelLimit ? s.slice(0, labelLimit - 2) + '…' : s;
       nodeIndex[`sec_${s}`] = nodes.length;
       nodes.push({ name: label, category: 'sector' });
     });
@@ -85,7 +86,8 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
       if (ri !== undefined && si !== undefined && value > 0) {
         const w = roundSourceWeight[rnd];
         const isGlobal = w ? w.global >= w.local : true;
-        const secLabel = sec.length > 22 ? sec.slice(0, 20) + '…' : sec;
+        const secLabelLimit = isMobile ? 13 : 22;
+        const secLabel = sec.length > secLabelLimit ? sec.slice(0, secLabelLimit - 2) + '…' : sec;
         links.push({
           source: ri, target: si,
           value: Math.round(value / 1_000_000) || 1,
@@ -104,7 +106,7 @@ export function FundingFlowChart({ deals, showBkash }: FundingFlowChartProps) {
     nodes.forEach((n, i) => { n.totalValue = nodeValues[i] || 0; });
 
     return { nodes, links };
-  }, [filtered]);
+  }, [filtered, isMobile]);
 
   if (!sankeyData.links.length) return null;
 
