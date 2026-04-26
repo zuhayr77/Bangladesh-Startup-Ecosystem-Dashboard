@@ -150,6 +150,9 @@
     .dashboard-shell .grid:not(.dashboard-filter-bar) {
       grid-template-columns: 1fr !important;
     }
+    .dashboard-kpi-grid {
+      grid-template-columns: 1fr 1fr !important;
+    }
     .dashboard-filter-bar {
       display: grid !important;
       grid-template-columns: 1fr 1fr !important;
