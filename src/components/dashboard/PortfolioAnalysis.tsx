@@ -189,8 +189,8 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
 
         <div className="dash-card overflow-hidden">
           <h3 className="text-base font-semibold mb-3 font-body" style={{ color: '#073763' }}>Investor Type: Deal Count and Funding</h3>
-          <ResponsiveContainer width="100%" height={isMobile ? 360 : 300}>
-            <BarChart data={investorTypeDeals} layout="vertical" barCategoryGap="20%" margin={{ left: isMobile ? -8 : 0, right: 4, top: 0, bottom: 0 }}>
+          <ResponsiveContainer width="99%" height={isMobile ? 300 : 300}>
+            <BarChart data={investorTypeDeals} layout="vertical" barCategoryGap={isMobile ? "12%" : "20%"} margin={{ left: isMobile ? -36 : 0, right: isMobile ? 18 : 4, top: 0, bottom: 0 }}>
               <XAxis
                 type="number"
                 scale="log"
@@ -198,7 +198,7 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
                 ticks={[1, 10, 100, 1000]}
                 allowDataOverflow
                 tickFormatter={(v) => `$${v} Mn`}
-                tick={{ fontSize: isMobile ? 10 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }}
+                tick={{ fontSize: isMobile ? 8 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }}
                 tickLine={false}
                 axisLine={false}
               />
@@ -213,17 +213,17 @@ export function PortfolioAnalysis({ deals, showBkash }: PortfolioAnalysisProps) 
                     const line1 = name.slice(0, splitAt);
                     const line2 = name.slice(splitAt).trim();
                     return (
-                      <text x={x} y={y} textAnchor="end" fill="#333" fontSize={isMobile ? 10 : 11} fontFamily="Inter">
+                      <text x={x} y={y} textAnchor="end" fill="#333" fontSize={isMobile ? 8 : 11} fontFamily="Inter">
                         <tspan x={x} dy={-3}>{line1}</tspan>
-                        <tspan x={x} dy={12}>{line2}</tspan>
+                        <tspan x={x} dy={10}>{line2}</tspan>
                       </text>
                     );
                   }
-                  return <text x={x} y={y} dy={4} textAnchor="end" fill="#333" fontSize={isMobile ? 10 : 11} fontFamily="Inter">{name}</text>;
+                  return <text x={x} y={y} dy={4} textAnchor="end" fill="#333" fontSize={isMobile ? 8 : 11} fontFamily="Inter">{name}</text>;
                 }}
                 tickLine={false}
                 axisLine={false}
-                width={isMobile ? 132 : 120}
+                width={isMobile ? 92 : 120}
               />
               <Tooltip
                 content={({ active, payload, label }: any) => {
