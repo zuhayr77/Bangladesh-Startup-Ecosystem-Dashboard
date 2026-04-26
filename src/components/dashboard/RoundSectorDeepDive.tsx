@@ -1,6 +1,7 @@
 import { Deal } from "@/hooks/useSheetData";
 import { useMemo } from "react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend } from "recharts";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface RoundSectorDeepDiveProps {
   deals: Deal[];
@@ -21,6 +22,7 @@ const ROUND_COLORS: Record<string, string> = {
 
 export function RoundSectorDeepDive({ deals, showBkash }: RoundSectorDeepDiveProps) {
   const filtered = useMemo(() => showBkash ? deals : deals.filter((d) => !d.bkash), [deals, showBkash]);
+  const isMobile = useIsMobile();
   const allRounds = useMemo(() => [...new Set(filtered.map((d) => d.round).filter(Boolean))], [filtered]);
 
   const roundByYear = useMemo(() => {
@@ -60,17 +62,17 @@ export function RoundSectorDeepDive({ deals, showBkash }: RoundSectorDeepDivePro
   return (
     <div className="dash-card">
       <h3 className="text-base font-semibold mb-4 font-body" style={{ color: '#073763' }}>Round-Level Funding Over Time</h3>
-      <ResponsiveContainer width="100%" height={310}>
-        <BarChart data={roundByYear} barCategoryGap="20%" margin={{ top: 20, right: 10, left: 0, bottom: 12 }}>
-          <XAxis dataKey="year" tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={{ stroke: '#e0e8f0' }} padding={{ left: 4, right: 4 }} />
+      <ResponsiveContainer width="99%" height={isMobile ? 260 : 310}>
+        <BarChart data={roundByYear} barCategoryGap={isMobile ? "14%" : "20%"} margin={{ top: 18, right: isMobile ? 14 : 10, left: isMobile ? -12 : 0, bottom: 12 }}>
+          <XAxis dataKey="year" tick={{ fontSize: isMobile ? 8 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }} tickLine={false} axisLine={{ stroke: '#e0e8f0' }} padding={{ left: 4, right: 4 }} />
           <YAxis
             domain={[0, 100]}
             ticks={[0, 25, 50, 75, 100]}
             tickFormatter={(v) => `${v}%`}
-            tick={{ fontSize: 11, fontFamily: 'Inter', fill: '#6c6c6c' }}
+            tick={{ fontSize: isMobile ? 8 : 11, fontFamily: 'Inter', fill: '#6c6c6c' }}
             tickLine={false}
             axisLine={false}
-            width={45}
+            width={isMobile ? 34 : 45}
           />
           <Tooltip
             content={({ active, payload, label }: any) => {
