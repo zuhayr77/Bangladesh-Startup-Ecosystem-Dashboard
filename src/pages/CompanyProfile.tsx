@@ -144,11 +144,12 @@ const CompanyProfile = () => {
   useEffect(() => {
     if (!BRANDFETCH_COMPANIES.has(companyName.toLowerCase())) return;
     if (!companyDBRecord) return;
-    const websiteUrl = (companyDBRecord['Website'] || companyDBRecord['website'] || '').toString().trim();
-    if (!websiteUrl) return;
+    const linkedinUrl = (companyDBRecord['LinkedIn'] || companyDBRecord['linkedin'] || companyDBRecord['Linkedin'] || '').toString().trim();
+    const facebookUrl = (companyDBRecord['Facebook'] || companyDBRecord['facebook'] || '').toString().trim();
+    if (!linkedinUrl && !facebookUrl) return;
 
     let cancelled = false;
-    fetchCompanyLogo(websiteUrl, companyName).then(url => {
+    fetchCompanyLogo(linkedinUrl, facebookUrl, companyName).then(url => {
       if (!cancelled && url) setBrandfetchLogo(url);
     });
     return () => { cancelled = true; };
