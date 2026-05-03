@@ -143,6 +143,13 @@ const CompanyProfile = () => {
     const facebookUrl = (companyDBRecord['Facebook'] || companyDBRecord['facebook'] || '').toString().trim();
     if (!linkedinUrl && !facebookUrl) return;
 
+    // Clear stale cache that may contain bad unavatar URLs
+    const cacheKey = `logo_${companyName.toLowerCase().replace(/\s+/g, '_')}`;
+    const cached = localStorage.getItem(cacheKey);
+    if (cached && cached.includes('unavatar.io/facebook')) {
+      localStorage.removeItem(cacheKey);
+    }
+
     let cancelled = false;
     fetchCompanyLogo(linkedinUrl, facebookUrl, companyName).then(url => {
       if (!cancelled && url) setSocialLogo(url);
