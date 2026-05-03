@@ -1,7 +1,6 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useSheetData, useCompanyDB, formatUSD, Deal } from "@/hooks/useSheetData";
 import { useMemo, useState, useEffect } from "react";
-import { fetchCompanyLogo } from "@/utils/fetchCompanyLogo";
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell,
   PieChart, Pie, AreaChart, Area, LineChart, Line,
@@ -113,7 +112,7 @@ const CompanyProfile = () => {
 
 
   // Check for explicit logo in DB (non-empty, non-base64-blank)
-  const explicitLogoUrl = useMemo(() => {
+  const logoUrl = useMemo(() => {
     if (!companyDBRecord) return null;
     const candidates = ['Logo', 'logo', 'Logo_1', 'Logo (base)', 'Logo (base)_1'];
     for (const key of candidates) {
@@ -127,24 +126,6 @@ const CompanyProfile = () => {
     }
     return null;
   }, [companyDBRecord]);
-
-  // State for Brandfetch logo
-  const [brandfetchLogo, setBrandfetchLogo] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (explicitLogoUrl) return; // already have a logo
-    if (!companyDBRecord) return;
-    const linkedinUrl = (companyDBRecord['LinkedIn'] || companyDBRecord['linkedin'] || companyDBRecord['Linkedin'] || '').toString().trim();
-    if (!linkedinUrl || !linkedinUrl.startsWith('http')) return;
-
-    let cancelled = false;
-    fetchCompanyLogo(linkedinUrl, companyName).then(url => {
-      if (!cancelled && url) setBrandfetchLogo(url);
-    });
-    return () => { cancelled = true; };
-  }, [explicitLogoUrl, companyDBRecord, companyName]);
-
-  const logoUrl = explicitLogoUrl || brandfetchLogo;
 
   const description = useMemo(() => {
     if (!companyDBRecord) return '';
