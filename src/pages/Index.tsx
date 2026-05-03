@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, Link } from "react-router-dom";
 import { useSheetData, useAFAnalysis, getUniqueValues } from "@/hooks/useSheetData";
 import { useChartHover } from "@/hooks/useChartHover";
 import { FilterDropdown } from "@/components/dashboard/FilterDropdown";
