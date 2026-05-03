@@ -52,11 +52,11 @@ export async function fetchCompanyLogo(
   const cached = getCachedLogo(companyName);
   if (cached) return cached;
 
-  // Try LinkedIn first via unavatar
-  if (linkedinUrl) {
-    const slug = extractSlug(linkedinUrl);
+  // Try Facebook first via unavatar
+  if (facebookUrl) {
+    const slug = extractSlug(facebookUrl);
     if (slug) {
-      const url = `https://unavatar.io/linkedin/${slug}`;
+      const url = `https://unavatar.io/facebook/${slug}`;
       try {
         const res = await fetch(url, { method: 'HEAD' });
         if (res.ok) {
@@ -67,11 +67,11 @@ export async function fetchCompanyLogo(
     }
   }
 
-  // Fallback to Facebook
-  if (facebookUrl) {
-    const slug = extractSlug(facebookUrl);
+  // Fallback to LinkedIn
+  if (linkedinUrl) {
+    const slug = extractSlug(linkedinUrl);
     if (slug) {
-      const url = `https://unavatar.io/facebook/${slug}`;
+      const url = `https://unavatar.io/linkedin/${slug}`;
       try {
         const res = await fetch(url, { method: 'HEAD' });
         if (res.ok) {
