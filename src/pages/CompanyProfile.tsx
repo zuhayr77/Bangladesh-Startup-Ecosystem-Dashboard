@@ -110,8 +110,16 @@ const CompanyProfile = () => {
     }) || null;
   }, [companyDBData, companyName]);
 
+  const LINKEDIN_LOGO_EXCLUDE = new Set([
+    'bkash', 'bongo', 'chaldal', 'frontier nutrition', 'go zayaan', 'jatri',
+    'markopolo', 'nitex', 'paperfly', 'pathao', 'pickaboo', 'praava health',
+    'priyoshop', 'silq', 'solshare', 'sharetrip', 'sheba', 'shohoz',
+    'shuttle', 'surecash', 'truck lagbe', 'wegro',
+  ]);
+
   const logoUrl = useMemo(() => {
     if (!companyDBRecord) return null;
+    // First try explicit logo fields
     const candidates = ['Logo', 'logo', 'Logo_1', 'Logo (base)', 'Logo (base)_1'];
     for (const key of candidates) {
       const val = (companyDBRecord[key] || '').toString().trim();
@@ -122,8 +130,18 @@ const CompanyProfile = () => {
       if (driveMatch) return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
       if (val.startsWith('http')) return val;
     }
+    // Fallback: LinkedIn avatar via unavatar.io (unless excluded)
+    if (!LINKEDIN_LOGO_EXCLUDE.has(companyName.toLowerCase())) {
+      const linkedinUrl = (companyDBRecord['LinkedIn'] || companyDBRecord['linkedin'] || companyDBRecord['Linkedin'] || '').toString().trim();
+      if (linkedinUrl && linkedinUrl.startsWith('http')) {
+        const match = linkedinUrl.match(/linkedin\.com\/(?:company|in)\/([^/?#]+)/);
+        if (match) {
+          return `https://unavatar.io/linkedin/${match[1]}`;
+        }
+      }
+    }
     return null;
-  }, [companyDBRecord]);
+  }, [companyDBRecord, companyName]);
 
   const description = useMemo(() => {
     if (!companyDBRecord) return '';
