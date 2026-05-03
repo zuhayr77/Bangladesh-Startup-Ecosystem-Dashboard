@@ -110,12 +110,6 @@ const CompanyProfile = () => {
     }) || null;
   }, [companyDBData, companyName]);
 
-  const LINKEDIN_LOGO_EXCLUDE = new Set([
-    'bkash', 'bongo', 'chaldal', 'frontier nutrition', 'go zayaan', 'jatri',
-    'markopolo', 'nitex', 'paperfly', 'pathao', 'pickaboo', 'praava health',
-    'priyoshop', 'solshare', 'sharetrip', 'sheba', 'shohoz',
-    'shuttle', 'surecash', 'truck lagbe', 'wegro',
-  ]);
 
   const logoUrl = useMemo(() => {
     if (!companyDBRecord) return null;
