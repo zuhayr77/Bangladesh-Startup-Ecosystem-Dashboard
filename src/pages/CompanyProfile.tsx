@@ -276,8 +276,8 @@ const CompanyProfile = () => {
               {logoUrl ? (
                 <img src={logoUrl} alt={profile.name} className="w-full h-full object-contain p-1" />
               ) : (
-                <div className="w-full h-full flex items-center justify-center" style={{ background: '#f0f6fb', color: '#002D62', fontFamily: 'Inter', fontSize: 32, fontWeight: 700 }}>
-                  {profile.name.charAt(0)}
+                <div className="w-full h-full flex items-center justify-center" style={{ background: '#002d62', color: '#ffffff', fontFamily: 'Inter', fontSize: 28, fontWeight: 700, letterSpacing: 1 }}>
+                  {profile.name.slice(0, 2).toUpperCase()}
                 </div>
               )}
             </div>
