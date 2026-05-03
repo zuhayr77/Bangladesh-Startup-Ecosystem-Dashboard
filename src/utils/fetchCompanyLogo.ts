@@ -32,30 +32,36 @@ function setCachedLogo(companyName: string, url: string): void {
   }
 }
 
-export function extractLinkedInSlug(linkedinUrl: string): string | null {
-  const match = linkedinUrl.match(/linkedin\.com\/(?:company|in)\/([^/?#]+)/);
-  return match ? match[1] : null;
+function extractDomain(websiteUrl: string): string | null {
+  try {
+    const url = new URL(websiteUrl.startsWith('http') ? websiteUrl : `https://${websiteUrl}`);
+    return url.hostname.replace(/^www\./, '');
+  } catch {
+    return null;
+  }
 }
 
-export async function fetchCompanyLogo(linkedinUrl: string, companyName: string): Promise<string | null> {
-  // Check cache first
+export async function fetchCompanyLogo(websiteUrl: string, companyName: string): Promise<string | null> {
   const cached = getCachedLogo(companyName);
   if (cached) return cached;
 
-  const slug = extractLinkedInSlug(linkedinUrl);
-  if (!slug) return null;
+  const domain = extractDomain(websiteUrl);
+  if (!domain) return null;
 
   const apiKey = import.meta.env.VITE_BRANDFETCH_API_KEY;
   if (!apiKey) return null;
 
   try {
-    const res = await fetch(`https://api.brandfetch.io/v2/brands/linkedin.com/company/${slug}`, {
+    const res = await fetch(`https://api.brandfetch.io/v2/brands/${domain}`, {
       headers: { Authorization: `Bearer ${apiKey}` },
     });
     if (!res.ok) return null;
 
     const data = await res.json();
-    const logoSrc = data?.logos?.[0]?.formats?.[0]?.src;
+    const logos = data?.logos || [];
+    // Prefer 'logo' type, then 'icon', then first available
+    const logo = logos.find((l: any) => l.type === 'logo') || logos.find((l: any) => l.type === 'icon') || logos[0];
+    const logoSrc = logo?.formats?.[0]?.src;
     if (logoSrc) {
       setCachedLogo(companyName, logoSrc);
       return logoSrc;
