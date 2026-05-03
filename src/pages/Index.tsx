@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, Link } from "react-router-dom";
 import { useSheetData, useAFAnalysis, getUniqueValues } from "@/hooks/useSheetData";
 import { useChartHover } from "@/hooks/useChartHover";
 import { FilterDropdown } from "@/components/dashboard/FilterDropdown";
@@ -147,6 +147,30 @@ const Index = () => {
               <RoundSectorDeepDive deals={filteredDeals} showBkash={showBkash} />
             </div>
           </div>
+
+          {/* All Companies A-Z */}
+          {allDeals && (() => {
+            const companyNames = [...new Set(allDeals.map(d => d.company).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+            return (
+              <div>
+                <h2 className="dash-section-title mb-4">All Companies</h2>
+                <div className="bg-white rounded-lg border p-4" style={{ borderColor: '#e0e8f0' }}>
+                  <div className="flex flex-wrap gap-x-4 gap-y-1">
+                    {companyNames.map(name => (
+                      <Link
+                        key={name}
+                        to={`/company/${encodeURIComponent(name)}`}
+                        className="text-sm hover:underline"
+                        style={{ color: '#073763', fontFamily: 'Lato' }}
+                      >
+                        {name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
         </div>
       </div>
       <DashboardFooter />
