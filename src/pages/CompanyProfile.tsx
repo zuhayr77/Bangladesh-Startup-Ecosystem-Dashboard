@@ -118,13 +118,9 @@ const CompanyProfile = () => {
   }, [companyDBData, companyName]);
 
 
-  const BRANDFETCH_COMPANIES = new Set(['sharetrip', 'pathao']);
-
   // Check for explicit logo in DB (non-empty, non-base64-blank)
   const dbLogoUrl = useMemo(() => {
     if (!companyDBRecord) return null;
-    // Skip DB logo for companies that should use Brandfetch
-    if (BRANDFETCH_COMPANIES.has(companyName.toLowerCase())) return null;
     const candidates = ['Logo', 'logo', 'Logo_1', 'Logo (base)', 'Logo (base)_1'];
     for (const key of candidates) {
       const val = (companyDBRecord[key] || '').toString().trim();
@@ -136,13 +132,12 @@ const CompanyProfile = () => {
       if (val.startsWith('http')) return val;
     }
     return null;
-  }, [companyDBRecord, companyName]);
+  }, [companyDBRecord]);
 
-  // Brandfetch logo for ShareTrip and Pathao
-  const [brandfetchLogo, setBrandfetchLogo] = useState<string | null>(null);
+  // Fetch logo from LinkedIn/Facebook profile picture via unavatar.io
+  const [socialLogo, setSocialLogo] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!BRANDFETCH_COMPANIES.has(companyName.toLowerCase())) return;
     if (!companyDBRecord) return;
     const linkedinUrl = (companyDBRecord['LinkedIn'] || companyDBRecord['linkedin'] || companyDBRecord['Linkedin'] || '').toString().trim();
     const facebookUrl = (companyDBRecord['Facebook'] || companyDBRecord['facebook'] || '').toString().trim();
@@ -150,12 +145,13 @@ const CompanyProfile = () => {
 
     let cancelled = false;
     fetchCompanyLogo(linkedinUrl, facebookUrl, companyName).then(url => {
-      if (!cancelled && url) setBrandfetchLogo(url);
+      if (!cancelled && url) setSocialLogo(url);
     });
     return () => { cancelled = true; };
   }, [companyDBRecord, companyName]);
 
-  const logoUrl = dbLogoUrl || brandfetchLogo;
+  // Prefer social media logo (LinkedIn/Facebook), fall back to DB logo
+  const logoUrl = socialLogo || dbLogoUrl;
 
   const description = useMemo(() => {
     if (!companyDBRecord) return '';
