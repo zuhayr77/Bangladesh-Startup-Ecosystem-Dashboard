@@ -138,11 +138,11 @@ const CompanyProfile = () => {
   useEffect(() => {
     if (!BRANDFETCH_COMPANIES.has(companyName.toLowerCase())) return;
     if (!companyDBRecord) return;
-    const linkedinUrl = (companyDBRecord['LinkedIn'] || companyDBRecord['linkedin'] || companyDBRecord['Linkedin'] || '').toString().trim();
-    if (!linkedinUrl || !linkedinUrl.startsWith('http')) return;
+    const websiteUrl = (companyDBRecord['Website'] || companyDBRecord['website'] || '').toString().trim();
+    if (!websiteUrl) return;
 
     let cancelled = false;
-    fetchCompanyLogo(linkedinUrl, companyName).then(url => {
+    fetchCompanyLogo(websiteUrl, companyName).then(url => {
       if (!cancelled && url) setBrandfetchLogo(url);
     });
     return () => { cancelled = true; };
