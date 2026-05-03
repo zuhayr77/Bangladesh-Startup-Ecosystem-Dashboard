@@ -124,14 +124,12 @@ const CompanyProfile = () => {
       if (driveMatch) return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
       if (val.startsWith('http')) return val;
     }
-    // Fallback: LinkedIn avatar via unavatar.io (unless excluded)
-    if (!LINKEDIN_LOGO_EXCLUDE.has(companyName.toLowerCase())) {
-      const linkedinUrl = (companyDBRecord['LinkedIn'] || companyDBRecord['linkedin'] || companyDBRecord['Linkedin'] || '').toString().trim();
-      if (linkedinUrl && linkedinUrl.startsWith('http')) {
-        const match = linkedinUrl.match(/linkedin\.com\/(?:company|in)\/([^/?#]+)/);
-        if (match) {
-          return `https://unavatar.io/linkedin/${match[1]}`;
-        }
+    // Fallback: LinkedIn avatar via unavatar.io
+    const linkedinUrl = (companyDBRecord['LinkedIn'] || companyDBRecord['linkedin'] || companyDBRecord['Linkedin'] || '').toString().trim();
+    if (linkedinUrl && linkedinUrl.startsWith('http')) {
+      const match = linkedinUrl.match(/linkedin\.com\/(?:company|in)\/([^/?#]+)/);
+      if (match) {
+        return `https://unavatar.io/linkedin/${match[1]}`;
       }
     }
     return null;
