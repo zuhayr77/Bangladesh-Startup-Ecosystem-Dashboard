@@ -112,9 +112,13 @@ const CompanyProfile = () => {
   }, [companyDBData, companyName]);
 
 
+  const BRANDFETCH_COMPANIES = new Set(['sharetrip', 'pathao']);
+
   // Check for explicit logo in DB (non-empty, non-base64-blank)
-  const logoUrl = useMemo(() => {
+  const dbLogoUrl = useMemo(() => {
     if (!companyDBRecord) return null;
+    // Skip DB logo for companies that should use Brandfetch
+    if (BRANDFETCH_COMPANIES.has(companyName.toLowerCase())) return null;
     const candidates = ['Logo', 'logo', 'Logo_1', 'Logo (base)', 'Logo (base)_1'];
     for (const key of candidates) {
       const val = (companyDBRecord[key] || '').toString().trim();
@@ -126,7 +130,25 @@ const CompanyProfile = () => {
       if (val.startsWith('http')) return val;
     }
     return null;
-  }, [companyDBRecord]);
+  }, [companyDBRecord, companyName]);
+
+  // Brandfetch logo for ShareTrip and Pathao
+  const [brandfetchLogo, setBrandfetchLogo] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!BRANDFETCH_COMPANIES.has(companyName.toLowerCase())) return;
+    if (!companyDBRecord) return;
+    const linkedinUrl = (companyDBRecord['LinkedIn'] || companyDBRecord['linkedin'] || companyDBRecord['Linkedin'] || '').toString().trim();
+    if (!linkedinUrl || !linkedinUrl.startsWith('http')) return;
+
+    let cancelled = false;
+    fetchCompanyLogo(linkedinUrl, companyName).then(url => {
+      if (!cancelled && url) setBrandfetchLogo(url);
+    });
+    return () => { cancelled = true; };
+  }, [companyDBRecord, companyName]);
+
+  const logoUrl = dbLogoUrl || brandfetchLogo;
 
   const description = useMemo(() => {
     if (!companyDBRecord) return '';
