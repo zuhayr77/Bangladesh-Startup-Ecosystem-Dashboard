@@ -105,9 +105,15 @@ const CompanyProfile = () => {
 
   const companyDBRecord = useMemo(() => {
     if (!companyDBData?.length) return null;
-    return companyDBData.find(r => {
+    // Try exact match first, then startsWith match for cases like "ShareTrip" vs "ShareTrip Ltd"
+    const exactMatch = companyDBData.find(r => {
       const n = (r['Company'] || r['company'] || r['Name'] || r['name'] || '').toString().trim();
       return n.toLowerCase() === companyName.toLowerCase();
+    });
+    if (exactMatch) return exactMatch;
+    return companyDBData.find(r => {
+      const n = (r['Company'] || r['company'] || r['Name'] || r['name'] || '').toString().trim();
+      return n.toLowerCase().startsWith(companyName.toLowerCase()) || companyName.toLowerCase().startsWith(n.toLowerCase());
     }) || null;
   }, [companyDBData, companyName]);
 
