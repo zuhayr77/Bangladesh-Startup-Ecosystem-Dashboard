@@ -1,7 +1,6 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useSheetData, useCompanyDB, formatUSD, Deal } from "@/hooks/useSheetData";
 import { useMemo, useState, useEffect } from "react";
-import { fetchCompanyLogo } from "@/utils/fetchCompanyLogo";
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell,
   PieChart, Pie, AreaChart, Area, LineChart, Line,
