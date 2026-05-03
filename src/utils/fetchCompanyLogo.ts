@@ -34,7 +34,6 @@ function extractSlug(profileUrl: string): string | null {
   try {
     const url = new URL(profileUrl.startsWith('http') ? profileUrl : `https://${profileUrl}`);
     const parts = url.pathname.split('/').filter(Boolean);
-    // e.g. /company/pathao or /pathao
     return parts[parts.length - 1] || null;
   } catch {
     return null;
@@ -42,7 +41,8 @@ function extractSlug(profileUrl: string): string | null {
 }
 
 /**
- * Fetch company logo from LinkedIn or Facebook profile picture using unavatar.io
+ * Fetch company logo from Facebook profile picture via Graph API.
+ * Falls back to LinkedIn via unavatar.io.
  */
 export async function fetchCompanyLogo(
   linkedinUrl: string,
@@ -52,22 +52,26 @@ export async function fetchCompanyLogo(
   const cached = getCachedLogo(companyName);
   if (cached) return cached;
 
-  // Try Facebook first via unavatar
+  // Try Facebook Graph API (works for public pages without auth)
   if (facebookUrl) {
     const slug = extractSlug(facebookUrl);
     if (slug) {
-      const url = `https://unavatar.io/facebook/${slug}`;
+      // Graph API redirects to the actual profile picture
+      const url = `https://graph.facebook.com/${slug}/picture?type=large&redirect=false`;
       try {
-        const res = await fetch(url, { method: 'HEAD' });
+        const res = await fetch(url);
         if (res.ok) {
-          setCachedLogo(companyName, url);
-          return url;
+          const data = await res.json();
+          if (data?.data?.url && !data?.data?.is_silhouette) {
+            setCachedLogo(companyName, data.data.url);
+            return data.data.url;
+          }
         }
       } catch {}
     }
   }
 
-  // Fallback to LinkedIn
+  // Fallback to LinkedIn via unavatar
   if (linkedinUrl) {
     const slug = extractSlug(linkedinUrl);
     if (slug) {
