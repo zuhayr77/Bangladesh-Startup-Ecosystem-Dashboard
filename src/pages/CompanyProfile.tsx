@@ -113,7 +113,7 @@ const CompanyProfile = () => {
   const LINKEDIN_LOGO_EXCLUDE = new Set([
     'bkash', 'bongo', 'chaldal', 'frontier nutrition', 'go zayaan', 'jatri',
     'markopolo', 'nitex', 'paperfly', 'pathao', 'pickaboo', 'praava health',
-    'priyoshop', 'silq', 'solshare', 'sharetrip', 'sheba', 'shohoz',
+    'priyoshop', 'solshare', 'sharetrip', 'sheba', 'shohoz',
     'shuttle', 'surecash', 'truck lagbe', 'wegro',
   ]);
 
