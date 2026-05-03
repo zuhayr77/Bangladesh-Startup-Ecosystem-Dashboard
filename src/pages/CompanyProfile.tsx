@@ -1,6 +1,7 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useSheetData, useCompanyDB, formatUSD, Deal } from "@/hooks/useSheetData";
 import { useMemo, useState, useEffect } from "react";
+import { fetchCompanyLogo } from "@/utils/fetchCompanyLogo";
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell,
   PieChart, Pie, AreaChart, Area, LineChart, Line,
@@ -111,9 +112,9 @@ const CompanyProfile = () => {
   }, [companyDBData, companyName]);
 
 
-  const logoUrl = useMemo(() => {
+  // Check for explicit logo in DB (non-empty, non-base64-blank)
+  const explicitLogoUrl = useMemo(() => {
     if (!companyDBRecord) return null;
-    // First try explicit logo fields
     const candidates = ['Logo', 'logo', 'Logo_1', 'Logo (base)', 'Logo (base)_1'];
     for (const key of candidates) {
       const val = (companyDBRecord[key] || '').toString().trim();
@@ -124,16 +125,26 @@ const CompanyProfile = () => {
       if (driveMatch) return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
       if (val.startsWith('http')) return val;
     }
-    // Fallback: LinkedIn avatar via unavatar.io
-    const linkedinUrl = (companyDBRecord['LinkedIn'] || companyDBRecord['linkedin'] || companyDBRecord['Linkedin'] || '').toString().trim();
-    if (linkedinUrl && linkedinUrl.startsWith('http')) {
-      const match = linkedinUrl.match(/linkedin\.com\/(?:company|in)\/([^/?#]+)/);
-      if (match) {
-        return `https://unavatar.io/linkedin/${match[1]}`;
-      }
-    }
     return null;
-  }, [companyDBRecord, companyName]);
+  }, [companyDBRecord]);
+
+  // State for Brandfetch logo
+  const [brandfetchLogo, setBrandfetchLogo] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (explicitLogoUrl) return; // already have a logo
+    if (!companyDBRecord) return;
+    const linkedinUrl = (companyDBRecord['LinkedIn'] || companyDBRecord['linkedin'] || companyDBRecord['Linkedin'] || '').toString().trim();
+    if (!linkedinUrl || !linkedinUrl.startsWith('http')) return;
+
+    let cancelled = false;
+    fetchCompanyLogo(linkedinUrl, companyName).then(url => {
+      if (!cancelled && url) setBrandfetchLogo(url);
+    });
+    return () => { cancelled = true; };
+  }, [explicitLogoUrl, companyDBRecord, companyName]);
+
+  const logoUrl = explicitLogoUrl || brandfetchLogo;
 
   const description = useMemo(() => {
     if (!companyDBRecord) return '';
@@ -265,8 +276,8 @@ const CompanyProfile = () => {
               {logoUrl ? (
                 <img src={logoUrl} alt={profile.name} className="w-full h-full object-contain p-1" />
               ) : (
-                <div className="w-full h-full flex items-center justify-center" style={{ background: '#f0f6fb', color: '#002D62', fontFamily: 'Inter', fontSize: 32, fontWeight: 700 }}>
-                  {profile.name.charAt(0)}
+                <div className="w-full h-full flex items-center justify-center" style={{ background: '#002d62', color: '#ffffff', fontFamily: 'Inter', fontSize: 28, fontWeight: 700, letterSpacing: 1 }}>
+                  {profile.name.slice(0, 2).toUpperCase()}
                 </div>
               )}
             </div>
