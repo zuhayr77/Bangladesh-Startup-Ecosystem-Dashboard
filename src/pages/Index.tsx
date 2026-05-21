@@ -15,6 +15,7 @@ import { CompanyInvestorSection } from "@/components/dashboard/CompanyInvestorSe
 import { RoundSectorDeepDive } from "@/components/dashboard/RoundSectorDeepDive";
 import { FundingFlowChart } from "@/components/dashboard/FundingFlowChart";
 import { DashboardFooter } from "@/components/dashboard/DashboardFooter";
+import { Eye, EyeOff } from "lucide-react";
 
 const Index = () => {
   const { data: allDeals, isLoading, error } = useSheetData();
@@ -28,6 +29,7 @@ const Index = () => {
   const [roundFilter, setRoundFilter] = useState<string[]>([]);
   const [sourceFilter, setSourceFilter] = useState<string[]>([]);
   const [investorTypeFilter, setInvestorTypeFilter] = useState<string[]>([]);
+  const [showCompanies, setShowCompanies] = useState(false);
   const showBkash = true;
 
   useEffect(() => {
@@ -149,28 +151,40 @@ const Index = () => {
           </div>
 
           {/* All Companies A-Z */}
-          {allDeals && (() => {
-            const companyNames = [...new Set(allDeals.map(d => d.company).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-            return (
-              <div>
-                <h2 className="dash-section-title mb-4">All Companies</h2>
-                <div className="bg-white rounded-lg border p-4" style={{ borderColor: '#e0e8f0' }}>
-                  <div className="flex flex-wrap gap-x-4 gap-y-1">
-                    {companyNames.map(name => (
-                      <Link
-                        key={name}
-                        to={`/company/${encodeURIComponent(name)}`}
-                        className="text-sm hover:underline"
-                        style={{ color: '#073763', fontFamily: 'Lato' }}
-                      >
-                        {name}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
+          {allDeals && (
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="dash-section-title mb-0">All Companies</h2>
+                <button
+                  onClick={() => setShowCompanies(v => !v)}
+                  className="flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-md border hover:bg-gray-50 transition-colors"
+                  style={{ color: '#073763', borderColor: '#e0e8f0', fontFamily: 'Lato' }}
+                >
+                  {showCompanies ? <EyeOff size={14} /> : <Eye size={14} />}
+                  {showCompanies ? 'Hide' : 'Show'}
+                </button>
               </div>
-            );
-          })()}
+              {showCompanies && (() => {
+                const companyNames = [...new Set(allDeals.map(d => d.company).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+                return (
+                  <div className="bg-white rounded-lg border p-4" style={{ borderColor: '#e0e8f0' }}>
+                    <div className="flex flex-wrap gap-x-4 gap-y-1">
+                      {companyNames.map(name => (
+                        <Link
+                          key={name}
+                          to={`/company/${encodeURIComponent(name)}`}
+                          className="text-sm hover:underline"
+                          style={{ color: '#073763', fontFamily: 'Lato' }}
+                        >
+                          {name}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
+            </div>
+          )}
         </div>
       </div>
       <DashboardFooter />
